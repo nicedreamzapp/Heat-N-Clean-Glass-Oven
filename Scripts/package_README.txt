@@ -106,7 +106,7 @@ What changed on 2026-11-12 (since 2026-11-08 R2), and why:
   10 Lid Handle                not changed
   11 Hinge Strap, 13 Pin       moved in 7.4 mm with the lid outer tube (pivot r 70.1, was 77.5). Still a placeholder.
   14 Steel Tray                leg holes r 60                leg holes r 54 (Ø108). Outline not changed.
-  Ceramic spacer rings (we supply): ID 124.1 / OD 129.3 (were 136.1 / 144.1), still 10 mm tall, wall 2.6 (was 4.0).
+  Ceramic spacer rings (we supply): ID 124.1 / OD 129.3 (were 136.1 / 144.1), 10 mm tall (the bottom ring 12.7 mm since 2026-11-28, see below), wall 2.6 (was 4.0).
   Bolts: same 30 x M6, same angles and heights. The stack through the walls is 1.4 mm thinner, so the same bolts stick
   1.4 mm further past the nut (or use bolts 1-2 mm shorter).
 
@@ -317,7 +317,7 @@ Fit fixes, 2026-09-30 (same files, updated):
   10 提手                  不改
   11 铰链片、13 销轴       跟着盖子外管往里移 7.4 mm（铰链轴 r 70.1，原来 77.5）。仍是示意件。
   14 托盘                  脚孔 r 60                        脚孔 r 54（Ø108）。外形不改。
-  陶瓷垫圈环（我方提供）：内径 124.1 / 外径 129.3（原来 136.1 / 144.1），仍高 10 mm，壁厚 2.6（原来 4.0）。
+  陶瓷垫圈环（我方提供）：内径 124.1 / 外径 129.3（原来 136.1 / 144.1），高 10 mm（底部垫圈从 2026-11-28 起高 12.7 mm），壁厚 2.6（原来 4.0）。
   螺栓：还是 30 个 M6，角度和高度不变。穿过的管壁总厚度少 1.4 mm，同样的螺栓在螺母外多出 1.4 mm（或用短 1-2 mm 的螺栓）。
 
   下一个样品请确认：从陶瓷边量到顶盖外边，顶盖圆环应为 20.0 mm。

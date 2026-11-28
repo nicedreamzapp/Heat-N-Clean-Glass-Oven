@@ -52,16 +52,16 @@ def disk(t=6.0):   # base / lid disk as modelled: Ø92.5 body + raised centre Ø
         revolve(axis=Axis.Z)
     return bp.part
 SP_RI, SP_RO = P.housing_outer_r + 0.4, P.mesh_inner_r   # fill the air gap: ID 124.1 / OD 129.3 (136.1 / 144.1 before 2026-11-12)
-def spacer(h, extra=()):   # 5 radial Ø6.6 holes at mid height on the bolt angles (+ the 2 hinge holes on the top / lower lid ring, 2026-11-28)
+def spacer(h, extra=(), zh=None):   # 5 radial Ø6.6 holes at mid height (zh: hole height from the bottom, the 12.7 bottom ring) on the bolt angles (+ the 2 hinge holes on the top / lower lid ring, 2026-11-28)
     ri, ro = SP_RI, SP_RO
     s = ring(ri, ro, 0, h)
-    for a in list(BOLT) + list(extra): s -= radial(a, (ri + ro) / 2, h / 2, 3.3, 8)
+    for a in list(BOLT) + list(extra): s -= radial(a, (ri + ro) / 2, h / 2 if zh is None else zh, 3.3, 8)
     return solid(s)
 def foot():      # Ø20 x 20 post on a Ø28 x 5 base, Ø5.5 leg-screw hole through (M5 since 2026-11-12 5:19 AM, Ø6.6 before)
     f = cyl(14, 5) + cyl(10, 20, 5)
     return solid(f - cyl(P.leg_hole_d / 2, 30, -1))
 CER = {"C1_Ceramic_Heater_Core": core, "C2_Ceramic_Base_Disk": disk(P.base_disk_t_real), "C3_Ceramic_Lid_Disk": disk(),
-       "C5_Spacer_Ring_10mm": spacer(10), "C5T_Spacer_Ring_Top_Hinge": spacer(10, [P.HINGE_ANGLE_DEG - 6.0, P.HINGE_ANGLE_DEG + 6.0]),
+       "C5_Spacer_Ring_10mm": spacer(10), "C5B_Spacer_Ring_Bottom_12_7mm": spacer(12.7, zh=7.7), "C5T_Spacer_Ring_Top_Hinge": spacer(10, [P.HINGE_ANGLE_DEG - 6.0, P.HINGE_ANGLE_DEG + 6.0]),
        "C5L_Spacer_Ring_Lower_Lid_Hinge": spacer(10, [P.HINGE_ANGLE_DEG - 18.4, P.HINGE_ANGLE_DEG + 18.4]), "C6_Ceramic_Foot": foot()}
 info = {}
 for n, s in CER.items():
@@ -77,7 +77,8 @@ CORE_Z = P.seat_z + P.base_disk_t_real                     # 4.46: core on the 4
 placed = {"core": Pos(0, 0, CORE_Z) * core, "basedisk": Pos(0, 0, P.seat_z) * CER["C2_Ceramic_Base_Disk"],
           "liddisk": Pos(0, 0, 91.2 + U) * CER["C3_Ceramic_Lid_Disk"]}
 # 2026-11-10 (Matt): one ring size, 10 mm x 5, each centred on its bolt line (body rings were 14 mm)
-for k, z0 in (("sp_bot", -29.0), ("sp_seat", -2.85), ("sp_high", 115.2 + U)): placed[k] = Pos(0, 0, z0) * CER["C5_Spacer_Ring_10mm"]
+for k, z0 in (("sp_seat", -2.85), ("sp_high", 115.2 + U)): placed[k] = Pos(0, 0, z0) * CER["C5_Spacer_Ring_10mm"]
+placed["sp_bot"] = Pos(0, 0, -31.7) * CER["C5B_Spacer_Ring_Bottom_12_7mm"]   # 2026-11-28: 12.7 tall, on the 04 floor, holes 7.7 up = z -24
 placed["sp_top"] = Pos(0, 0, 54.0 + U) * CER["C5T_Spacer_Ring_Top_Hinge"]; placed["sp_low"] = Pos(0, 0, 95.2 + U) * CER["C5L_Spacer_Ring_Lower_Lid_Hinge"]
 cap_top = metal["05_One_Piece_Top_Cap"].bounding_box().max.Z
 print("FLUSH core top", round(CORE_Z + H, 3), "cap top", round(cap_top, 3), "diff", round(CORE_Z + H - cap_top, 3))
@@ -119,7 +120,8 @@ NAMES = {"01_Inner_Wall_Tube": ("Inner Wall Tube", "内壁管", 1), "02_Outer_Pe
          "H3_Hinge_Pin": ("Hinge Pin 6 mm", "合页销 6mm", 1),
          "C1_Ceramic_Heater_Core": ("Ceramic Heater Core", "陶瓷加热芯", 1), "C2_Ceramic_Base_Disk": ("Ceramic Base Disk", "陶瓷底盘", 1),
          "C3_Ceramic_Lid_Disk": ("Ceramic Lid Disk", "陶瓷盖盘", 1),
-         "C5_Spacer_Ring_10mm": ("Ceramic Spacer Ring 10 mm (bottom, seat, upper lid)", "陶瓷垫圈 10mm（底、座、盖上）", 3),
+         "C5_Spacer_Ring_10mm": ("Ceramic Spacer Ring 10 mm (seat, upper lid)", "陶瓷垫圈 10mm（座、盖上）", 2),
+         "C5B_Spacer_Ring_Bottom_12_7mm": ("Ceramic Spacer Ring, bottom, 12.7 mm (stands on the cap floor)", "底部陶瓷垫圈 12.7mm（立在底盖上）", 1),
          "C5T_Spacer_Ring_Top_Hinge": ("Spacer Ring, top (+2 hinge holes)", "顶部垫圈（+2合页孔）", 1),
          "C5L_Spacer_Ring_Lower_Lid_Hinge": ("Spacer Ring, lower lid (+2 hinge holes)", "盖子下排垫圈（+2合页孔）", 1), "C6_Ceramic_Foot": ("Ceramic Foot", "陶瓷脚", 3)}
 rows, big = [], (0, None)
@@ -177,12 +179,12 @@ C1: OD 92.5 / ID 81.5, h {H}; 4 glass slots 10.5 wide x {P.slot_depth} deep, R5.
     热电偶孔 6.4，314.6 度，高 8.2；加热丝螺旋槽：30 圈，高 15.5 至 66.5，宽 1.0，深 0.6。
 C2: OD 92.5, {bd} overall: {bd - 1.5:.1f} body + raised centre 77.0 x 1.0 with a 0.5 taper. 外径 92.5，总厚 {bd}（{bd - 1.5:.1f} 主体 + 中间凸台 77.0 x 1.0，0.5 斜边）。
 C3: OD 92.5, 6.0 overall: 4.5 body + raised centre 77.0 x 1.0 with a 0.5 taper. 外径 92.5，总厚 6.0（4.5 主体 + 中间凸台 77.0 x 1.0，0.5 斜边）。
-C5 (all 5 rings, 3 body + 2 lid, 10 mm tall): ID {2*SP_RI:.1f} / OD {2*SP_RO:.1f}, {len(BOLT)} radial holes 6.6 at mid height (C5T / C5L: + 2 hinge holes), at {BOLT[0]:g} + n x {BOLT[1]-BOLT[0]:g} deg. C5（全部 5 个垫圈，机体 3 个 + 盖子 2 个，高 10 mm）：内径 {2*SP_RI:.1f} / 外径 {2*SP_RO:.1f}，{len(BOLT)} 个径向孔 6.6，位于中间高度，角度 {BOLT[0]:g} + n x {BOLT[1]-BOLT[0]:g} 度。
+C5 (4 rings 10 mm tall: seat, top, 2 lid; the bottom ring C5B is 12.7 tall, holes 7.7 up, so it stands on the 04 floor with its holes on the bolt line): ID {2*SP_RI:.1f} / OD {2*SP_RO:.1f}, {len(BOLT)} radial holes 6.6 at mid height (C5T / C5L: + 2 hinge holes), at {BOLT[0]:g} + n x {BOLT[1]-BOLT[0]:g} deg. C5（4 个垫圈高 10 mm：座、顶、盖子 2 个；底部垫圈 C5B 高 12.7，孔离底 7.7，立在 04 底盖上，孔正对螺栓线）：内径 {2*SP_RI:.1f} / 外径 {2*SP_RO:.1f}，{len(BOLT)} 个径向孔 6.6，位于中间高度，角度 {BOLT[0]:g} + n x {BOLT[1]-BOLT[0]:g} 度。
 C6: post 20 x 20 on a base 28 x 5 (25 tall), leg screw hole 5.5 through (M5). 立柱 20 x 20，底座 28 x 5（高 25），通孔 5.5 用于 M5 脚螺丝。
 
-FASTENERS NOT INCLUDED, BUY THEM: {5*len(BOLT)} M6 bolts for the rings + 2 M6 x 16 + 2 M6 x 18 for the hinge (no loose M6 nuts:
-the nuts are part of the parts), 2 M4 screws (handle), 3 leg screws M5 x 40 socket head + washers + nuts.
-紧固件不包含，请购买：圈螺栓 {5*len(BOLT)} 颗 M6，合页 2 颗 M6 x 16 + 2 颗 M6 x 18（不需要散装 M6 螺母：螺母是零件的一部分），2 个 M4 螺丝（提手），3 个 M5 x 40 内六角脚螺丝 + 垫片 + 螺母。
+FASTENERS NOT INCLUDED, BUY THEM: {5*len(BOLT)} M6 bolts for the rings + 2 M6 x 16 + 2 M6 x 18 for the hinge + 5 loose M6 nuts for 01's bottom row (every other nut is
+part of its part), 2 M4 screws (handle), 3 leg screws M5 x 40 socket head + washers + nuts.
+紧固件不包含，请购买：圈螺栓 {5*len(BOLT)} 颗 M6，合页 2 颗 M6 x 16 + 2 颗 M6 x 18 + 01 底圈 5 颗散装 M6 螺母（其余螺母是零件的一部分），2 个 M4 螺丝（提手），3 个 M5 x 40 内六角脚螺丝 + 垫片 + 螺母。
 
 Part 14 Steel Tray is NOT in this round (it stays in the design).
 14 号钢托盘本次不打印（仍保留在设计中）。

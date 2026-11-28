@@ -100,7 +100,7 @@ Crank the temperature up. Walk away. The oven burns off all char, resin, and bui
 | Inner housing | 0.8mm 304 or 430 SS / aluminized steel (see metal spec above) |
 | Outer mesh | 1.2mm perforated 304 stainless steel |
 | Insulation gap | 14.6mm between ceramic and inner tube (20.6mm before 2026-11-12, 24.6mm before 2026-11-08) |
-| Spacer rings | 5x ceramic, all 10mm, ID 124.1 / OD 129.3 (fill the 3.0mm air gap) |
+| Spacer rings | 5x ceramic, ID 124.1 / OD 129.3 (fill the 3.0mm air gap): 4 x 10mm, the bottom ring 12.7mm (stands on the bottom cap floor, holes on the bolt line) |
 | Controller | REX-C100 PID + SSR + DH48S timer |
 | Legs | 3x ceramic feet, 120° apart, M5 leg screws |
 

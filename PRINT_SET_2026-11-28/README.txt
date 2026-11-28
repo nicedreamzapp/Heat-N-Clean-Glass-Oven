@@ -32,7 +32,7 @@ Metal parts copy the machining package FAB_PACKAGE_2026-11-28. Sheet walls are 0
 Ceramic parts (C1-C6) are drawn at the measured ceramic sizes; STEP files for them are in STEP/.
 陶瓷件（C1-C6）按实测陶瓷尺寸绘制，其 STEP 文件在 STEP/ 文件夹。
 
-TOTAL: 24 pieces, 20 files.   合计：24 件，20 个文件。
+TOTAL: 24 pieces, 21 files.   合计：24 件，21 个文件。
 Largest part 134.9 x 134.5 x 41.2 mm (05_One_Piece_Top_Cap): every part fits a 256 x 256 x 256 mm bed.
 最大零件 134.9 x 134.5 x 41.2 mm：全部零件可放入 256 x 256 x 256 mm 打印平台。
 
@@ -53,7 +53,8 @@ H3_Hinge_Pin.stl                    Hinge Pin 6 mm 合页销 6mm                
 C1_Ceramic_Heater_Core.stl          Ceramic Heater Core 陶瓷加热芯                     1     92.5 x 92.5 x 90.4
 C2_Ceramic_Base_Disk.stl            Ceramic Base Disk 陶瓷底盘                        1     92.5 x 92.5 x 4.9
 C3_Ceramic_Lid_Disk.stl             Ceramic Lid Disk 陶瓷盖盘                         1     92.5 x 92.5 x 6.0
-C5_Spacer_Ring_10mm.stl             Ceramic Spacer Ring 10 mm (bottom, seat, upper lid) 陶瓷垫圈 10mm（底、座、盖上）  3     129.3 x 129.3 x 10.0
+C5_Spacer_Ring_10mm.stl             Ceramic Spacer Ring 10 mm (seat, upper lid) 陶瓷垫圈 10mm（座、盖上）  2     129.3 x 129.3 x 10.0
+C5B_Spacer_Ring_Bottom_12_7mm.stl   Ceramic Spacer Ring, bottom, 12.7 mm (stands on the cap floor) 底部陶瓷垫圈 12.7mm（立在底盖上）  1     129.3 x 129.3 x 12.7
 C5T_Spacer_Ring_Top_Hinge.stl       Spacer Ring, top (+2 hinge holes) 顶部垫圈（+2合页孔）  1     129.3 x 129.3 x 10.0
 C5L_Spacer_Ring_Lower_Lid_Hinge.stl Spacer Ring, lower lid (+2 hinge holes) 盖子下排垫圈（+2合页孔）  1     129.3 x 129.3 x 10.0
 C6_Ceramic_Foot.stl                 Ceramic Foot 陶瓷脚                              3     28.0 x 28.0 x 25.0
@@ -65,12 +66,12 @@ C1: OD 92.5 / ID 81.5, h 90.4; 4 glass slots 10.5 wide x 23.5 deep, R5.25 round 
     热电偶孔 6.4，314.6 度，高 8.2；加热丝螺旋槽：30 圈，高 15.5 至 66.5，宽 1.0，深 0.6。
 C2: OD 92.5, 4.9 overall: 3.4 body + raised centre 77.0 x 1.0 with a 0.5 taper. 外径 92.5，总厚 4.9（3.4 主体 + 中间凸台 77.0 x 1.0，0.5 斜边）。
 C3: OD 92.5, 6.0 overall: 4.5 body + raised centre 77.0 x 1.0 with a 0.5 taper. 外径 92.5，总厚 6.0（4.5 主体 + 中间凸台 77.0 x 1.0，0.5 斜边）。
-C5 (all 5 rings, 3 body + 2 lid, 10 mm tall): ID 124.1 / OD 129.3, 5 radial holes 6.6 at mid height (C5T / C5L: + 2 hinge holes), at 41.5 + n x 72 deg. C5（全部 5 个垫圈，机体 3 个 + 盖子 2 个，高 10 mm）：内径 124.1 / 外径 129.3，5 个径向孔 6.6，位于中间高度，角度 41.5 + n x 72 度。
+C5 (4 rings 10 mm tall: seat, top, 2 lid; the bottom ring C5B is 12.7 tall, holes 7.7 up, so it stands on the 04 floor with its holes on the bolt line): ID 124.1 / OD 129.3, 5 radial holes 6.6 at mid height (C5T / C5L: + 2 hinge holes), at 41.5 + n x 72 deg. C5（4 个垫圈高 10 mm：座、顶、盖子 2 个；底部垫圈 C5B 高 12.7，孔离底 7.7，立在 04 底盖上，孔正对螺栓线）：内径 124.1 / 外径 129.3，5 个径向孔 6.6，位于中间高度，角度 41.5 + n x 72 度。
 C6: post 20 x 20 on a base 28 x 5 (25 tall), leg screw hole 5.5 through (M5). 立柱 20 x 20，底座 28 x 5（高 25），通孔 5.5 用于 M5 脚螺丝。
 
-FASTENERS NOT INCLUDED, BUY THEM: 25 M6 bolts for the rings + 2 M6 x 16 + 2 M6 x 18 for the hinge (no loose M6 nuts:
-the nuts are part of the parts), 2 M4 screws (handle), 3 leg screws M5 x 40 socket head + washers + nuts.
-紧固件不包含，请购买：圈螺栓 25 颗 M6，合页 2 颗 M6 x 16 + 2 颗 M6 x 18（不需要散装 M6 螺母：螺母是零件的一部分），2 个 M4 螺丝（提手），3 个 M5 x 40 内六角脚螺丝 + 垫片 + 螺母。
+FASTENERS NOT INCLUDED, BUY THEM: 25 M6 bolts for the rings + 2 M6 x 16 + 2 M6 x 18 for the hinge + 5 loose M6 nuts for 01's bottom row (every other nut is
+part of its part), 2 M4 screws (handle), 3 leg screws M5 x 40 socket head + washers + nuts.
+紧固件不包含，请购买：圈螺栓 25 颗 M6，合页 2 颗 M6 x 16 + 2 颗 M6 x 18 + 01 底圈 5 颗散装 M6 螺母（其余螺母是零件的一部分），2 个 M4 螺丝（提手），3 个 M5 x 40 内六角脚螺丝 + 垫片 + 螺母。
 
 Part 14 Steel Tray is NOT in this round (it stays in the design).
 14 号钢托盘本次不打印（仍保留在设计中）。

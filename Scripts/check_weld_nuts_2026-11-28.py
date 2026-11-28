@@ -38,7 +38,7 @@ def nut(a, rf, z): return hexr(a, rf + 0.05 - 5.0, rf + 0.05, z, flats_up=abs(z 
 # 185.5 nut moves 1.6 inward and its corner reaches the 173 deg Skutt lip (0.00 mm); the nut alone is 0.42 clear.
 def loose(a): return hexr(a, R01I - 5.2, R01I, -24.0)
 SPI, SPO = 62.05, 64.65
-SPACERS = {"bottom": (-29.0, -19.0, -24.0, B), "seat": (-2.85, 7.15, 2.15, B), "top": (ZT - 5, ZT + 5, ZT, B + HB),
+SPACERS = {"bottom": (-31.7, -19.0, -24.0, B), "seat": (-2.85, 7.15, 2.15, B), "top": (ZT - 5, ZT + 5, ZT, B + HB),
            "lower lid": (ZLL - 5, ZLL + 5, ZLL, B + HL), "upper lid": (ZUL - 5, ZUL + 5, ZUL, B)}
 SP = {k: ring(SPI, SPO, z0, z1) - Compound(children=[rcyl(a, SPI - 1, SPO + 1, zb, 3.3) for a in angs]) for k, (z0, z1, zb, angs) in SPACERS.items()}
 CER = {"ceramic core": ring(40.75, 46.25, 4.46, 94.86), "base disk": Pos(0, 0, -0.44) * Cylinder(46.25, 4.9, align=(Align.CENTER, Align.CENTER, Align.MIN)),
