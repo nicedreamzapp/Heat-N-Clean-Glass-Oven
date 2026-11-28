@@ -30,6 +30,10 @@ canvas{display:block;width:100%;height:100%}
   #key{font-size:11px;padding:6px 8px;left:8px;max-width:calc(100% - 16px);bottom:10px;gap:3px 10px}
   #key i{width:10px;height:10px}
 }
+#chip{position:absolute;top:6px;left:8px;z-index:11;font-size:13px;padding:5px 11px;border-radius:14px;border:1px solid #d08a00;background:#fff;color:#16181d;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer;display:none}
+.zh{display:none} body.zhon .zh{display:inline}
+body:not(.zhon) #oldnew p br{display:none}
+@media (max-width:700px){ #chip{display:block} #step{display:none;top:40px} body.stepopen #step{display:block} }
 #oldnew{position:absolute;right:12px;top:8px;z-index:15;max-width:min(560px,calc(100% - 24px));max-height:calc(100% - 70px);overflow:auto;background:#fff;border-left:5px solid #ff6a00;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.4;box-shadow:0 4px 18px rgba(0,0,0,.15)}
 #oldnew.hide{display:none} #oldnew p{margin-top:7px} #oldnew span{color:#555} #oldnew #onx{float:right;border:0;background:none;font-size:18px;cursor:pointer}
 </style></head><body>
@@ -38,7 +42,7 @@ canvas{display:block;width:100%;height:100%}
   <div id="tabs"><button data-t="build">Build animation</button><button data-t="whole">Whole oven</button><button data-t="base">Base</button><button data-t="lid">Lid</button></div>
   <div id="ctl">
     <b id="title"></b>
-    <button id="play" data-tabs="build">❚❚ Pause</button><button id="prev" data-tabs="build">◀ Back</button><button id="next" data-tabs="build">Next ▶</button><button id="again" data-tabs="build">↻ Restart</button><button id="onb" data-tabs="build">Old vs new</button>
+    <button id="play" data-tabs="build">❚❚ Pause</button><button id="prev" data-tabs="build">◀ Back</button><button id="next" data-tabs="build">Next ▶</button><button id="again" data-tabs="build">↻ Restart</button><button id="onb" data-tabs="build">Old vs new</button><button id="zhb" data-tabs="build">中文</button>
     <button id="lidb" data-tabs="whole">Close lid</button>
     <button id="btn" data-tabs="whole base lid">Separate</button><input id="sl" data-tabs="whole base lid" type="range" min="0" max="1" step="0.01" value="0"><span id="mode" data-tabs="whole base lid">assembled</span>
     <button id="cut" data-tabs="build whole base lid">Cut in half</button>
@@ -48,15 +52,15 @@ canvas{display:block;width:100%;height:100%}
 </div>
 <div id="stage">
 <div id="loading">Loading…</div>
-<div id="step" class="hide"></div>
+<div id="step" class="hide"></div><button id="chip" class="hide"></button>
 <div id="oldnew" class="hide"><b>Old way vs new way · 旧方法和新方法</b><button id="onx">✕</button>
-<p><b>Bottom row ×5.</b> Before: the nuts sat inside 01 and were sealed under 03 for good. Now: welded inside 01, you bolt from outside, and it comes apart later.<br><span>底圈 ×5。以前：螺母在 01 里面，被 03 永久封在下面。现在：焊在 01 里面，从外面拧螺栓，以后能拆。</span></p>
-<p><b>Seat row ×5.</b> Before: you held the nuts behind the 03 wall from inside the tube. Now: welded to the 03 wall, bolts from outside.<br><span>座圈 ×5。以前：要从管子里面扶住 03 墙后面的螺母。现在：焊在 03 墙上，螺栓从外面装。</span></p>
-<p><b>Top row ×5.</b> Before: impossible, the nuts were buried behind the core and 14.6 mm of insulation. Now: welded inside the top of 01, so core, insulation and cap go in first and the bolts go in last.<br><span>顶圈 ×5。以前：根本装不了，螺母埋在加热芯和 14.6 mm 保温棉后面。现在：焊在 01 顶部里面，先装加热芯、保温棉和顶盖，最后装螺栓。</span></p>
-<p><b>Lower lid row ×5.</b> Before: you held the nuts behind the 09 wall. Now: welded to 09.<br><span>盖子下圈 ×5。以前：要扶住 09 墙后面的螺母。现在：焊在 09 上。</span></p>
-<p><b>Upper lid row ×5.</b> Before: you held the nuts inside 06. Now: welded inside 06.<br><span>盖子上圈 ×5。以前：要在 06 里面扶住螺母。现在：焊在 06 里面。</span></p>
-<p><b>Hinge.</b> Before: on a lid bolt at 257.5°. Now: centred at 292.5° in the slot-free arc, on its own 2 holes per leaf, with weld nuts.<br><span>合页。以前：装在 257.5° 的盖子螺栓上。现在：中心在没有玻璃槽那段弧的 292.5°，每片有自己的 2 个孔和焊接螺母。</span></p>
-<p><b>The shop welds all 29 nuts at the factory before shipping.</b> Assembly is about 5-6 min vs 45-60+ (an estimate), and the oven can be taken apart for service.<br><span>工厂在出厂前把 29 颗螺母全部焊好。装配大约 5-6 分钟，以前要 45-60 分钟以上（估计），而且炉子可以拆开维修。</span></p>
+<p><b>Bottom row ×5.</b> Before: the nuts sat inside 01 and were sealed under 03 for good. Now: welded inside 01, you bolt from outside, and it comes apart later.<br><span class="zh">底圈 ×5。以前：螺母在 01 里面，被 03 永久封在下面。现在：焊在 01 里面，从外面拧螺栓，以后能拆。</span></p>
+<p><b>Seat row ×5.</b> Before: you held the nuts behind the 03 wall from inside the tube. Now: welded to the 03 wall, bolts from outside.<br><span class="zh">座圈 ×5。以前：要从管子里面扶住 03 墙后面的螺母。现在：焊在 03 墙上，螺栓从外面装。</span></p>
+<p><b>Top row ×5.</b> Before: impossible, the nuts were buried behind the core and 14.6 mm of insulation. Now: welded inside the top of 01, so core, insulation and cap go in first and the bolts go in last.<br><span class="zh">顶圈 ×5。以前：根本装不了，螺母埋在加热芯和 14.6 mm 保温棉后面。现在：焊在 01 顶部里面，先装加热芯、保温棉和顶盖，最后装螺栓。</span></p>
+<p><b>Lower lid row ×5.</b> Before: you held the nuts behind the 09 wall. Now: welded to 09.<br><span class="zh">盖子下圈 ×5。以前：要扶住 09 墙后面的螺母。现在：焊在 09 上。</span></p>
+<p><b>Upper lid row ×5.</b> Before: you held the nuts inside 06. Now: welded inside 06.<br><span class="zh">盖子上圈 ×5。以前：要在 06 里面扶住螺母。现在：焊在 06 里面。</span></p>
+<p><b>Hinge.</b> Before: on a lid bolt at 257.5°. Now: centred at 292.5° in the slot-free arc, on its own 2 holes per leaf, with weld nuts.<br><span class="zh">合页。以前：装在 257.5° 的盖子螺栓上。现在：中心在没有玻璃槽那段弧的 292.5°，每片有自己的 2 个孔和焊接螺母。</span></p>
+<p><b>The shop welds all 29 nuts at the factory before shipping.</b> Assembly is about 5-6 min vs 45-60+ (an estimate), and the oven can be taken apart for service.<br><span class="zh">工厂在出厂前把 29 颗螺母全部焊好。装配大约 5-6 分钟，以前要 45-60 分钟以上（估计），而且炉子可以拆开维修。</span></p>
 </div>
 <div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff6a00"></i>weld nuts (welded in their part)</span><span><i style="background:#c0c6cf;border:1px solid #888"></i>hinge 292.5°</span></div>
 <div id="bar" class="hide"><i></i></div>
@@ -71,6 +75,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { makeLabeler } from './viewer-labels.js';
+import { makeHardPart } from './viewer-hardpart.js';
 // One page, one three.js scene, four tabs, built from the same code as the single pages:
 //   Build animation = viewer-oven-build.html (the oven builds itself, lid closes at the end)
 //   Whole oven      = viewer-complete.html  (lid open on its hinge, separate / assemble)
@@ -80,7 +85,8 @@ import { makeLabeler } from './viewer-labels.js';
 // that part's first step and moves with it; the hinge H1/H2/H3 is at 292.5° on its own bolts.
 // The 2026-11-28 meshes (viewer-full/, viewer-lid-full/) are loaded once and shared by every tab.
 // "Cut in half" is one switch for all tabs and works live, also while the build animation plays.
-// Hash: #build | #whole | #base | #lid, plus ,cut ,separated ,assembled ,closed (e.g. #build,cut).
+// Hash: #build | #whole | #base | #lid, plus ,cut ,separated ,assembled ,closed (e.g. #build,cut); #build,hard opens paused on the hard part, cut in half.
+// Step text is English only unless the 中文 button is on; on a phone it is closed behind the step chip until tapped.
 const PARTS=[
   {f:'feet',col:'cer'},{f:'legscrews',col:'bolt'},{f:'04',col:'cap'},{f:'spacer_bot',col:'cer'},{f:'bolts_bot',col:'bolt',radial:true},
   {f:'03',col:'sup'},{f:'basedisk',col:'disk'},{f:'spacer_seat',col:'cer'},{f:'bolts_seat',col:'bolt',radial:true},{f:'01',col:'in'},
@@ -115,6 +121,8 @@ const VIEWS={
 const STEPS=[
  {add:['04'],how:'down',t:'1. Bottom Cap 04 on the bench, rim up (Ø134.7).',z:'底盖 04 放在台面上，边朝上（Ø134.7）。'},
  {add:['feet','legscrews'],how:'up',t:'2. 3 ceramic feet screwed onto the cap now, before anything else (03 has no leg holes).',z:'现在先把 3 个陶瓷脚拧到底盖上（03 没有脚孔）。'},
+ {add:[],hard:'clash',d:7,t:'The hard part, at the factory: 03 into 01.',z:'难点（在工厂）：把 03 放进 01。'},
+ {add:[],hard:'fix',d:8,t:'The fix, at the factory: 03 in first, then the top nuts.',z:'解决（在工厂）：先放 03，再焊顶部螺母。'},
  {add:['01','03'],how:'down',t:'3. Inner Wall Tube 01 stands inside the cap. It comes from the factory with its 12 orange weld nuts welded inside, and with Support Ring 03 (5 weld nuts on its wall) already in it: 03 cannot pass the nuts, so the shop puts it in before welding the top nuts. Under 03 is the 25 mm chamber for the lead crimps.',z:'内壁管 01 立在底盖里。出厂时 01 里面已焊好 12 颗橙色焊接螺母，支撑环 03（墙上 5 颗焊接螺母）也已经在里面：03 过不去螺母，所以工厂在焊顶部螺母之前先把它放进去。03 下面是 25 mm 的接线压接空间。'},
  {add:['spacer_bot'],how:'down',t:'4. Bottom ceramic spacer slides down over the inner tube; holes lined up.',z:'底部陶瓷垫环套在内管外，孔对齐。'},
  {add:['02'],how:'down',t:'5. Outer Perforated Tube 02 slides down over everything (OD 131.7).',z:'外冲孔管 02 套在外面（外径 131.7）。'},
@@ -141,7 +149,14 @@ const STEPS=[
  {add:['h3'],how:'down',lid:'hang',t:'26. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
  {add:[],lid:'close',t:'27. Close the lid. Done: the 2026-11-28 oven, 29 weld nuts, no loose nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：2026-11-28 版炉子，29 颗焊接螺母，没有散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
 ];
-const DUR=3.6, ANIM=1.5, LIFT=150, OPEN=110, TOTAL=STEPS.length*DUR+2.5, GAP=40, RADIAL=70;
+const DUR=3.6, ANIM=1.5, LIFT=150, OPEN=110, GAP=40, RADIAL=70;
+// per-step start times: normal steps DUR, the 2 hard-part steps longer (s.d)
+const SD=STEPS.map(s=>s.d||DUR), ST=[]; { let a=0; SD.forEach(d=>{ ST.push(a); a+=d; }); }
+const TOTAL=ST[ST.length-1]+SD[SD.length-1]+2.5, NREAL=STEPS.filter(s=>!s.hard).length;
+const stepAt=t=>{ let n=0; while(n<STEPS.length-1&&ST[n+1]<=t) n++; return n; };
+const realNo=n=>STEPS.slice(0,n+1).filter(s=>!s.hard).length;
+function stepHTML(n){ const s=STEPS[n], hd=s.hard?'The hard part<span class="zh"> · 难点</span>':`Step ${realNo(n)} of ${NREAL}<span class="zh"> · 第 ${realNo(n)} 步，共 ${NREAL} 步</span>`;
+  return `<small>${hd}</small>${s.t}<span class="zh"><br><span style="color:#444">${s.z}</span></span>`; }
 const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
 const V='?v='+Date.now();
 THREE.Object3D.DEFAULT_UP.set(0,0,1);
@@ -184,6 +199,10 @@ PARTS.forEach((p,i)=>{ const m=models[i]; if(!m) return; paint(m,COL[p.col]); m.
   if(p.radial){ it.kids=[]; m.traverse(ch=>{ if(ch.isMesh){ const b=new THREE.Box3().setFromObject(ch), cc=b.getCenter(new THREE.Vector3());
     it.kids.push({o:ch,dir:new THREE.Vector3(cc.x,cc.y,0).normalize(),base:ch.position.clone()}); } }); }
   it.g=new THREE.Group(); it.g.add(m); (p.lid?lidInner:scene).add(it.g); });
+const HAZ=(22.5-180)*Math.PI/180+0.35;   // hard-part camera azimuth: nearly square to the build cut face (normal at 22.5°)
+const HP=makeHardPart({byF,scene,host:document.getElementById('stage'),cam,canvas,
+  avoidTop:()=>{ const s=document.getElementById('step'), c=document.getElementById('chip'); const el=s.offsetHeight?s:c; return el.offsetHeight?el.offsetTop+el.offsetHeight+6:6; },
+  avoidBottom:()=>document.getElementById('key').offsetHeight+18});
 const missing=PARTS.filter(p=>!byF[p.f]).map(p=>p.f); if(missing.length) console.warn('missing meshes:',missing.join(', '));
 
 // per-tab views: wrappers around the shared parts, each with its own label text, stacking offset and labeler
@@ -217,10 +236,11 @@ dimLine([61.65,-2,20],[64.65,-2,20],'3.0 mm tube gap (spacer rings)',78,8);
 dimLine([42,-2,-0.44],[42,-2,-31.7],'31.3 mm base disk to floor',60,-40);
 
 const $=id=>document.getElementById(id);
-const stepEl=$('step'), barEl=document.querySelector('#bar i'), sl=$('sl'), btn=$('btn'), mode=$('mode'), lbtn=$('lbtn'), cutb=$('cut'), playb=$('play'), lidb=$('lidb');
+const stepEl=$('step'), chipEl=$('chip'), barEl=document.querySelector('#bar i'), sl=$('sl'), btn=$('btn'), mode=$('mode'), lbtn=$('lbtn'), cutb=$('cut'), playb=$('play'), lidb=$('lidb');
 const H=location.hash.slice(1).split(',');
 let tab='build', cutOn=false, lidAng=H.includes('closed')?0:110;
-function setClip(){ const pl=cutOn?[CLIP[tab]]:[]; items.forEach(it=>it.m.traverse(ch=>{ if(ch.isMesh) ch.material.clippingPlanes=pl; })); }
+let hardNow=false;
+function setClip(){ const pl=(cutOn||(tab==='build'&&hardNow))?[CLIP[tab]]:[]; items.forEach(it=>it.m.traverse(ch=>{ if(ch.isMesh) ch.material.clippingPlanes=pl; })); }
 function setHot(on){ items.forEach(it=>it.m.traverse(ch=>{ if(ch.isMesh) ch.material.emissive.setHex(ch.userData.em0); })); }
 
 // ---------- build animation (viewer-oven-build.html) ----------
@@ -231,35 +251,44 @@ const iH=STEPS.findIndex(s=>s.lid==='hang'), iC=STEPS.findIndex(s=>s.lid==='clos
 const BBOX=new THREE.Box3(); items.forEach(it=>{ const b=it.bb.clone(); if(it.p.lid) b.translate(new THREE.Vector3(0,0,LIFT)); BBOX.union(b); });
 BBOX.max.z+=60; BBOX.min.z-=30; const BCT=BBOX.getCenter(new THREE.Vector3()); BCT.z-=10; let camDist=1;
 const NARROW=()=>innerWidth<=700;
-function fitBuild(){ const sz=BBOX.getSize(new THREE.Vector3()); const vf=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+// hard-part view: 01 + 03 only, at the factory, closer in
+const HBOX=new THREE.Box3(new THREE.Vector3(-62,-62,-32),new THREE.Vector3(62,62,112)); const HCT=HBOX.getCenter(new THREE.Vector3()); let camDistH=1;
+function fitBuild(){ const vf=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
   const w=canvas.clientWidth, h=canvas.clientHeight; let top=0, bot=0;
-  if(tab==='build'&&NARROW()){ top=stepEl.offsetTop+stepEl.offsetHeight+6; bot=$('key').offsetHeight+16; }
+  if(tab==='build'&&NARROW()){ top=chipEl.offsetTop+chipEl.offsetHeight+6; bot=$('key').offsetHeight+16; }   // phone: the step text is closed, only the chip takes room
   const hEff=Math.max(120,h-top-bot);
-  camDist=Math.max(sz.z*0.5/(vf*hEff/h), Math.max(sz.x,sz.y)*0.5/(vf*cam.aspect))*1.05+Math.max(sz.x,sz.y)*0.15;
+  const D=(sz,m)=>Math.max(sz.z*0.5/(vf*hEff/h), Math.max(sz.x,sz.y)*0.5/(vf*cam.aspect))*1.05+Math.max(sz.x,sz.y)*m;
+  camDist=D(BBOX.getSize(new THREE.Vector3()),0.15); camDistH=D(HBOX.getSize(new THREE.Vector3()),0.1)*(NARROW()?1:1.12);
   if(top||bot) cam.setViewOffset(w,h,0,-(top-bot)/2,w,h); else cam.clearViewOffset(); }
-function stepCardHeight(){ if(!NARROW()){ stepEl.style.minHeight=''; return; }   // phone: card keeps the height of its longest step, so the view never jumps
-  const keep=stepEl.innerHTML; stepEl.style.minHeight=''; let mx=0;
-  STEPS.forEach((s,n)=>{ stepEl.innerHTML=`<small>Step ${n+1} of ${STEPS.length} · 第 ${n+1} 步，共 ${STEPS.length} 步</small>${s.t}<br><span>${s.z}</span>`; mx=Math.max(mx,stepEl.offsetHeight); });
-  stepEl.innerHTML=keep; stepEl.style.minHeight=mx+'px'; }
+function setChip(n){ const s=STEPS[n], lab=s.hard?'Hard part':`Step ${realNo(n)}/${NREAL}`;
+  chipEl.textContent=document.body.classList.contains('stepopen')?'✕ '+lab:lab+' ⓘ'; }
 function buildState(t){
-  const n=Math.max(0,Math.min(STEPS.length-1,Math.floor(t/DUR))), e=ease((t-n*DUR)/ANIM);
+  const n=stepAt(t), u=t-ST[n], e=ease(u/ANIM), hs=STEPS[n].hard;
+  if(!!hs!==hardNow){ hardNow=!!hs; setClip(); if(!hardNow&&HP) HP.off(); }
   items.forEach(it=>{ const k=stepIn[it.p.f]; const vis=k!==undefined&&k<=n; it.g.visible=vis; if(!vis) return;
     const f=(k===n)?1-e:0, how=STEPS[k].how; it.g.position.set(0,0,how==='down'?160*f:how==='up'?-120*f:0);
     if(it.kids) it.kids.forEach(kd=>kd.o.position.copy(kd.base).addScaledVector(kd.dir,how==='in'?60*f:0));
     if(!it.kids && how==='in') it.g.position.set(60*f*Math.cos(HA),60*f*Math.sin(HA),0);
-    const hot=(k===n)&&t-n*DUR<DUR-0.3; it.m.traverse(ch=>{ if(ch.isMesh) ch.material.emissive.setHex(hot?0x332200:ch.userData.em0); }); });
+    const hot=(k===n)&&u<SD[n]-0.3; it.m.traverse(ch=>{ if(ch.isMesh) ch.material.emissive.setHex(hot?0x332200:ch.userData.em0); }); });
+  if(hs) items.forEach(it=>{ if(it.p.f!=='01'&&it.p.f!=='03') it.g.visible=false; });   // at the factory: only 01 and 03
   let lz=LIFT, ang=0;
   if(n>=iH){ const eh=n===iH?e:1; lz=LIFT*(1-eh); ang=OPEN*eh; }
   if(n>=iC){ const ec=n===iC?e:1; lz=0; ang=OPEN*(1-ec); }
   lidOuter.position.set(0,0,lz); lidPivot.quaternion.setFromAxisAngle(HAX,ang*Math.PI/180);
-  if(n!==lastStep){ lastStep=n; stepEl.innerHTML=`<small>Step ${n+1} of ${STEPS.length} · 第 ${n+1} 步，共 ${STEPS.length} 步</small>${STEPS[n].t}<br><span style="color:#444">${STEPS[n].z}</span>`; }
+  if(n!==lastStep){ lastStep=n; stepEl.innerHTML=stepHTML(n); setChip(n); }
   barEl.style.width=(100*Math.min(1,t/TOTAL))+'%';
-  if(!userCam){ const a=-2.08+0.45*Math.min(1,t/TOTAL), el=0.36, r=camDist;   // slow quarter turn while it builds
+  if(!userCam){ if(hs){ const a=HAZ, el=0.30, r=camDistH;   // hard part: square onto the cut face, close in on 01
+      cam.position.set(HCT.x+r*Math.cos(a)*Math.cos(el),HCT.y+r*Math.sin(a)*Math.cos(el),HCT.z+r*Math.sin(el)); ctl.target.copy(HCT); }
+    else { const a=-2.08+0.45*Math.min(1,t/TOTAL), el=0.36, r=camDist;   // slow quarter turn while it builds
     cam.position.set(BCT.x+r*Math.cos(a)*Math.cos(el),BCT.y+r*Math.sin(a)*Math.cos(el),BCT.z+r*Math.sin(el)); ctl.target.copy(BCT); } }
+  if(hs&&HP) HP.apply(hs,u); }
 function setPlaying(p){ playing=p; playb.textContent=playing?'❚❚ Pause':'▶ Play'; }
 playb.onclick=()=>{ if(!playing&&t>=TOTAL) t=0; setPlaying(!playing); };
-$('next').onclick=()=>{ t=Math.min(STEPS.length-1,Math.floor(t/DUR)+1)*DUR; };
-$('prev').onclick=()=>{ t=Math.max(0,Math.floor(t/DUR)-1)*DUR; };
+$('next').onclick=()=>{ t=ST[Math.min(STEPS.length-1,stepAt(t)+1)]; };
+$('prev').onclick=()=>{ t=ST[Math.max(0,stepAt(t)-1)]; };
+chipEl.onclick=()=>{ document.body.classList.toggle('stepopen'); setChip(stepAt(t)); };
+stepEl.onclick=()=>{ if(NARROW()){ document.body.classList.remove('stepopen'); setChip(stepAt(t)); } };
+const zhb=$('zhb'); zhb.onclick=()=>{ const on=document.body.classList.toggle('zhon'); zhb.classList.toggle('on',on); };
 $('again').onclick=()=>{ t=0; userCam=false; setPlaying(true); };
 
 // ---------- whole / base / lid (viewer-complete.html, viewer-base-full.html, viewer-lid-full.html) ----------
@@ -304,9 +333,10 @@ function setTab(name){ tab=name;
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===name));
   document.querySelectorAll('#ctl [data-tabs]').forEach(el=>el.classList.toggle('show',el.dataset.tabs.split(' ').includes(name)));
   $('title').textContent=TITLES[name];
-  stepEl.classList.toggle('hide',name!=='build'); $('bar').classList.toggle('hide',name!=='build');
+  stepEl.classList.toggle('hide',name!=='build'); chipEl.classList.toggle('hide',name!=='build'); $('bar').classList.toggle('hide',name!=='build');
   Object.values(VIEWS).forEach(v=>v.LB.setVisible(false)); dimG.visible=false; setHot(false); setClip();
-  if(name==='build'){ lastStep=-1; userCam=false; stepCardHeight(); fitBuild(); buildState(t); syncBtns(VIEWS.whole); return; }
+  if(name!=='build'&&HP){ hardNow=false; HP.off(); }
+  if(name==='build'){ lastStep=-1; userCam=false; fitBuild(); buildState(t); syncBtns(VIEWS.whole); return; }
   cam.clearViewOffset();
   const v=VIEWS[name], inV=new Set(v.w.map(w=>w.f)); items.forEach(it=>{ it.g.visible=inV.has(it.p.f); it.g.position.set(0,0,0);
     if(it.kids) it.kids.forEach(kd=>kd.o.position.copy(kd.base)); });
@@ -315,7 +345,7 @@ function setTab(name){ tab=name;
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.t!==tab) setTab(b.dataset.t); });
 
 function fit(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); cam.aspect=w/h;
-  if(tab==='build'){ stepCardHeight(); fitBuild(); } cam.updateProjectionMatrix();
+  if(tab==='build') fitBuild(); cam.updateProjectionMatrix();
   if(tab!=='build'){ const v=cur(); frame(v,v.k); } }
 new ResizeObserver(fit).observe($('stage'));
 $('loading').remove();
@@ -323,8 +353,9 @@ $('loading').remove();
 if(H.includes('separated')) Object.values(VIEWS).forEach(v=>v.k=v.goal=1);
 if(H.includes('assembled')) Object.values(VIEWS).forEach(v=>v.k=v.goal=0);
 fit(); setTab(['build','whole','base','lid'].find(n=>H.includes(n))||'build');
-if(H.includes('cut')) cutb.onclick();
-if(H.includes('paused')) setPlaying(false);
+if(H.includes('hard')){ t=ST[STEPS.findIndex(s=>s.hard==='clash')]+3.0; }   // #build,hard: paused on the clash, cut in half
+if(H.includes('cut')||H.includes('hard')) cutb.onclick();
+if(H.includes('paused')||H.includes('hard')) setPlaying(false);
 window.__oven={setTab,get t(){return t;},set t(v){t=v;},setPlaying,get cut(){return cutOn;},TOTAL,cam,ctl,look:(x,y,z,d,az,el)=>{ userCam=true; ctl.target.set(x,y,z); cam.position.set(x+d*Math.cos(az)*Math.cos(el),y+d*Math.sin(az)*Math.cos(el),z+d*Math.sin(el)); ctl.update(); }};
 let tPrev=performance.now();
 (function loop(){ requestAnimationFrame(loop); const now=performance.now(), dt=Math.min(0.1,(now-tPrev)/1000); tPrev=now;
