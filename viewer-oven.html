@@ -54,15 +54,15 @@ body:not(.zhon) #oldnew p br{display:none}
 <div id="loading">Loading…</div>
 <div id="step" class="hide"></div><button id="chip" class="hide"></button>
 <div id="oldnew" class="hide"><b>Old way vs new way · 旧方法和新方法</b><button id="onx">✕</button>
-<p><b>Bottom row ×5.</b> Before: the nuts sat inside 01 and were sealed under 03 for good. Now: welded inside 01, you bolt from outside, and it comes apart later.<br><span class="zh">底圈 ×5。以前：螺母在 01 里面，被 03 永久封在下面。现在：焊在 01 里面，从外面拧螺栓，以后能拆。</span></p>
+<p><b>Bottom row ×5.</b> Before: the nuts sat inside 01 and were sealed under 03 for good. Now: no weld nuts, so 03 can slide up into 01 from the bottom; 5 loose M6 nuts are held from above through 03's centre hole before the base disk goes in, and it still comes apart.<br><span class="zh">底圈 ×5。以前：螺母在 01 里面，被 03 永久封在下面。现在：不焊螺母，所以 03 能从底部推进 01；在放陶瓷底盘之前，从上面通过 03 的中心孔扶住 5 颗散装 M6 螺母，以后仍然能拆。</span></p>
 <p><b>Seat row ×5.</b> Before: you held the nuts behind the 03 wall from inside the tube. Now: welded to the 03 wall, bolts from outside.<br><span class="zh">座圈 ×5。以前：要从管子里面扶住 03 墙后面的螺母。现在：焊在 03 墙上，螺栓从外面装。</span></p>
 <p><b>Top row ×5.</b> Before: impossible, the nuts were buried behind the core and 14.6 mm of insulation. Now: welded inside the top of 01, so core, insulation and cap go in first and the bolts go in last.<br><span class="zh">顶圈 ×5。以前：根本装不了，螺母埋在加热芯和 14.6 mm 保温棉后面。现在：焊在 01 顶部里面，先装加热芯、保温棉和顶盖，最后装螺栓。</span></p>
 <p><b>Lower lid row ×5.</b> Before: you held the nuts behind the 09 wall. Now: welded to 09.<br><span class="zh">盖子下圈 ×5。以前：要扶住 09 墙后面的螺母。现在：焊在 09 上。</span></p>
 <p><b>Upper lid row ×5.</b> Before: you held the nuts inside 06. Now: welded inside 06.<br><span class="zh">盖子上圈 ×5。以前：要在 06 里面扶住螺母。现在：焊在 06 里面。</span></p>
 <p><b>Hinge.</b> Before: on a lid bolt at 257.5°. Now: centred at 292.5° in the slot-free arc, on its own 2 holes per leaf, with weld nuts.<br><span class="zh">合页。以前：装在 257.5° 的盖子螺栓上。现在：中心在没有玻璃槽那段弧的 292.5°，每片有自己的 2 个孔和焊接螺母。</span></p>
-<p><b>The shop welds all 29 nuts at the factory before shipping.</b> Assembly is about 5-6 min vs 45-60+ (an estimate), and the oven can be taken apart for service.<br><span class="zh">工厂在出厂前把 29 颗螺母全部焊好。装配大约 5-6 分钟，以前要 45-60 分钟以上（估计），而且炉子可以拆开维修。</span></p>
+<p><b>Alice's shop makes every part separate and welds 24 nuts into them (01 ×7, 03 ×5, 06 ×5, 09 ×7); all assembly happens here.</b> 03 never has to pass a nut, so no part has to go into another before shipping.<br><span class="zh">Alice 的车间把每个零件分开做好，并在零件里焊好 24 颗螺母（01 ×7、03 ×5、06 ×5、09 ×7）；全部组装在这边做。03 不用经过任何螺母，所以发货前不用把零件装在一起。</span></p>
 </div>
-<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff6a00"></i>weld nuts (welded in their part)</span><span><i style="background:#c0c6cf;border:1px solid #888"></i>hinge 292.5°</span></div>
+<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff6a00"></i>weld nuts (welded in their part)</span><span><i style="background:#6e737a"></i>loose nuts (bottom row, not welded)</span><span><i style="background:#c0c6cf;border:1px solid #888"></i>hinge 292.5°</span></div>
 <div id="bar" class="hide"><i></i></div>
 <canvas id="c"></canvas>
 </div>
@@ -81,11 +81,11 @@ import { makeHardPart } from './viewer-hardpart.js';
 //   Whole oven      = viewer-complete.html  (lid open on its hinge, separate / assemble)
 //   Base            = viewer-base-full.html (every base part + measurements when cut and assembled)
 //   Lid             = viewer-lid-full.html  (every lid part)
-// 2026-11-28: every nut is a weld nut, drawn orange as part of its part's own glb (mesh "weldnuts"), so it is there from
+// 2026-11-28: every nut except 01's bottom row (5 loose nuts, dark grey, nuts_bot.glb) is a weld nut, drawn orange as part of its part's own glb (mesh "weldnuts"), so it is there from
 // that part's first step and moves with it; the hinge H1/H2/H3 is at 292.5° on its own bolts.
 // The 2026-11-28 meshes (viewer-full/, viewer-lid-full/) are loaded once and shared by every tab.
 // "Cut in half" is one switch for all tabs and works live, also while the build animation plays.
-// Hash: #build | #whole | #base | #lid, plus ,cut ,separated ,assembled ,closed (e.g. #build,cut); #build,hard opens paused on the hard part, cut in half.
+// Hash: #build | #whole | #base | #lid, plus ,cut ,separated ,assembled ,closed (e.g. #build,cut); #build,hard opens paused on the hard part (03 sliding up into 01 from the bottom), cut in half.
 // Step text is English only unless the 中文 button is on; on a phone it is closed behind the step chip until tapped.
 const PARTS=[
   {f:'feet',col:'cer'},{f:'legscrews',col:'bolt'},{f:'04',col:'cap'},{f:'spacer_bot',col:'cer'},{f:'bolts_bot',col:'bolt',radial:true},
@@ -95,13 +95,14 @@ const PARTS=[
   {f:'bolts_low',col:'bolt',lid:true,radial:true},{f:'07',col:'out',lid:true},{f:'spacer_high',col:'cer',lid:true},{f:'08',col:'top',lid:true},
   {f:'bolts_high',col:'bolt',lid:true,radial:true},{f:'10',col:'bolt',lid:true},
   {f:'h1',col:'hin'},{f:'bolts_hinge',col:'bolt',radial:true},{f:'h2',col:'hin',lid:true},{f:'bolts_hinge_lid',col:'bolt',lid:true,radial:true},{f:'h3',col:'bolt',lid:true},
+  {f:'nuts_bot',col:'lnut',radial:true},{f:'pad',col:'pad'},
 ];
 // labels and stacking order per tab, word for word from the single pages: [file, label, side-of]
 const VIEWS={
  base:{title:'BASE — every part, one-piece top cap',size:1.7,k:1,list:[
   ['feet','Ceramic Feet (3)'],['legscrews','Leg Screws','feet'],['04','04 Bottom Cap'],['spacer_bot','Bottom Spacer Ring (ceramic)'],
-  ['bolts_bot','Bottom Bolts ×5 (clamp the bottom cap)','spacer_bot'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],
-  ['spacer_seat','Seat Spacer Ring (ceramic)'],['bolts_seat','Seat Bolts ×5 (through the 03 wall)','spacer_seat'],['01','01 Inner Wall Tube (12 weld nuts)'],
+  ['bolts_bot','Bottom Bolts ×5 (clamp the bottom cap)','spacer_bot'],['nuts_bot','Loose Bottom Nuts ×5 (not welded)','spacer_bot'],['pad','Bottom Insulation Pad (2 halves)','04'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],
+  ['spacer_seat','Seat Spacer Ring (ceramic)'],['bolts_seat','Seat Bolts ×5 (through the 03 wall)','spacer_seat'],['01','01 Inner Wall Tube (7 weld nuts)'],
   ['core','Ceramic Heater Core'],['spacer_top','Top Spacer Ring (ceramic)'],['bolts_top','Top Bolts ×5 (hold the top cap)','spacer_top'],
   ['02','02 Outer Perforated Tube'],['cap','05 One-Piece Top Cap (hinge pad)'],['h1','H1 Hinge Body Leaf (292.5°)','cap'],['bolts_hinge','Hinge Body Bolts ×2','cap']]},
  lid:{title:'LID — every part',size:1.7,k:1,list:[
@@ -110,8 +111,8 @@ const VIEWS={
   ['bolts_high','Upper Lid Bolts ×5 (hold the top disk)','spacer_high'],['10','10 Lid Handle'],['h2','H2 Hinge Lid Leaf (292.5°)','07'],['bolts_hinge_lid','Hinge Lid Bolts ×2','07'],['h3','H3 Hinge Pin','07']]},
  whole:{title:'COMPLETE OVEN — lid open',size:1.35,k:0,list:[
   ['feet','Ceramic Feet (3)'],['legscrews','Leg Screws','feet'],['04','04 Bottom Cap'],['spacer_bot','Bottom Spacer (ceramic)'],
-  ['bolts_bot','Bottom Bolts ×5','spacer_bot'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],['spacer_seat','Seat Spacer (ceramic)'],
-  ['bolts_seat','Seat Bolts ×5','spacer_seat'],['01','01 Inner Wall Tube (12 weld nuts)'],['core','Ceramic Heater Core'],['spacer_top','Top Spacer (ceramic)'],
+  ['bolts_bot','Bottom Bolts ×5','spacer_bot'],['nuts_bot','Loose Bottom Nuts ×5','spacer_bot'],['pad','Bottom Insulation Pad','04'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],['spacer_seat','Seat Spacer (ceramic)'],
+  ['bolts_seat','Seat Bolts ×5','spacer_seat'],['01','01 Inner Wall Tube (7 weld nuts)'],['core','Ceramic Heater Core'],['spacer_top','Top Spacer (ceramic)'],
   ['bolts_top','Top Bolts ×5 (hold the top cap)','spacer_top'],['02','02 Outer Perforated Tube'],['cap','05 One-Piece Top Cap'],
   ['liddisk','Ceramic Lid Disk (glued in)'],['09','09 Lid Ceramic Holder (7 weld nuts, 48 vents)'],['06','06 Lid Inner Tube (5 weld nuts)'],['spacer_low','Lower Lid Spacer'],
   ['bolts_low','Lower Lid Bolts ×5','spacer_low'],['07','07 Lid Outer Perforated Tube'],['spacer_high','Upper Lid Spacer'],['08','08 Lid Top Disk'],
@@ -119,45 +120,48 @@ const VIEWS={
 };
 // build animation steps, same as viewer-oven-build.html
 const STEPS=[
- {add:['04'],how:'down',t:'1. Bottom Cap 04 on the bench, rim up (Ø134.7).',z:'底盖 04 放在台面上，边朝上（Ø134.7）。'},
- {add:['feet','legscrews'],how:'up',t:'2. 3 ceramic feet screwed onto the cap now, before anything else (03 has no leg holes).',z:'现在先把 3 个陶瓷脚拧到底盖上（03 没有脚孔）。'},
- {add:[],hard:'clash',d:7,t:'The hard part, at the factory: 03 into 01.',z:'难点（在工厂）：把 03 放进 01。'},
- {add:[],hard:'fix',d:8,t:'The fix, at the factory: 03 in first, then the top nuts.',z:'解决（在工厂）：先放 03，再焊顶部螺母。'},
- {add:['01','03'],how:'down',t:'3. Inner Wall Tube 01 stands inside the cap. It comes from the factory with its 12 orange weld nuts welded inside, and with Support Ring 03 (5 weld nuts on its wall) already in it: 03 cannot pass the nuts, so the shop puts it in before welding the top nuts. Under 03 is the 25 mm chamber for the lead crimps.',z:'内壁管 01 立在底盖里。出厂时 01 里面已焊好 12 颗橙色焊接螺母，支撑环 03（墙上 5 颗焊接螺母）也已经在里面：03 过不去螺母，所以工厂在焊顶部螺母之前先把它放进去。03 下面是 25 mm 的接线压接空间。'},
- {add:['spacer_bot'],how:'down',t:'4. Bottom ceramic spacer slides down over the inner tube; holes lined up.',z:'底部陶瓷垫环套在内管外，孔对齐。'},
- {add:['02'],how:'down',t:'5. Outer Perforated Tube 02 slides down over everything (OD 131.7).',z:'外冲孔管 02 套在外面（外径 131.7）。'},
- {add:['bolts_bot'],how:'in',t:'6. 5 bottom M6 bolts from outside: cap rim, outer tube, spacer, inner tube, and they thread into the weld nuts welded inside 01.',z:'5 颗底部 M6 螺栓从外面穿过底盖边、外管、垫环、内管，拧进 01 里面焊好的焊接螺母。'},
- {add:['spacer_seat'],how:'down',t:'7. Seat ceramic spacer into the 3.0 mm gap between the tubes.',z:'座圈陶瓷垫环放进两管之间 3.0 mm 的空隙。'},
- {add:['bolts_seat'],how:'in',t:'8. 5 seat bolts from outside through outer tube, spacer and inner tube, threading into the weld nuts on the 03 wall.',z:'5 颗座圈螺栓从外面穿过外管、垫环、内管，拧进 03 墙上的焊接螺母。'},
- {add:['spacer_top'],how:'down',t:'9. Top ceramic spacer into the gap at the top holes.',z:'顶部陶瓷垫环放进空隙，对准上排孔。'},
- {add:['basedisk'],how:'down',t:'10. Ceramic base disk onto the raised seat of 03 (8.65 mm inside the seat weld nuts).',z:'陶瓷底盘放在 03 抬高的座面上（离座圈焊接螺母 8.65 mm）。'},
- {add:['core'],how:'down',t:'11. Ceramic heater core onto the base disk, glass slots lined up (9.65 mm inside the top weld nuts). Wire it, pack the 14.6 mm side insulation.',z:'陶瓷加热芯放在底盘上，玻璃槽对齐（离顶部焊接螺母 9.65 mm）。接线，塞入 14.6 mm 侧面保温棉。'},
- {add:['cap'],how:'down',t:'12. One-piece Top Cap 05: tabs and the hinge pad down the outside, grooves into the glass slots. Ring is 20.0 mm wide.',z:'一体顶盖 05：折边片和合页垫片沿外侧向下，金属槽落进玻璃槽。圆环宽 20.0 mm。'},
- {add:['bolts_top'],how:'in',t:'13. 5 top bolts go in LAST, from outside: cap tabs, outer tube, spacer, inner tube, into the weld nuts inside the top of 01. The base is done.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、外管、垫环、内管，拧进 01 顶部里面的焊接螺母。底座完成。'},
- {add:['h1','bolts_hinge'],how:'in',t:'14. Hinge body leaf H1 at 292.5° (the middle of the arc with no glass slot) on the 05 hinge pad: 2 M6 × 16 into its own 2 weld nuts in 01.',z:'合页本体页 H1 装在 292.5°（没有玻璃槽那段弧的中间）的 05 合页垫片上：2 颗 M6 × 16 拧进 01 里自己的 2 颗焊接螺母。'},
- {add:['09'],how:'down',t:'15. Lid: Ceramic Holder 09 first, with its 7 weld nuts on the wall. Its 48 vent holes line up with the top cap vents.',z:'盖子：先放陶瓷托架 09，立墙上有 7 颗焊接螺母。48 个通风孔对准顶盖通风孔。'},
- {add:['06'],how:'down',t:'16. Lid Inner Tube 06 (5 weld nuts inside) over the holder wall; its nuts stay 8.2 mm above the wall.',z:'盖子内管 06（里面 5 颗焊接螺母）套在托架立墙外；螺母在立墙上方 8.2 mm。'},
- {add:['spacer_low'],how:'down',t:'17. Lower lid ceramic spacer.',z:'盖子下排陶瓷垫环。'},
- {add:['07'],how:'down',t:'18. Lid Outer Perforated Tube 07.',z:'盖子外冲孔管 07。'},
- {add:['bolts_low'],how:'in',t:'19. 5 lower lid bolts from outside through 07, spacer and 06, into the weld nuts on the 09 wall.',z:'5 颗盖子下排螺栓从外面穿过 07、垫环、06，拧进 09 立墙上的焊接螺母。'},
- {add:['spacer_high'],how:'down',t:'20. Upper lid ceramic spacer.',z:'盖子上排陶瓷垫环。'},
- {add:['08'],how:'down',t:'21. Lid Top Disk 08, skirt down the outside.',z:'盖子顶盘 08，裙边沿外侧向下。'},
- {add:['bolts_high'],how:'in',t:'22. 5 upper lid bolts from outside through the 08 skirt, 07 and spacer, into the weld nuts inside 06.',z:'5 颗盖子上排螺栓从外面穿过 08 裙边、07、垫环，拧进 06 里面的焊接螺母。'},
- {add:['10'],how:'down',t:'23. Handle 10: two M4 screws come up from inside the lid into its posts.',z:'提手 10：两颗 M4 螺丝从盖子里面往上拧进提手脚。'},
- {add:['liddisk'],how:'up',t:'24. Fill the lid with insulation, glue the ceramic lid disk into the 09 pocket.',z:'盖子里塞满保温棉，把陶瓷盖盘粘进 09 的槽位。'},
- {add:['h2','bolts_hinge_lid'],how:'in',t:'25. Hinge lid leaf H2: 2 M6 × 18 through its side wings, 07, spacer and 06, into its own 2 weld nuts on 09.',z:'合页盖子页 H2：2 颗 M6 × 18 穿过两侧翼片、07、垫环、06，拧进 09 上自己的 2 颗焊接螺母。'},
- {add:['h3'],how:'down',lid:'hang',t:'26. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
- {add:[],lid:'close',t:'27. Close the lid. Done: the 2026-11-28 oven, 29 weld nuts, no loose nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：2026-11-28 版炉子，29 颗焊接螺母，没有散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
+ {add:['01'],how:'down',t:'1. Inner Wall Tube 01 on the bench: 7 orange weld nuts welded inside (top row 5 + hinge 2). The bottom row holes are bare.',z:'内壁管 01 放在台面上：里面焊好 7 颗橙色焊接螺母（顶圈 5 颗 + 合页 2 颗）。底圈的孔没有螺母。'},
+ {add:['03'],how:'up',hard:'slide',d:6,t:'2. The hard part: Support Ring 03 (5 weld nuts on its wall) slides UP into 01 from the open bottom, past the bare bottom holes, to its seat holes. Stand it on a 25 mm block so it stays there.',z:'难点：支撑环 03（墙上 5 颗焊接螺母）从 01 敞开的底部往上推进去，经过底圈没有螺母的孔，到座圈孔的位置。下面垫一块 25 mm 的块，让它停在那里。'},
+ {add:['spacer_seat'],how:'down',t:'3. Seat ceramic spacer over 01, at the seat holes.',z:'座圈陶瓷垫环套在 01 外面，对准座圈孔。'},
+ {add:['02'],how:'down',t:'4. Outer Perforated Tube 02 over everything (OD 131.7).',z:'外冲孔管 02 套在外面（外径 131.7）。'},
+ {add:['bolts_seat'],how:'in',t:'5. 5 seat bolts from outside through 02, the spacer and 01, into the weld nuts on the 03 wall. 03 is fixed now; take the block out.',z:'5 颗座圈螺栓从外面穿过 02、垫环、01，拧进 03 墙上的焊接螺母。03 固定好了，拿掉垫块。'},
+ {add:['spacer_bot'],how:'up',t:'6. Bottom ceramic spacer slides up into the gap between 01 and 02 from below.',z:'底部陶瓷垫环从下面推进 01 和 02 之间的空隙。'},
+ {add:['04','feet','legscrews'],how:'up',t:'7. Bottom Cap 04, with the 2 Skutt insulators in its lead holes and the 3 ceramic feet already screwed on: set 01 + 02 + 03 into it.',z:'底盖 04（2 个 Skutt 绝缘子已装进引线孔，3 个陶瓷脚已拧好）：把 01 + 02 + 03 放进去。'},
+ {add:['bolts_bot','nuts_bot'],how:'in',hw:{nuts_bot:'thru'},d:5,close:true,t:'8. 5 bottom bolts from outside through the cap rim, 02, the spacer and 01. Each takes a loose M6 nut (grey, not welded), held from above through 03\'s Ø72.5 centre hole: 19.4 mm out and 22.8 mm down from the hole edge, a fingertip or bent-nose pliers.',z:'5 颗底部螺栓从外面穿过底盖边、02、垫环、01。每颗配一颗散装 M6 螺母（灰色，不焊），从上面通过 03 的 Ø72.5 中心孔扶住：从孔边往外 19.4 mm、往下 22.8 mm，用手指或弯头钳。'},
+ {add:['pad'],how:'down',close:true,t:'9. Bottom insulation pad (12.7 mm ceramic fibre blanket, 2 halves) rolled down through 03\'s hole and laid flat on the cap floor. Feed the 2 lead wires up through the insulators and 03\'s lead holes.',z:'底部保温垫（12.7 mm 陶瓷纤维毯，分 2 半）卷起来从 03 的中心孔放下去，平铺在底盖上。2 根引线从绝缘子穿上来，穿过 03 的引线孔。'},
+ {add:['spacer_top'],how:'down',t:'10. Top ceramic spacer into the gap at the top holes.',z:'顶部陶瓷垫环放进空隙，对准上排孔。'},
+ {add:['basedisk'],how:'down',t:'11. Ceramic base disk onto the raised seat of 03; it closes the centre hole.',z:'陶瓷底盘放在 03 抬高的座面上，盖住中心孔。'},
+ {add:['core'],how:'down',t:'12. Heater core onto the base disk, glass slots lined up. Crimp its leads to the wires, push the crimps down through 03\'s lead holes, pack the 14.6 mm side insulation.',z:'加热芯放在底盘上，玻璃槽对齐。把加热芯引线和导线压接好，压接头从 03 的引线孔推下去，塞入 14.6 mm 侧面保温棉。'},
+ {add:['cap'],how:'down',t:'13. One-piece Top Cap 05: tabs and the hinge pad down the outside, grooves into the glass slots. Ring is 20.0 mm wide.',z:'一体顶盖 05：折边片和合页垫片沿外侧向下，金属槽落进玻璃槽。圆环宽 20.0 mm。'},
+ {add:['bolts_top'],how:'in',t:'14. 5 top bolts go in LAST, from outside: cap tabs, 02, spacer, 01, into the weld nuts inside the top of 01.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、02、垫环、01，拧进 01 顶部里面的焊接螺母。'},
+ {add:['h1','bolts_hinge'],how:'in',t:'15. Hinge body leaf H1 at 292.5° on the 05 hinge pad: 2 M6 × 16 into its own 2 weld nuts in 01. The base is done.',z:'合页本体页 H1 装在 292.5° 的 05 合页垫片上：2 颗 M6 × 16 拧进 01 里自己的 2 颗焊接螺母。底座完成。'},
+ {add:['09'],how:'down',t:'16. Lid: Ceramic Holder 09 first, with its 7 weld nuts on the wall. Its 48 vent holes line up with the top cap vents.',z:'盖子：先放陶瓷托架 09，立墙上有 7 颗焊接螺母。48 个通风孔对准顶盖通风孔。'},
+ {add:['06'],how:'down',t:'17. Lid Inner Tube 06 (5 weld nuts inside) over the holder wall; its nuts stay 8.2 mm above the wall.',z:'盖子内管 06（里面 5 颗焊接螺母）套在托架立墙外；螺母在立墙上方 8.2 mm。'},
+ {add:['spacer_low'],how:'down',t:'18. Lower lid ceramic spacer.',z:'盖子下排陶瓷垫环。'},
+ {add:['07'],how:'down',t:'19. Lid Outer Perforated Tube 07.',z:'盖子外冲孔管 07。'},
+ {add:['bolts_low'],how:'in',t:'20. 5 lower lid bolts from outside through 07, spacer and 06, into the weld nuts on the 09 wall.',z:'5 颗盖子下排螺栓从外面穿过 07、垫环、06，拧进 09 立墙上的焊接螺母。'},
+ {add:['spacer_high'],how:'down',t:'21. Upper lid ceramic spacer.',z:'盖子上排陶瓷垫环。'},
+ {add:['08'],how:'down',t:'22. Lid Top Disk 08, skirt down the outside.',z:'盖子顶盘 08，裙边沿外侧向下。'},
+ {add:['bolts_high'],how:'in',t:'23. 5 upper lid bolts from outside through the 08 skirt, 07 and spacer, into the weld nuts inside 06.',z:'5 颗盖子上排螺栓从外面穿过 08 裙边、07、垫环，拧进 06 里面的焊接螺母。'},
+ {add:['10'],how:'down',t:'24. Handle 10: two M4 screws come up from inside the lid into its posts.',z:'提手 10：两颗 M4 螺丝从盖子里面往上拧进提手脚。'},
+ {add:['liddisk'],how:'up',t:'25. Fill the lid with insulation, glue the ceramic lid disk into the 09 pocket.',z:'盖子里塞满保温棉，把陶瓷盖盘粘进 09 的槽位。'},
+ {add:['h2','bolts_hinge_lid'],how:'in',t:'26. Hinge lid leaf H2: 2 M6 × 18 through its side wings, 07, spacer and 06, into its own 2 weld nuts on 09.',z:'合页盖子页 H2：2 颗 M6 × 18 穿过两侧翼片、07、垫环、06，拧进 09 上自己的 2 颗焊接螺母。'},
+ {add:['h3'],how:'down',lid:'hang',t:'27. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
+ {add:[],lid:'close',t:'28. Close the lid. Done: 24 weld nuts in their parts + 5 loose bottom nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：24 颗焊接螺母焊在各自零件里 + 5 颗底部散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
 ];
 const DUR=3.6, ANIM=1.5, LIFT=150, OPEN=110, GAP=40, RADIAL=70;
-// per-step start times: normal steps DUR, the 2 hard-part steps longer (s.d)
+// per-step start times: normal steps DUR, a step with s.d (the hard part, the loose bottom nuts) longer
 const SD=STEPS.map(s=>s.d||DUR), ST=[]; { let a=0; SD.forEach(d=>{ ST.push(a); a+=d; }); }
-const TOTAL=ST[ST.length-1]+SD[SD.length-1]+2.5, NREAL=STEPS.filter(s=>!s.hard).length;
+const TOTAL=ST[ST.length-1]+SD[SD.length-1]+2.5, NREAL=STEPS.length;
 const stepAt=t=>{ let n=0; while(n<STEPS.length-1&&ST[n+1]<=t) n++; return n; };
-const realNo=n=>STEPS.slice(0,n+1).filter(s=>!s.hard).length;
-function stepHTML(n){ const s=STEPS[n], hd=s.hard?'The hard part<span class="zh"> · 难点</span>':`Step ${realNo(n)} of ${NREAL}<span class="zh"> · 第 ${realNo(n)} 步，共 ${NREAL} 步</span>`;
+const realNo=n=>n+1;
+// the 5 loose bottom nuts come in from above, down through 03's Ø72.5 centre hole, then out under 03 onto their bolts (s = radius, z)
+const THRU=[[12,80],[22,-14]];
+function thruPos(kd,u){ const g=Math.min(1,Math.max(0,(u-0.3)/3.2)), P=[...THRU,[kd.r,kd.z]], k=g<0.55?0:1, w=k?(g-0.55)/0.45:g/0.55, sm=w*w*(3-2*w);
+  const s=P[k][0]+(P[k+1][0]-P[k][0])*sm, z=P[k][1]+(P[k+1][1]-P[k][1])*sm; kd.o.position.copy(kd.base).addScaledVector(kd.dir,s-kd.r); kd.o.position.z+=z-kd.z; }
+function stepHTML(n){ const s=STEPS[n], hd=`Step ${realNo(n)} of ${NREAL}${s.hard?' · the hard part':''}<span class="zh"> · 第 ${realNo(n)} 步，共 ${NREAL} 步${s.hard?' · 难点':''}</span>`;
   return `<small>${hd}</small>${s.t}<span class="zh"><br><span style="color:#444">${s.z}</span></span>`; }
-const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
+const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00,lnut:0x6e737a,pad:0xf7f3ea};
 const V='?v='+Date.now();
 THREE.Object3D.DEFAULT_UP.set(0,0,1);
 const canvas=document.getElementById('c');
@@ -181,7 +185,7 @@ const lidInner=new THREE.Group(); lidInner.position.copy(HC).negate(); lidPivot.
 const CLIP={build:new THREE.Plane(HAX.clone(),0), whole:new THREE.Plane(HAX.clone(),0), base:new THREE.Plane(new THREE.Vector3(0,1,0),0), lid:new THREE.Plane(new THREE.Vector3(0,1,0),0)};
 const loader=new GLTFLoader(); const load=p=>new Promise((res,rej)=>loader.load(p,g=>res(g.scene),undefined,rej));
 function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
-  const cer=!wn&&(color===COL.cer||color===COL.disk);
+  const cer=!wn&&(color===COL.cer||color===COL.disk||color===COL.pad);
   ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:color,emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:cer?0.05:0.45,roughness:cer?0.8:0.45,clippingPlanes:[]}); } }); }
 function makeLabel(text){ const c=document.createElement('canvas'); let x=c.getContext('2d'); x.font='bold 28px -apple-system, sans-serif';
   const w=Math.ceil(x.measureText(text).width)+30, h=48; c.width=w; c.height=h; x=c.getContext('2d');
@@ -197,7 +201,7 @@ PARTS.forEach((p,i)=>{ const m=models[i]; if(!m) return; paint(m,COL[p.col]); m.
   const bb=new THREE.Box3().setFromObject(m), c=bb.getCenter(new THREE.Vector3());
   const it={p,m,bb,c}; items.push(it); byF[p.f]=it;
   if(p.radial){ it.kids=[]; m.traverse(ch=>{ if(ch.isMesh){ const b=new THREE.Box3().setFromObject(ch), cc=b.getCenter(new THREE.Vector3());
-    it.kids.push({o:ch,dir:new THREE.Vector3(cc.x,cc.y,0).normalize(),base:ch.position.clone()}); } }); }
+    it.kids.push({o:ch,dir:new THREE.Vector3(cc.x,cc.y,0).normalize(),base:ch.position.clone(),r:Math.hypot(cc.x,cc.y),z:cc.z}); } }); }
   it.g=new THREE.Group(); it.g.add(m); (p.lid?lidInner:scene).add(it.g); });
 const HAZ=(22.5-180)*Math.PI/180+0.35;   // hard-part camera azimuth: nearly square to the build cut face (normal at 22.5°)
 const HP=makeHardPart({byF,scene,host:document.getElementById('stage'),cam,canvas,
@@ -251,7 +255,7 @@ const iH=STEPS.findIndex(s=>s.lid==='hang'), iC=STEPS.findIndex(s=>s.lid==='clos
 const BBOX=new THREE.Box3(); items.forEach(it=>{ const b=it.bb.clone(); if(it.p.lid) b.translate(new THREE.Vector3(0,0,LIFT)); BBOX.union(b); });
 BBOX.max.z+=60; BBOX.min.z-=30; const BCT=BBOX.getCenter(new THREE.Vector3()); BCT.z-=10; let camDist=1;
 const NARROW=()=>innerWidth<=700;
-// hard-part view: 01 + 03 only, at the factory, closer in
+// hard-part view: 01 + 03 only, closer in
 const HBOX=new THREE.Box3(new THREE.Vector3(-62,-62,-32),new THREE.Vector3(62,62,112)); const HCT=HBOX.getCenter(new THREE.Vector3()); let camDistH=1;
 function fitBuild(){ const vf=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
   const w=canvas.clientWidth, h=canvas.clientHeight; let top=0, bot=0;
@@ -260,24 +264,25 @@ function fitBuild(){ const vf=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
   const D=(sz,m)=>Math.max(sz.z*0.5/(vf*hEff/h), Math.max(sz.x,sz.y)*0.5/(vf*cam.aspect))*1.05+Math.max(sz.x,sz.y)*m;
   camDist=D(BBOX.getSize(new THREE.Vector3()),0.15); camDistH=D(HBOX.getSize(new THREE.Vector3()),0.1)*(NARROW()?1:1.12);
   if(top||bot) cam.setViewOffset(w,h,0,-(top-bot)/2,w,h); else cam.clearViewOffset(); }
-function setChip(n){ const s=STEPS[n], lab=s.hard?'Hard part':`Step ${realNo(n)}/${NREAL}`;
+function setChip(n){ const s=STEPS[n], lab=`Step ${realNo(n)}/${NREAL}`+(s.hard?' · hard part':'');
   chipEl.textContent=document.body.classList.contains('stepopen')?'✕ '+lab:lab+' ⓘ'; }
 function buildState(t){
-  const n=stepAt(t), u=t-ST[n], e=ease(u/ANIM), hs=STEPS[n].hard;
-  if(!!hs!==hardNow){ hardNow=!!hs; setClip(); if(!hardNow&&HP) HP.off(); }
+  const n=stepAt(t), u=t-ST[n], e=ease(u/ANIM), hs=STEPS[n].hard, zm=!!(hs||STEPS[n].close);   // zm: close-up, cut in half (the hard part, the loose nuts, the pad)
+  if(zm!==hardNow){ hardNow=zm; setClip(); }
+  if(!hs&&HP&&HP.on) HP.off();
   items.forEach(it=>{ const k=stepIn[it.p.f]; const vis=k!==undefined&&k<=n; it.g.visible=vis; if(!vis) return;
-    const f=(k===n)?1-e:0, how=STEPS[k].how; it.g.position.set(0,0,how==='down'?160*f:how==='up'?-120*f:0);
-    if(it.kids) it.kids.forEach(kd=>kd.o.position.copy(kd.base).addScaledVector(kd.dir,how==='in'?60*f:0));
+    const f=(k===n)?1-e:0, how=(STEPS[k].hw&&STEPS[k].hw[it.p.f])||STEPS[k].how; it.g.position.set(0,0,how==='down'?160*f:how==='up'?-120*f:0);
+    if(it.kids) it.kids.forEach(kd=>{ if(how==='thru') thruPos(kd,k===n?u:99); else kd.o.position.copy(kd.base).addScaledVector(kd.dir,how==='in'?60*f:0); });
     if(!it.kids && how==='in') it.g.position.set(60*f*Math.cos(HA),60*f*Math.sin(HA),0);
     const hot=(k===n)&&u<SD[n]-0.3; it.m.traverse(ch=>{ if(ch.isMesh) ch.material.emissive.setHex(hot?0x332200:ch.userData.em0); }); });
-  if(hs) items.forEach(it=>{ if(it.p.f!=='01'&&it.p.f!=='03') it.g.visible=false; });   // at the factory: only 01 and 03
+  if(hs) items.forEach(it=>{ if(it.p.f!=='01'&&it.p.f!=='03') it.g.visible=false; });   // the hard part: only 01 and 03, cut in half
   let lz=LIFT, ang=0;
   if(n>=iH){ const eh=n===iH?e:1; lz=LIFT*(1-eh); ang=OPEN*eh; }
   if(n>=iC){ const ec=n===iC?e:1; lz=0; ang=OPEN*(1-ec); }
   lidOuter.position.set(0,0,lz); lidPivot.quaternion.setFromAxisAngle(HAX,ang*Math.PI/180);
   if(n!==lastStep){ lastStep=n; stepEl.innerHTML=stepHTML(n); setChip(n); }
   barEl.style.width=(100*Math.min(1,t/TOTAL))+'%';
-  if(!userCam){ if(hs){ const a=HAZ, el=0.30, r=camDistH;   // hard part: square onto the cut face, close in on 01
+  if(!userCam){ if(zm){ const a=HAZ, el=0.30, r=camDistH;   // hard part: square onto the cut face, close in on 01
       cam.position.set(HCT.x+r*Math.cos(a)*Math.cos(el),HCT.y+r*Math.sin(a)*Math.cos(el),HCT.z+r*Math.sin(el)); ctl.target.copy(HCT); }
     else { const a=-2.08+0.45*Math.min(1,t/TOTAL), el=0.36, r=camDist;   // slow quarter turn while it builds
     cam.position.set(BCT.x+r*Math.cos(a)*Math.cos(el),BCT.y+r*Math.sin(a)*Math.cos(el),BCT.z+r*Math.sin(el)); ctl.target.copy(BCT); } }
@@ -353,7 +358,7 @@ $('loading').remove();
 if(H.includes('separated')) Object.values(VIEWS).forEach(v=>v.k=v.goal=1);
 if(H.includes('assembled')) Object.values(VIEWS).forEach(v=>v.k=v.goal=0);
 fit(); setTab(['build','whole','base','lid'].find(n=>H.includes(n))||'build');
-if(H.includes('hard')){ t=ST[STEPS.findIndex(s=>s.hard==='clash')]+3.0; }   // #build,hard: paused on the clash, cut in half
+if(H.includes('hard')){ t=ST[STEPS.findIndex(s=>s.hard==='slide')]+1.4; }   // #build,hard: paused on 03 sliding up into 01, cut in half
 if(H.includes('cut')||H.includes('hard')) cutb.onclick();
 if(H.includes('paused')||H.includes('hard')) setPlaying(false);
 window.__oven={setTab,get t(){return t;},set t(v){t=v;},setPlaying,get cut(){return cutOn;},TOTAL,cam,ctl,look:(x,y,z,d,az,el)=>{ userCam=true; ctl.target.set(x,y,z); cam.position.set(x+d*Math.cos(az)*Math.cos(el),y+d*Math.sin(az)*Math.cos(el),z+d*Math.sin(el)); ctl.update(); }};

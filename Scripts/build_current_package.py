@@ -305,11 +305,11 @@ for a in LEGS: tr -= vhole(a, LEG_R, LEG_HR, -62, -54)
 parts["14_Steel_Tray"] = solid(Pos(0, 0, TRAY_Z) * tr if TRAY_Z else tr)
 
 # ── 2026-11-28 (Matt 1:46 AM "Yes, make it real"): WELD NUTS + HINGE AT 292.5 ──────────────────────────────────────
-# Every M6 bolt threads into a stainless M6 projection weld nut (DIN 929, A2) that the factory welds to the inside face
+# Every M6 bolt threads into a stainless M6 projection weld nut (DIN 929, A2) that Alice's shop welds to the inside face
 # of its part, so every bolt goes in from outside and comes back out for service. The nut is PART of its part
 # (weldment): one solid in the STEP / STL, drawn orange in the viewers from that part's first step.
-#   01: bottom ring 5 + top ring 5 + hinge body leaf 2 = 12      03: seat ring 5 (on the bolt wall)
-#   09: lower lid ring 5 + hinge lid leaf 2 = 7 (on the bolt wall) 06: upper lid ring 5            total 29
+#   01: top ring 5 + hinge body leaf 2 = 7 (bottom ring bare)     03: seat ring 5 (on the bolt wall)
+#   09: lower lid ring 5 + hinge lid leaf 2 = 7 (on the bolt wall) 06: upper lid ring 5            total 24
 # Hinge = the 11/18 thick hinge (H1 body leaf, H2 lid leaf, H3 pin; Scripts/build_hinge_2026-11-18.py) turned from the
 # 257.5 lid bolt to 292.5 = the middle of the slot-free arc (slots 218.50 and 6.54), on its own 2 radial M6 holes per leaf:
 #   H1 at 292.5 -/+ 6.0 on the top ring line (z 61.66): H1, a new 05 hinge pad (the 05 skirt carried down like the bolt
@@ -342,7 +342,10 @@ if NEW:
     pad = ring(R02O + 0.2, RCAP - 0.1, 51.0 + U, 81.2 + U) & (Rot(0, 0, HANG) * Pos(80.0, 0, 66.1 + U) * Box(40.0, 28.0, 30.2))
     pad = cut_all(pad, [rhole(a, RCAP - 0.7, ZB_TOP, length=6) for a in HB])
     parts["05_One_Piece_Top_Cap"] = solid(parts["05_One_Piece_Top_Cap"] + pad)
-    WELD["01_Inner_Wall_Tube"] = [weld_nut(a, R01I, z) for z in (-24.0, ZB_TOP) for a in BOLT] + [weld_nut(a, R01I, ZB_TOP) for a in HB]
+    # 2026-11-28 later (Matt: "If we need to leave two bolts off the bottom to get that one part in, I'm fine with that... the
+    # bottom ring"): 01's BOTTOM row (z -24) has NO weld nuts, so 03 slides up into 01 from the open bottom; those 5 bolts
+    # take a loose M6 nut + washer held from above through 03's Ø72.5 centre hole (viewer-full/nuts_bot.glb, not welded).
+    WELD["01_Inner_Wall_Tube"] = [weld_nut(a, R01I, ZB_TOP) for a in BOLT] + [weld_nut(a, R01I, ZB_TOP) for a in HB]
     WELD["03_Support_Ring"] = [weld_nut(a, R01I - 1.0, 2.15) for a in BOLT]
     WELD["09_Lid_Ceramic_Holder"] = [weld_nut(a, UP_RO - T, ZLL, flats_up=True) for a in BOLT + HL]
     WELD["06_Lid_Inner_Tube"] = [weld_nut(a, R01I, ZUL) for a in BOLT]
@@ -477,6 +480,24 @@ for key, (angs, rh, rt, zz) in BOLT_SETS.items():
         nm = "b%d_%s" % (i_, ("%.1f" % ang).rstrip("0").rstrip("."))
         new.add_geometry(trimesh.util.concatenate([_shank_mesh(ang, rt, rh, zz), _hex_mesh(ang, rh, rh + 4.0, zz)]), node_name=nm, geom_name=nm)
     new.export(os.path.join(ROOT, key + ".glb"))
+# 2026-11-28 later: the 5 LOOSE bottom nuts (not welded): ISO 4032 M6 hex nut, 10 AF x 5.2, A2 stainless, face on 01's
+# inside face (r R01I), on the bolt axis z -24. NO washers: a 1.6 washer pushes the 185.5 nut into the 173 deg Skutt
+# insulator lip (0.00 mm, Scripts/check_weld_nuts_2026-11-28.py); the nut alone is 0.42 clear. One mesh per bolt so the
+# viewers can move each nut in through 03's centre hole.
+NB = trimesh.Scene()
+for i_, ang in enumerate(BOLT):
+    m_ = trimesh.creation.cylinder(radius=10.0 / math.sqrt(3), height=5.2, sections=6)
+    m_.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, [0, 1, 0])); m_.apply_translation([R01I - 2.6, 0, -24.0])
+    m_.apply_transform(trimesh.transformations.rotation_matrix(math.radians(ang), [0, 0, 1]))
+    nm = "n%d_%s" % (i_, ("%.1f" % ang).rstrip("0").rstrip(".")); NB.add_geometry(m_, node_name=nm, geom_name=nm)
+NB.export(os.path.join(ROOT, "viewer-full", "nuts_bot.glb"))
+# bottom insulation pad: 12.7 (1/2") ceramic fibre blanket on the 04 floor, Ø96 (inside the M5 leg screw heads at r 49.75
+# and the bottom bolt tips at r 53), notched Ø23.5 round the 2 Skutt insulator lips (Ø22.1 at r 49, 145 / 173 deg), cut in
+# 2 halves along 69 / 249 deg (between the leads and clear of every bolt) so each half rolls up and passes 03's Ø72.5 hole.
+_pad = Pos(0, 0, -31.5) * Cylinder(48.0, 12.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
+_pad = cut_all(_pad, [vhole(a, HP.lead_hole_r04, 11.75, -40, -10) for a in HP.lead_hole_angles])
+_cutter = Rot(0, 0, 69.0) * Box(200.0, 1.0, 100.0)
+_tmp = os.path.join(OUT, "_pad.stl"); export_stl(solid(_pad - _cutter), _tmp); trimesh.load(_tmp).export(os.path.join(ROOT, "viewer-full", "pad.glb")); os.remove(_tmp)
 # ceramic spacer rings between the tubes (we supply them; not in the machining package): rebuilt at the new size,
 # 6 Ø6.6 bolt holes on their bolt ring. 2026-11-10 (Matt): all five rings 10 mm, centred on their bolts (body rings were 14)
 SPACERS = {"viewer-full/spacer_bot": (-29.0, -19.0, -24.0), "viewer-full/spacer_seat": (-2.85, 7.15, 2.15),

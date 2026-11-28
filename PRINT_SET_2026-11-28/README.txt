@@ -4,14 +4,14 @@ HEAT & CLEAN GLASS OVEN - PLASTIC PRINT SET 2026-11-28
 PLASTIC FIT / DISPLAY MODEL ONLY, NOT HEAT RATED. Do not heat or use it as an oven.
 仅用于塑料试装 / 展示模型，不耐热。请勿加热或当作烤炉使用。
 
-2026-11-28 (replaces the 2026-11-12 print set): every M6 bolt goes into a weld nut welded inside its part (01 x12, 03 x5,
+2026-11-28 (replaces the 2026-11-12 print set): every M6 bolt goes into a weld nut welded inside its part (01 x7, 03 x5,
 06 x5, 09 x7). In this print the nuts are printed as part of 01 / 03 / 06 / 09 with a 5.0 mm hole: an M6 bolt cuts its own
 thread in plastic. The hinge is the real hinge H1 / H2 / H3, centred at 292.5 deg on its own 2 bolts per leaf, so the top
-spacer (C5T) and the lower lid spacer (C5L) have 2 extra hinge holes. 03 goes into 01 before you glue / fit anything at
-the top: it cannot pass the top nuts later.
-2026-11-28（替换 2026-11-12 打印套件）：每颗 M6 螺栓都拧进焊在零件里面的焊接螺母（01 x12、03 x5、06 x5、09 x7）。打印件里螺母和
+spacer (C5T) and the lower lid spacer (C5L) have 2 extra hinge holes. 01's bottom row of 5 holes has no nuts (those 5 bolts take loose M6
+nuts). 03 slides up into 01 from the open bottom: it cannot pass the top nuts from above.
+2026-11-28（替换 2026-11-12 打印套件）：每颗 M6 螺栓都拧进焊在零件里面的焊接螺母（01 x7、03 x5、06 x5、09 x7）。打印件里螺母和
 01 / 03 / 06 / 09 打成一体，孔径 5.0 mm：M6 螺栓可以在塑料里自己攻丝。合页是真正的合页 H1 / H2 / H3，中心 292.5 度，每片有自己的 2 颗螺栓，
-所以顶部垫圈（C5T）和盖子下排垫圈（C5L）多 2 个合页孔。03 要先放进 01：以后过不去顶部螺母。
+所以顶部垫圈（C5T）和盖子下排垫圈（C5L）多 2 个合页孔。01 底圈 5 个孔没有螺母（这 5 颗螺栓用散装 M6 螺母）。03 从 01 敞开的底部向上滑入：从上面过不去顶部螺母。
 
 2026-11-12 (replaces the 2026-11-08 R2 print set): the top cap ring, ceramic edge to cap edge, is 20.0 mm (was 28.4) so
 the smallest glass slurper (21 mm bowl to bend) fits: insulation 14.6 (was 20.6), air gap 3.0 (was 4.4), top cap edge 0.5

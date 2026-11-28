@@ -32,7 +32,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // part's glb, so it is always shown with its part; bolts are head + shank only. Hinge H1/H2/H3 at 292.5° on its own bolts.
 // "Separated" lifts parts straight up in assembly order; bolts back straight out of their holes.
 const PARTS=[
-  {f:'04',label:'Bottom Cap',col:'cap'},{f:'01',label:'Inner Wall Tube (12 weld nuts)',col:'in'},{f:'spacer_bot',label:'Bottom Spacer',col:'cer'},
+  {f:'04',label:'Bottom Cap',col:'cap'},{f:'01',label:'Inner Wall Tube (7 weld nuts)',col:'in'},{f:'spacer_bot',label:'Bottom Spacer',col:'cer'},
   {f:'02',label:'Outer Perforated Tube',col:'out'},{f:'bolts_bot',label:'Bottom Bolts',col:'bolt',radial:true},
   {f:'03',label:'Support Ring (5 weld nuts)',col:'sup'},{f:'spacer_seat',label:'Seat Spacer',col:'cer'},{f:'bolts_seat',label:'Seat Bolts',col:'bolt',radial:true},
   {f:'spacer_top',label:'Top Spacer',col:'cer'},{f:'bolts_top',label:'Top Bolts',col:'bolt',radial:true},
@@ -44,10 +44,10 @@ const PARTS=[
 const STEPS=[
  {add:['04'],how:'down',t:'1. Bottom Cap on the bench, rim facing up. Everything else builds up inside it.'},
  {add:['feet','legscrews'],how:'up',t:'2. Screw the 3 Ceramic Feet onto the cap now (03 has no leg holes).'},
- {add:['01','03'],how:'down',t:'3. Stand the Inner Wall Tube inside the Bottom Cap. It comes with its 12 orange weld nuts welded inside and the Support Ring (5 weld nuts) already in it: the Support Ring cannot pass the nuts, so the factory puts it in before welding the top nuts. Under it is the 25 mm chamber for the heater lead crimps.'},
+ {add:['01','03'],how:'down',t:'3. Stand the Inner Wall Tube inside the Bottom Cap. It has 7 orange weld nuts inside (top row 5 + hinge 2); its bottom row of 5 holes is bare. The Support Ring (5 weld nuts) goes in with it: it slides UP into the tube from the open bottom, because it cannot come from the top past the top weld nuts. Stand it on a 25 mm block until the seat bolts are in. Under it is the 25 mm chamber for the heater lead crimps.'},
  {add:['spacer_bot'],how:'down',t:'4. Slide the Bottom Spacer (ceramic) down over the inner tube until it sits in the cap. Turn it so its 5 holes line up with the tube holes.'},
  {add:['02'],how:'down',t:'5. Slide the Outer Perforated Tube down over everything, into the cap. Line up its bottom holes.'},
- {add:['bolts_bot'],how:'in',t:'6. Push the 5 Bottom Bolts in from outside: cap rim, outer tube, spacer, inner tube. They thread into the weld nuts inside the tube; nothing to hold.'},
+ {add:['bolts_bot'],how:'in',t:'6. Push the 5 Bottom Bolts in from outside: cap rim, outer tube, spacer, inner tube. Each takes a loose M6 nut (ISO 4032, A2, no washers) inside the tube, held from above through the Support Ring's Ø72.5 centre hole with a fingertip or bent-nose pliers until the bolt catches.'},
  {add:['spacer_seat'],how:'down',t:'7. Drop the Seat Spacer into the 3.0 mm gap between the tubes and hold it at the seat holes. THIS IS THE FIDDLY STEP: nothing holds it up until the bolts go in.'},
  {add:['bolts_seat'],how:'in',t:'8. Push the 5 Seat Bolts through outer tube, seat spacer and inner tube into the weld nuts on the Support Ring wall.'},
  {add:['spacer_top'],how:'down',t:'9. Drop the Top Spacer into the gap and hold it at the top holes. Same fiddly step as 7.'},

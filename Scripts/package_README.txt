@@ -3,26 +3,28 @@ Replaces every earlier package, including 2026-11-12. Metal parts only; we suppl
 14 parts: 01-10, 14, and the real hinge H1 / H2 / H3 (replaces the placeholder strap 11 and pin 13).
 Build plan, old way vs new way: BUILD_PLAN.md in this folder.
 
-LATEST, 2026-11-28: WELD NUTS AT EVERY BOLT, HINGE MOVED TO 292.5 DEG
-  WELD NUTS. Every M6 bolt now threads into a stainless M6 projection weld nut that YOU weld to the inside face of the
-  part at the factory, before shipping. No loose nuts anywhere: every bolt goes in from the outside and can come back
-  out for service. In the STEP / STL the nut is part of its part (a weldment, one solid).
+LATEST, 2026-11-28 (updated later the same day): WELD NUTS AT EVERY BOLT EXCEPT 01'S BOTTOM ROW, HINGE MOVED TO 292.5 DEG
+  WELD NUTS. Every M6 bolt except 01's bottom row now threads into a stainless M6 projection weld nut that your shop
+  (Alice) welds to the inside face of the part. The parts ship to us separate; all assembly happens in the US. Every bolt
+  goes in from the outside and can come back out for service. In the STEP / STL the nut is part of its part (a weldment,
+  one solid). 01's bottom row (5 bolts, z -24.0) has NO weld nuts: those 5 bolts take loose ISO 4032 M6 hex nuts, A2
+  stainless (10 AF x 5.2), no washers, that we hold from above through 03's Ø72.5 centre hole during assembly.
   Spec: M6 hex projection weld nut, DIN 929, A2 (304) stainless, 10 across flats, 5 thick, one corner straight up (on 09: flats up),
   centred on the bolt hole, face on the inside face of the wall. The files show the Ø6.6 clearance hole; if your weld
   nut has a pilot, open the hole in that one wall to the pilot diameter.
-    01 Inner Wall Tube      12 weld nuts: bottom ring 5 (z -24.0), top ring 5 (z 61.66), hinge 2 (z 61.66, 286.5 / 298.5 deg)
+    01 Inner Wall Tube       7 weld nuts: top ring 5 (z 61.66), hinge 2 (z 61.66, 286.5 / 298.5 deg); bottom ring holes stay bare
     03 Support Ring          5 weld nuts on the inside of the bolt wall (seat ring, z 2.15)
     09 Lid Ceramic Holder    7 weld nuts on the inside of the bolt wall: lower lid ring 5 + hinge 2 (z 102.86, 274.1 / 310.9 deg)
     06 Lid Inner Tube        5 weld nuts (upper lid ring, z 122.86)
-    Total 29 weld nuts (25 ring bolts + 4 hinge bolts). Ring bolt angles unchanged: 41.5 / 113.5 / 185.5 / 257.5 / 329.5 deg.
-  ASSEMBLY ORDER THIS NEEDS: 03 cannot pass the weld nuts of 01 (03 is r 60.65, the nuts reach in to r 55.9) from either
-  end, so 03 goes into 01 BEFORE you weld 01's top-ring and hinge nuts (weld 01's bottom nuts, drop 03 in from the top,
-  then weld the 7 top nuts). 03 stays inside 01 for good but still bolts and unbolts with its 5 seat bolts.
+    Total 24 weld nuts (01 x7, 03 x5, 06 x5, 09 x7). Bolts: 25 ring bolts + 4 hinge bolts = 29 (5 of them use loose nuts). Ring bolt angles unchanged: 41.5 / 113.5 / 185.5 / 257.5 / 329.5 deg.
+  ASSEMBLY (here in the US, not at your shop): 03 (r 60.65) cannot go into 01 from the top because 01's top and hinge weld
+  nuts reach in to r 55.9. Since 01's bottom row is bare, 03 slides UP into 01 from the open bottom to its seat holes.
+  Nothing has to be welded in a special order: weld the nuts into each part, then ship every part separate.
   HINGE. The hinge is now real (H1 body leaf, H2 lid leaf, H3 pin, all 304 stainless) and centred at 292.5 deg, the
   middle of the arc with no glass slot (slots at 218.5 and 6.5 deg), opposite the handle. It used to sit on the 257.5 deg
   lid bolt. Each leaf has its OWN 2 radial M6 holes with weld nuts:
     H1 body leaf    2 x M6 x 16 at 286.5 / 298.5 deg, z 61.66: through H1 (Ø13 spot face), the new 05 hinge pad, 02, the
-                    top ceramic spacer, 01 -> weld nuts in 01
+                    top ceramic spacer, 01 -> weld nuts in 01 (top ring hinge pair)
     H2 lid leaf     2 x M6 x 18 at 274.1 / 310.9 deg, z 102.86: through the two side wings of H2, 07, the lower lid
                     ceramic spacer, 06, the 09 wall -> weld nuts on 09 (the holes sit in wings beside the knuckles,
                     because a bolt head under the knuckles would hit the body knuckles)
@@ -230,19 +232,19 @@ Fit fixes, 2026-09-30 (same files, updated):
 14 个零件：01-10、14，以及真正的合页 H1 / H2 / H3（取代示意用的铰链片 11 和销 13）。
 装配方案（旧方法和新方法对比）：本文件夹里的 BUILD_PLAN.md。
 
-最新，2026-11-28：每颗螺栓都用焊接螺母，合页移到 292.5 度
-  焊接螺母。每颗 M6 螺栓现在都拧进一颗不锈钢 M6 凸焊螺母，由贵厂在出厂前焊在零件的内侧面上。不再有散装螺母：
-  每颗螺栓都从外面装，以后维修也能拆下来。STEP / STL 里螺母就是零件的一部分（焊接件，一个实体）。
+最新，2026-11-28（当天稍后更新）：除 01 底圈外，每颗螺栓都用焊接螺母，合页移到 292.5 度
+  焊接螺母。除 01 底圈外，每颗 M6 螺栓现在都拧进一颗不锈钢 M6 凸焊螺母，由 Alice 的车间焊在零件的内侧面上。零件分开发货，在美国组装。
+  每颗螺栓都从外面装，以后维修也能拆下来。STEP / STL 里螺母就是零件的一部分（焊接件，一个实体）。01 底圈（5 颗螺栓，z -24.0）
+  不焊螺母：这 5 颗螺栓用散装 ISO 4032 M6 六角螺母（A2 不锈钢，对边 10 x 厚 5.2，不加垫圈），装配时我们从上面穿过 03 的 Ø72.5 中心孔扶住。
   规格：M6 六角凸焊螺母，DIN 929，A2（304）不锈钢，对边 10，厚 5，一个角朝正上方（09 上平边朝上），对准螺栓孔中心，贴在壁的内侧面。
-  图纸上是 Ø6.6 通孔；如果贵厂的焊接螺母带定位凸台，请把那一层壁上的孔扩到凸台直径。
-    01 内壁管        12 颗：底圈 5（z -24.0）、顶圈 5（z 61.66）、合页 2（z 61.66，286.5 / 298.5 度）
+  图纸上是 Ø6.6 通孔；如果 Alice 的车间所用的焊接螺母带定位凸台，请把那一层壁上的孔扩到凸台直径。
+    01 内壁管         7 颗：顶圈 5（z 61.66）、合页 2（z 61.66，286.5 / 298.5 度）；底圈孔不焊螺母
     03 支撑环         5 颗，焊在螺栓立墙内侧（座圈，z 2.15）
     09 盖子陶瓷托架   7 颗，焊在螺栓立墙内侧：盖子下圈 5 + 合页 2（z 102.86，274.1 / 310.9 度）
     06 盖子内管       5 颗（盖子上圈，z 122.86）
-    共 29 颗焊接螺母（25 颗圈螺栓 + 4 颗合页螺栓）。圈螺栓角度不变：41.5 / 113.5 / 185.5 / 257.5 / 329.5 度。
-  因此需要的装配顺序：03（半径 60.65）从任何一端都过不去 01 的焊接螺母（螺母伸进到半径 55.9），所以 03 要在焊 01 的
-  顶圈和合页螺母之前放进 01（先焊 01 底圈螺母，从上面放进 03，再焊上面 7 颗螺母）。03 永久留在 01 里面，但仍然用 5 颗
-  座圈螺栓固定和拆卸。
+    共 24 颗焊接螺母（01 x7、03 x5、06 x5、09 x7）。螺栓：25 颗圈螺栓 + 4 颗合页螺栓 = 29（其中 5 颗用散装螺母）。圈螺栓角度不变：41.5 / 113.5 / 185.5 / 257.5 / 329.5 度。
+  装配（在美国进行，不在 Alice 的车间）：03（半径 60.65）不能从上面放进 01，因为 01 的顶圈和合页焊接螺母伸进到半径 55.9。01 底圈是空的，
+  所以 03 从 01 敞开的底部向上滑入，到座圈孔位置。不需要特殊的焊接顺序：把螺母焊进各零件，然后零件分开发货。
   合页。现在是真正的合页（H1 本体页、H2 盖子页、H3 销，全部 304 不锈钢），中心在 292.5 度，即没有玻璃槽的那段弧的中间
   （槽在 218.5 和 6.5 度），正对提手。以前装在 257.5 度的盖子螺栓上。每片合页都有自己的 2 个径向 M6 孔和焊接螺母：
     H1 本体页   2 x M6 x 16，286.5 / 298.5 度，z 61.66：穿过 H1（Ø13 锪平面）、05 新的合页垫片、02、顶部陶瓷垫环、01 -> 01 里的焊接螺母

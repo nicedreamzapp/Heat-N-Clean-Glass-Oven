@@ -4,7 +4,7 @@
 
 **In one sentence:** an open-hardware design for a bolt-together stainless and ceramic oven that heats glass dab pieces to a set temperature with a PID controller, then runs hotter to burn them clean.
 
-**Status:** design complete, 14-part metal fab package ([FAB_PACKAGE_2026-11-28](FAB_PACKAGE_2026-11-28/): stainless weld nuts welded in at all 29 bolts, real hinge centred at 292.5°, [build plan old vs new](FAB_PACKAGE_2026-11-28/BUILD_PLAN.md)) generated from Python CAD, every STEP checked as one solid and re-measured from the file. **October 2026: the first full plastic test print came back from the factory and was test-fit on the real ceramic core** (photos below). Stainless samples are next.
+**Status:** design complete, 14-part metal fab package ([FAB_PACKAGE_2026-11-28](FAB_PACKAGE_2026-11-28/): stainless weld nuts in 24 bolt positions (01's bottom row takes 5 loose nuts), real hinge centred at 292.5°, [build plan old vs new](FAB_PACKAGE_2026-11-28/BUILD_PLAN.md)) generated from Python CAD, every STEP checked as one solid and re-measured from the file. **October 2026: the first full plastic test print came back from the factory and was test-fit on the real ceramic core** (photos below). Stainless samples are next.
 
 ![Heat & Clean Glass Oven on its steel tray with the controller box, lid open](Renders/product_2026-11-12/hero_tray_lid_open_2026-11-12.png)
 ![Heat & Clean Glass Oven on its steel tray with the controller box, lid closed](Renders/product_2026-11-12/hero_tray_lid_closed_2026-11-12.png)
@@ -134,8 +134,8 @@ Crank the temperature up. Walk away. The oven burns off all char, resin, and bui
 <picture><source media="(max-width: 610px), (min-width: 768px) and (max-width: 895px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-r1-m.svg"><source media="(max-width: 1149px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-r1-mid.svg"><img src="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-r1.svg" width="100%" alt="M6 bolts into weld nuts. 3 fastener types total. Bolted hinge. No welded hinge, low profile. Measured, not copied. Thickness was measured from the STEP files."></picture>
 
 The entire oven assembles with **M6 bolts** that thread into **stainless M6 projection weld nuts** (DIN 929, A2) welded
-inside 01, 03, 06 and 09 at the factory (29 in all, since 2026-11-28), plus **M5 leg screws** and **M4 handle screws**.
-No loose nuts: every bolt goes in from outside and comes back out for service. Besides the tube seams, the weld nuts are
+inside 01, 03, 06 and 09 by the metal shop that makes the parts (24 in all, since 2026-11-28; 01's bottom row of 5 bolts takes 5 loose ISO 4032 M6 nuts instead), plus **M5 leg screws** and **M4 handle screws**.
+Every bolt goes in from outside and comes back out for service. Besides the tube seams, the weld nuts are
 the only welds. 14 metal parts plus the ceramics and the M6 / M5 / M4 hardware (see [PARTS_LIST.md](PARTS_LIST.md)).
 
 - **One-piece top cap (05)** -- flat ring on the tube tops, open over the ceramic, 5 tabs (72° apart) that bolt
@@ -177,7 +177,8 @@ decision reviewed against 3D renders before any shop quotes:
 | Tray | 14 steel tray | 3 mm | 304 or mild steel |
 | Rod | 10 handle (Ø8) · H3 hinge pin (Ø6) | — | 304SS rod |
 | Hinge | H1 body leaf · H2 lid leaf | 4 / 5.4 mm | 304SS |
-| Weld nuts | 29 × M6 projection weld nut, DIN 929 (in 01 ×12, 03 ×5, 06 ×5, 09 ×7) | — | A2 (304) stainless |
+| Weld nuts | 24 × M6 projection weld nut, DIN 929 (in 01 ×7, 03 ×5, 06 ×5, 09 ×7) | — | A2 (304) stainless |
+| Loose nuts | 5 × M6 hex nut, ISO 4032, no washers (01's bottom row) | 10 AF × 5.2 | A2 stainless |
 
 2026-11-08: the insulation is 20.6 mm (was 24.6) so a glass slurper (31 mm bowl-to-joint gap) sits across the top cap
 ring; every body and lid diameter is 8 mm smaller: inner wall ID 133.7, outer tube 144.1 / 146.5, caps Ø149.5.
@@ -185,7 +186,7 @@ ring; every body and lid diameter is 8 mm smaller: inner wall ID 133.7, outer tu
 stack (95.3 mm with its base plate) ends flush with the top cap; the cap and the lid are the same parts, 2.66 mm higher.
 2026-11-12: top cap ring 28.4 -> 20.0 mm for the smallest slurper: insulation 14.6, air gap 3.0, top cap edge 0.4 past the
 outer tube: inner wall ID 121.7, outer tube 129.3 / 131.7, top cap ring Ø132.5, bottom cap and lid top disk Ø134.7.
-2026-11-28: stainless weld nuts welded inside 01, 03, 06, 09 at all 29 bolts; the hinge is centred at 292.5° on its own holes.
+2026-11-28: stainless weld nuts welded inside 01 (7), 03, 06, 09 (24 in all; 01's bottom row has 5 loose nuts, later the same day); the hinge is centred at 292.5° on its own holes.
 Every size is re-measured from the STEP files themselves
 (`Scripts/measure_package.py`), not copied from a spec sheet.
 

@@ -30,9 +30,13 @@ BOLTS = {"bottom": (B, 68.10, 53.0, -24.0), "seat": (B, 66.0, 51.0, 2.15), "top"
          "lower lid": (B, 66.0, 52.0, ZLL), "upper lid": (B, 67.5, 53.0, ZUL),
          "hinge body H1": (HB, 71.16, 71.16 - 16.0, ZT), "hinge lid H2": (HL, 71.45, 71.45 - 18.0, ZLL)}
 # weld nuts: (angles, wall inside face r, z, part)
-NUTS = {"01 bottom": (B, R01I, -24.0), "01 top": (B, R01I, ZT), "01 hinge": (HB, R01I, ZT), "03 seat": (B, R01I - 1.0, 2.15),
+NUTS = {"01 top": (B, R01I, ZT), "01 hinge": (HB, R01I, ZT), "03 seat": (B, R01I - 1.0, 2.15),
         "09 lower lid": (B + HL, R01I - 1.0, ZLL), "06 upper lid": (B, R01I, ZUL)}
 def nut(a, rf, z): return hexr(a, rf + 0.05 - 5.0, rf + 0.05, z, flats_up=abs(z - ZLL) < 0.01)   # 09: flats up
+# 2026-11-28 later: 01's bottom row has NO weld nuts; each bottom bolt takes a LOOSE ISO 4032 M6 nut (10 AF x 5.2) on an
+# face on 01's inside face, held from above through 03's Ø72.5 centre hole. No washer: with an ISO 7089 washer (Ø12 x 1.6) the
+# 185.5 nut moves 1.6 inward and its corner reaches the 173 deg Skutt lip (0.00 mm); the nut alone is 0.42 clear.
+def loose(a): return hexr(a, R01I - 5.2, R01I, -24.0)
 SPI, SPO = 62.05, 64.65
 SPACERS = {"bottom": (-29.0, -19.0, -24.0, B), "seat": (-2.85, 7.15, 2.15, B), "top": (ZT - 5, ZT + 5, ZT, B + HB),
            "lower lid": (ZLL - 5, ZLL + 5, ZLL, B + HL), "upper lid": (ZUL - 5, ZUL + 5, ZUL, B)}
@@ -65,6 +69,7 @@ say(f"2. bolts (head + shank at minor dia) vs all parts: {bad} clashes")
 # 3. weld nut clearances
 say("3. weld nut clearances (min distance, mm):")
 allnuts = {k: [nut(a, rf, z) for a in angs] for k, (angs, rf, z) in NUTS.items()}
+allnuts["01 bottom LOOSE"] = [loose(a) for a in B]
 for k, ns in allnuts.items():
     c = Compound(children=ns)
     d = {n: c.distance_to(s) for n, s in CER.items()}
@@ -77,18 +82,45 @@ leads03 = Compound(children=[vcyl(a, 53.5, 5.0, -6.3, 4.46) for a in HP.lead_hol
 lips = Compound(children=[vcyl(a, 49.0, 11.05, -31.7, -28.7) for a in HP.lead_hole_angles])
 lead_col = Compound(children=[vcyl(a, 49.0 + (53.5 - 49.0) * 0.5, 4.0, -28.7, -6.3) for a in HP.lead_hole_angles])
 say(f"  heater leads: seat nuts to the 03 lead-hole column (Ø10 up to the base disk) {Compound(children=allnuts['03 seat']).distance_to(leads03):.2f}; "
-    f"bottom nuts to the Skutt lips {Compound(children=allnuts['01 bottom']).distance_to(lips):.2f}, to the Ø8 crimp path in the 03-04 chamber {Compound(children=allnuts['01 bottom']).distance_to(lead_col):.2f}")
+    f"bottom nuts to the Skutt lips {Compound(children=allnuts['01 bottom LOOSE']).distance_to(lips):.2f}, to the Ø8 crimp path in the 03-04 chamber {Compound(children=allnuts['01 bottom LOOSE']).distance_to(lead_col):.2f}")
 legheads = Compound(children=[vcyl(a, 54.0, 4.25, -31.7, -26.7) for a in HP.leg_angles])
-say(f"  bottom nuts to the M5 leg screw heads {Compound(children=allnuts['01 bottom']).distance_to(legheads):.2f}")
+say(f"  bottom nuts to the M5 leg screw heads {Compound(children=allnuts['01 bottom LOOSE']).distance_to(legheads):.2f}")
 # 4. assembly: can each part slide into place past the nuts already welded on
 say("4. slide-in checks:")
 r_nut_in = R01I + 0.05 - 5.0
 r03 = max(math.hypot(v.X, v.Y) for v in P["03_Support_Ring"].vertices())
-say(f"  03 support ring OD r {r03:.2f} vs 01's top + hinge weld nuts (inner face r {r_nut_in:.2f}, z {ZT - 5.77:.1f}..{ZT + 5.77:.1f}) "
-    f"and bottom nuts (z -29.8..-18.2): {'BLOCKED, ' + format(r03 - r_nut_in, '.2f') + ' mm radial overlap from either end' if r03 > r_nut_in else 'passes'}")
+z03 = max(v.Z for v in P["03_Support_Ring"].vertices())
+say(f"  03 support ring OD r {r03:.2f} vs 01's top + hinge weld nuts (inner face r {r_nut_in:.2f}, z {ZT - 5.77:.1f}..{ZT + 5.77:.1f}): "
+    f"from the top {'BLOCKED, ' + format(r03 - r_nut_in, '.2f') + ' mm radial overlap' if r03 > r_nut_in else 'passes'}; "
+    f"UP from 01's open bottom (bottom row bare) it passes, its top (z {z03:.2f}) stops at the seat {ZT - 5.77 - z03:.2f} below the top nuts, radial clear to 01 {R01I - r03:.2f}")
 say(f"  ceramic core / base disk (r 46.25) down past 01's top nuts: radial clear {r_nut_in - 46.25:.2f}")
 say(f"  06 down over the 09 wall: 06 nuts lowest z {ZUL - 5.77:.2f} vs 09 wall top 108.86 -> never meet ({ZUL - 5.77 - 108.86:.2f} above)")
 say(f"  spacer rings (ID r {SPI}) over 01 (OD r {HP.housing_outer_r}): nuts are inside 01, clear {SPI - HP.housing_outer_r:.2f}")
+# 4b. the 5 LOOSE bottom nuts, reached from above through 03's centre hole (r 36.25, raised seat sheet z -1.24..-0.44)
+say("4b. loose bottom nuts (held from above through 03's Ø72.5 hole before the base disk goes in):")
+r_hole, z_hole = 36.25, -1.24
+r_face = R01I - 5.2                                   # nut inner face (nut 5.2, no washer)
+say(f"  each nut: inner face r {r_face:.2f}, axis z -24.0; from 03's hole edge {r_face - r_hole:.2f} mm out and {z_hole + 24.0:.2f} mm down "
+    f"= {math.hypot(r_face - r_hole, z_hole + 24.0):.1f} mm straight line (same for all 5, 03 is round)")
+say(f"  room under 03: 04 floor (z -31.7) to 03 plate underside (z -6.3) 25.40, to the raised middle underside (z -1.24) 30.46; "
+    f"nut corner to floor {-24.0 - 5.77 + 31.7:.2f}")
+say(f"  bottom bolt tip r 53.00 vs the nut face r {r_face:.2f}: tip {r_face - 53.0:.2f} mm past the nut (full 5.2 thread engagement)")
+# a straight tool (pliers, pick-up) from 01's top rim on the far side to the nut: where it crosses 03's hole and the riser
+x0, z0, x1, z1 = -R01I + 3.0, 93.66, r_face, -24.0
+xh = x0 + (x1 - x0) * (z0 - z_hole) / (z0 - z1); zr = z0 - (z0 - z1) * (47.25 - x0) / (x1 - x0)
+say(f"  straight tool from the far rim of 01 (z 93.66) to a nut: {math.hypot(x1 - x0, z1 - z0):.0f} mm long, {math.degrees(math.atan2(z0 - z1, x1 - x0)):.0f} deg down, "
+    f"crosses 03's hole at r {xh:.1f} (edge 36.25) and passes the riser line r 47.25 at z {zr:.1f} (plate underside -6.3): clear. "
+    f"A2 nuts are not magnetic enough for a magnet holder: fingertip, bent-nose pliers or a nut-gripping pick-up")
+for a in B:
+    c = allnuts["01 bottom LOOSE"][B.index(a)]
+    say(f"  {a:5.1f}: to Skutt lips {c.distance_to(lips):.2f}, to the lead column {c.distance_to(lead_col):.2f}, to leg screw heads {c.distance_to(legheads):.2f}, "
+        f"to 03 {c.distance_to(P['03_Support_Ring']):.2f}, to 04 {c.distance_to(P['04_Bottom_Cap']):.2f}")
+# bottom insulation pad: 12.7 blanket, Ø96 on the 04 floor, notched Ø23.5 at the Skutt lips, 2 halves
+pad = Pos(0, 0, -31.7) * Cylinder(48.0, 12.7, align=(Align.CENTER, Align.CENTER, Align.MIN))
+for a_ in HP.lead_hole_angles: pad = pad - vcyl(a_, 49.0, 11.75, -40, -10)
+say(f"  pad Ø96 x 12.7 on the floor: to the loose nuts {Compound(children=allnuts['01 bottom LOOSE']).distance_to(pad):.2f}, to the leg screw heads {legheads.distance_to(pad):.2f}, "
+    f"to the Skutt lips {lips.distance_to(pad):.2f}, pad top z -19.0 to 03 plate {-6.3 + 19.0:.2f} (room for the Ø8 crimps); "
+    f"a half is 96 x 48: will not pass the Ø72.5 hole flat if rigid, a rolled half of blanket (Ø~28 x 48) does")
 # 5. lid swing on the hinge
 a = math.radians(HA); XC = 73.55; ZS = 94.86
 ax = Axis((XC * math.cos(a), XC * math.sin(a), ZS), (-math.sin(a), math.cos(a), 0))

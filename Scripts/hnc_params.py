@@ -198,7 +198,7 @@ HINGE_ANGLE_DEG_1112 = 257.5                 # FAB_PACKAGE_2026-11-12 (and HINGE
 # on its OWN 2 radial M6 holes per leaf at 292.5 -/+ 6.0 (no longer on a ring bolt), each into a weld nut.
 HINGE_ANGLE_DEG = 292.5
 hinge_hole_angles = [HINGE_ANGLE_DEG - 6.0, HINGE_ANGLE_DEG + 6.0]   # 286.5, 298.5
-# 2026-11-28: every M6 bolt threads into a stainless M6 projection weld nut welded inside its part at the factory
+# 2026-11-28: every M6 bolt (except 01's bottom row, loose nuts since later on 11-28) threads into a stainless M6 projection weld nut welded inside its part by Alice's shop
 # (DIN 929 hex weld nut, A2 stainless: 10 across flats, 5 thick, corners up/down 11.55). Bore drawn Ø5.0 (thread minor).
 weld_nut = dict(s=10.0, m=5.0, bore=5.0, spec="M6 hex projection weld nut, DIN 929, A2 (304) stainless")
 HINGE_PIVOT_R = 81.5 - (24.6 - insulation_gap) - (4.4 - air_gap)   # 70.1 (77.5 on 2026-11-08, 81.5 before): moves with the outer tube
