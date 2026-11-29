@@ -1,14 +1,17 @@
-"""Photoreal product render of the CURRENT Heat-N-Clean oven (FAB_PACKAGE_2026-11-12).
+"""Hero render: CURRENT Heat-N-Clean oven (FAB_PACKAGE_2026-11-28, weld nuts in 01/03/06/09, 5 loose bottom nuts, real hinge H1/H2/H3) on its steel tray (part 14) with a
+CONCEPT controller box (no CAD exists for the box; sized around the parts in Controller_Setup_Guide.md:
+REX-C100 PID 48x48 DIN face (PV red over SV green), DH48S-2Z 48x48 timer, rocker on/off; box 150 x 110 x 78 mm,
+rubber feet, cable gland on the oven side, one cable along the tray floor up into the 315 deg thermocouple hole
+(r 53.5) under 04). Built on Scripts/render_product_2026-11-29.py (same materials, studio, camera fit).
 
 Geometry: viewer-full/ (base) and viewer-lid-full/ (lid) GLBs, which build_current_package.py
-writes from FAB_PACKAGE_2026-11-12. They are already in assembly position (z-up, mm), so nothing
-is moved except the lid, which swings on the hinge (axis tangent at 257.5 deg, pivot r 70.1,
-z 100.86 (98.2 before R2), the same numbers as viewer-complete.html).
+writes from FAB_PACKAGE_2026-11-28. They are already in assembly position (z-up, mm), so nothing
+is moved except the lid, which swings on the hinge H3 pin (axis tangent at 292.5 deg, pivot r 73.55,
+z 94.86, the same numbers as viewer-oven.html). Weld nuts (mesh 'weldnuts' inside each part's glb) get the fastener steel.
 
 Run (headless, M5):
-  /Applications/Blender.app/Contents/MacOS/Blender -b -P Scripts/render_product_2026-11-12.py -- out.png
-Env: LID=100 (deg open, 0 = closed)  SAMPLES=512  SCALE=100 (% of 2400x1600)  TRAY=0  AZ=78  EL=14
-2026-11-12 finals: LID=100 / LID=0 with AZ=43.1 (the 11-08 AZ 78 turned with the hinge 292.4 -> 257.5, same look) -> Renders/product_2026-11-12/
+  /Applications/Blender.app/Contents/MacOS/Blender -b -P Scripts/render_hero_tray_2026-11-29.py -- out.png
+Env: LID=100 (deg open, 0 = closed)  SAMPLES=384  SCALE=100 (% of 2400x1600)  AZ=74  EL=13  XM=0.15 (side margin)  MARGIN=0.10  (finals: AZ=84, MARGIN=0.03 open / 0.05 closed)
 """
 import bpy, math, os, sys, glob, time
 import mathutils
@@ -18,11 +21,11 @@ T0 = time.time()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "/tmp/oven_render.png"
 LID = float(os.environ.get("LID", "100"))
-SAMPLES = int(os.environ.get("SAMPLES", "512"))
+SAMPLES = int(os.environ.get("SAMPLES", "384"))
 SCALE = int(os.environ.get("SCALE", "100"))
-TRAY = os.environ.get("TRAY", "0") == "1"
-AZ = math.radians(float(os.environ.get("AZ", "78")))
-EL = math.radians(float(os.environ.get("EL", "14")))
+TRAY = True
+AZ = math.radians(float(os.environ.get("AZ", "74")))
+EL = math.radians(float(os.environ.get("EL", "13")))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -94,11 +97,12 @@ BASE_PARTS = [  # (file, material)
     ("03", STEEL_I), ("basedisk", CERAMIC), ("spacer_seat", CERAMIC), ("bolts_seat", DARK),
     ("01", STEEL_I), ("core", CERAMIC), ("spacer_top", CERAMIC), ("bolts_top", DARK),
     ("02", STEEL), ("cap", STEEL),
-] + ([("tray", STEEL_I)] if TRAY else [])
+    ("nuts_bot", DARK), ("h1", STEEL), ("bolts_hinge", DARK),
+] + ([("tray", STEEL)] if TRAY else [])
 LID_PARTS = [
     ("09", STEEL), ("liddisk", CERAMIC_LID), ("06", STEEL_I), ("spacer_low", CERAMIC), ("bolts_low", DARK),
     ("07", STEEL), ("spacer_high", CERAMIC), ("08", STEEL), ("bolts_high", DARK), ("10", STEEL),
-    ("11", STEEL), ("13", STEEL),
+    ("h2", STEEL), ("bolts_hinge_lid", DARK), ("h3", STEEL),
 ]
 
 def empty(name, parent=None, loc=(0, 0, 0)):
@@ -107,8 +111,8 @@ def empty(name, parent=None, loc=(0, 0, 0)):
     return e
 
 root = empty("oven_root"); root.scale = (0.001,) * 3          # mm -> m
-HA = math.radians(257.5)
-HC = mathutils.Vector((70.1 * math.cos(HA), 70.1 * math.sin(HA), 100.86))
+HA = math.radians(292.5)
+HC = mathutils.Vector((73.55 * math.cos(HA), 73.55 * math.sin(HA), 94.86))
 HAX = mathutils.Vector((-math.sin(HA), math.cos(HA), 0))
 lid_pivot = empty("lid_pivot", root, HC)
 lid_pivot.rotation_mode = "AXIS_ANGLE"
@@ -137,6 +141,8 @@ def import_part(path, mat, par):
                 o.data.set_sharp_from_angle(angle=math.radians(35))
                 o.data.shade_smooth()
             o["part"] = os.path.basename(path)
+            if o.name.startswith("weldnuts") or o.data.name.startswith("weldnuts"):
+                o.data.materials.clear(); o.data.materials.append(DARK)   # 2026-11-28 weld nuts, welded inside their part
 
 for f, m in BASE_PARTS: import_part(B(f), m, zb)
 for f, m in LID_PARTS:  import_part(L(f), m, zl)
@@ -157,6 +163,150 @@ for o in [o for o in bpy.data.objects if o.type == "MESH" and o.get("part") in H
 meshes = [o for o in bpy.data.objects if o.type == "MESH" and o.get("part") not in HIDE]
 lidm = [o for o in meshes if o.get("part", "") and os.path.dirname(o.get("part")) == ""
         and any(o.get("part") == p + ".glb" for p, _ in LID_PARTS)]
+# ---------------- concept controller box on the tray (real z-up mm, parented to root) ----------------
+# Tray (14): floor top z -57.9 (tray_drop 1.2, 2026-11-12), outline x -102.25..292.25, y -102.25..102.25; oven axis at the origin.
+FLOOR_TOP = -57.9
+BW, BD, BH = 150.0, 110.0, 78.0              # box width (x), depth (y), height (z), mm
+FOOT_H = 4.0
+BCX, BCY = 197.0, 0.0                         # centred in the free tray area (x 102..292)
+BZ0 = FLOOR_TOP + FOOT_H                      # box bottom
+FRONT = BCY + BD / 2                          # front panel plane (+y, faces the camera)
+BOX_OBJS = []
+
+def mat_simple(name, color, rough, metal=0.0, emit=None, estr=0.0, spec=0.5):
+    m, nt, b = principled(name)
+    b.inputs["Base Color"].default_value = (*color, 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    b.inputs["Specular IOR Level"].default_value = spec
+    if emit:
+        b.inputs["Emission Color"].default_value = (*emit, 1)
+        b.inputs["Emission Strength"].default_value = estr
+    return m
+
+BOX_STEEL = steel("box_steel_brushed", (0.66, 0.66, 0.67), 0.24, 0.6)
+# brushing on the box runs along x (left-right), not around the oven axis
+_nt = BOX_STEEL.node_tree
+for n in _nt.nodes:
+    if n.type == "MAPPING": n.inputs["Scale"].default_value = (0.02, 2.0, 2.0)
+    if n.type == "TANGENT": n.direction_type = "RADIAL"; n.axis = "X"
+BLACK_PL = mat_simple("black_plastic", (0.012, 0.012, 0.013), 0.38)
+BTN_PL   = mat_simple("button_grey", (0.09, 0.09, 0.095), 0.45)
+GLASS_D  = mat_simple("display_glass", (0.004, 0.004, 0.005), 0.06, spec=0.6)
+RUBBER   = mat_simple("rubber", (0.015, 0.015, 0.016), 0.7, spec=0.3)
+CABLE    = mat_simple("cable_jacket", (0.02, 0.02, 0.022), 0.42, spec=0.45)
+NYLON    = mat_simple("gland_nylon", (0.03, 0.03, 0.032), 0.35)
+SEG_RED  = mat_simple("seg_red", (0.3, 0.01, 0.0), 0.3, emit=(1.0, 0.06, 0.02), estr=9.0)
+SEG_GRN  = mat_simple("seg_green", (0.0, 0.3, 0.05), 0.3, emit=(0.15, 1.0, 0.2), estr=7.0)
+SEG_OFF  = mat_simple("seg_off", (0.008, 0.003, 0.002), 0.3)
+ROCKER   = mat_simple("rocker_red", (0.5, 0.02, 0.01), 0.3, emit=(1.0, 0.08, 0.03), estr=1.2)
+
+def add_obj(name, me, mat, bevel=0.0, seg=3, smooth=False):
+    o = bpy.data.objects.new(name, me); col.objects.link(o); o.parent = root
+    me.materials.append(mat)
+    if smooth:
+        for p in me.polygons: p.use_smooth = True
+    if bevel > 0:
+        md = o.modifiers.new("bevel", "BEVEL"); md.width = bevel; md.segments = seg; md.limit_method = "ANGLE"
+        wn = o.modifiers.new("wn", "WEIGHTED_NORMAL"); wn.keep_sharp = True
+        for p in me.polygons: p.use_smooth = True
+    o["part"] = "controller_box"
+    BOX_OBJS.append(o)
+    return o
+
+def add_box(name, cx, cy, cz, sx, sy, sz, mat, bevel=0.0, seg=3):
+    import bmesh
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co = mathutils.Vector((cx + v.co.x * sx, cy + v.co.y * sy, cz + v.co.z * sz))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    return add_obj(name, me, mat, bevel, seg)
+
+def add_cyl(name, loc, r, depth, mat, axis="Z", verts=48, r2=None, bevel=0.0):
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=verts, radius1=r, radius2=(r if r2 is None else r2), depth=depth)
+    rot = {"Z": mathutils.Matrix.Identity(3), "X": mathutils.Matrix.Rotation(math.radians(90), 3, "Y"),
+           "Y": mathutils.Matrix.Rotation(math.radians(-90), 3, "X")}[axis]
+    for v in bm.verts: v.co = rot @ v.co + mathutils.Vector(loc)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    return add_obj(name, me, mat, bevel, 2, smooth=(bevel == 0))
+
+# enclosure + rubber feet
+add_box("ctrl_enclosure", BCX, BCY, BZ0 + BH / 2, BW, BD, BH, BOX_STEEL, bevel=3.0, seg=4)
+for fx in (-1, 1):
+    for fy in (-1, 1):
+        add_cyl("ctrl_foot", (BCX + fx * (BW / 2 - 14), BCY + fy * (BD / 2 - 14), FLOOR_TOP + FOOT_H / 2), 7.0, FOOT_H, RUBBER)
+
+# front panel: viewer at +y looks toward -y, so the viewer's right is world -x
+SEGS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc",
+        "7": "abc", "8": "abcdefg", "9": "abcdfg", " ": ""}
+def seven_seg(text, right_x, cz, h, mat, y):
+    """digits drawn right-aligned ending at world x = right_x (viewer's right), face at y."""
+    w, t = h * 0.55, h * 0.13
+    pitch = w + h * 0.32
+    chars = [c for c in text if c != "."]
+    dots = [i - 1 for i, c in enumerate([c for c in text]) if c == "."]
+    n = len(chars)
+    for i, ch in enumerate(chars):
+        cx = right_x + (n - 1 - i) * pitch + w / 2          # viewer-left of the right edge = +x
+        L, R = cx + w / 2, cx - w / 2                       # viewer-left / viewer-right x
+        geo = {"a": (cx, cz + h / 2, w, t), "g": (cx, cz, w, t), "d": (cx, cz - h / 2, w, t),
+               "f": (L, cz + h / 4, t, h / 2), "b": (R, cz + h / 4, t, h / 2),
+               "e": (L, cz - h / 4, t, h / 2), "c": (R, cz - h / 4, t, h / 2)}
+        for sname, (x, z, sx, sz) in geo.items():
+            on = sname in SEGS[ch]
+            add_box("seg", x, y + 0.15, z, sx * 0.92 if sx > t else sx, 0.3, sz * 0.88 if sz > t else sz,
+                    mat if on else SEG_OFF)
+    for di in dots:
+        k = sum(1 for c in text[:text.index(".")] if c != ".") - 1
+        cx = right_x + (n - 1 - k) * pitch + w / 2
+        add_box("seg_dp", cx - w / 2 - h * 0.16, y + 0.15, cz - h / 2, t, 0.3, t, mat)
+
+ZP = BZ0 + BH / 2 + 2.0                               # instrument row centre height
+# REX-C100 (48 x 48 DIN), viewer-left
+PIDX = BCX + BW / 2 - 10 - 24
+add_box("rex_bezel", PIDX, FRONT + 1.5, ZP, 48, 3.0, 48, BLACK_PL, bevel=1.0)
+add_box("rex_window", PIDX, FRONT + 3.05, ZP + 5, 40, 0.3, 30, GLASS_D)
+seven_seg(" 498", PIDX - 18, ZP + 12.5, 10.0, SEG_RED, FRONT + 3.1)
+seven_seg(" 500", PIDX - 18, ZP - 1.0, 7.0, SEG_GRN, FRONT + 3.1)
+for i in range(4):
+    add_box("rex_btn", PIDX + 15 - i * 10, FRONT + 3.4, ZP - 17, 7, 1.0, 4.5, BTN_PL, bevel=0.6)
+# DH48S-2Z timer (48 x 48 DIN), middle
+TMX = PIDX - 48 - 8
+add_box("dh_bezel", TMX, FRONT + 1.5, ZP, 48, 3.0, 48, BLACK_PL, bevel=1.0)
+add_box("dh_window", TMX, FRONT + 3.05, ZP + 7, 38, 0.3, 20, GLASS_D)
+seven_seg("5.59", TMX - 15, ZP + 7, 10.0, SEG_RED, FRONT + 3.1)
+for i in range(4):
+    add_box("dh_btn", TMX + 15 - i * 10, FRONT + 3.4, ZP - 12, 6, 1.0, 6, BTN_PL, bevel=0.6)
+# illuminated rocker on/off, viewer-right
+RKX = TMX - 24 - 8 - 8
+add_box("rocker_bezel", RKX, FRONT + 1.0, ZP, 16, 2.0, 26, BLACK_PL, bevel=0.8)
+add_box("rocker", RKX, FRONT + 2.6, ZP, 12, 2.2, 21, ROCKER, bevel=0.8)
+
+# cable gland on the oven-side (-x) face, low and toward the back
+GZ = BZ0 + 18.0
+GY = BCY + 5.0
+XS = BCX - BW / 2
+add_cyl("gland_nut", (XS - 2.0, GY, GZ), 10.0, 4.0, NYLON, axis="X", verts=6)
+add_cyl("gland_body", (XS - 9.0, GY, GZ), 8.0, 10.0, NYLON, axis="X", r2=5.5)
+# cable: gland -> down to the tray floor -> under the cap -> up into the thermocouple hole (315 deg, r 53.5)
+CR = 2.75
+TCX, TCY = 53.5 * math.cos(math.radians(315)), 53.5 * math.sin(math.radians(315))
+FZ = FLOOR_TOP + CR
+pts = [(XS - 8, GY, GZ), (XS - 20, GY, GZ - 1), (XS - 30, GY - 2, FZ + 6), (XS - 40, GY - 5, FZ),
+       (80, -12, FZ), (TCX + 14, TCY + 2, FZ), (TCX + 3, TCY, FZ + 7), (TCX, TCY, FZ + 16), (TCX, TCY, -26.0)]
+cu = bpy.data.curves.new("cable", "CURVE"); cu.dimensions = "3D"
+sp = cu.splines.new("BEZIER"); sp.bezier_points.add(len(pts) - 1)
+for bp_, p in zip(sp.bezier_points, pts):
+    bp_.co = p; bp_.handle_left_type = bp_.handle_right_type = "AUTO"
+cu.bevel_depth = CR; cu.bevel_resolution = 6; cu.resolution_u = 24; cu.use_fill_caps = True
+co = bpy.data.objects.new("cable", cu); col.objects.link(co); co.parent = root
+cu.materials.append(CABLE); co["part"] = "controller_box"; BOX_OBJS.append(co)
+
+bpy.context.view_layer.update()
+meshes += BOX_OBJS
+print("BOX objs", len(BOX_OBJS))
+
 mn, mx = bbox(meshes)
 lmn, lmx = bbox(lidm)
 print("BBOX all (m)", [round(v, 4) for v in mn], [round(v, 4) for v in mx])
@@ -201,7 +351,7 @@ def area(name, az_deg, el_deg, dist, size, power, shape="RECTANGLE", sy=None, co
     if sy: l.size_y = sy
     o = bpy.data.objects.new(name, l); col.objects.link(o)
     a, e = math.radians(az_deg), math.radians(el_deg)
-    tgt = mathutils.Vector((0, 0, 0.06))
+    tgt = (mn + mx) / 2
     o.location = tgt + dist * mathutils.Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)))
     d = tgt - o.location
     o.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
@@ -244,7 +394,8 @@ scene.render.resolution_x, scene.render.resolution_y = RX, RY
 ctr = (mn + mx) / 2
 corners = [o.matrix_world @ mathutils.Vector(c) for o in meshes for c in o.bound_box]  # per-part boxes: tighter fit
 dirv = mathutils.Vector((math.cos(EL) * math.cos(AZ), math.cos(EL) * math.sin(AZ), math.sin(EL)))
-MARGIN = float(os.environ.get("MARGIN", "0.20"))
+MARGIN = float(os.environ.get("MARGIN", "0.10"))
+XM = float(os.environ.get("XM", "0.15"))
 def place(dist):
     cam.location = ctr + dist * dirv
     cam.rotation_euler = (ctr - cam.location).to_track_quat("-Z", "Y").to_euler()
@@ -253,7 +404,7 @@ def fit_dist():
     lo, hi = 0.2, 5.0
     for _ in range(40):
         mid = (lo + hi) / 2; place(mid)
-        ok = all(0.05 <= p.x <= 0.95 and MARGIN <= p.y <= 1 - MARGIN
+        ok = all(XM <= p.x <= 1 - XM and MARGIN <= p.y <= 1 - MARGIN
                  for p in (world_to_camera_view(scene, cam, c) for c in corners))
         if ok: hi = mid
         else: lo = mid

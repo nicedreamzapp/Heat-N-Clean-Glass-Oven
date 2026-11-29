@@ -1,7 +1,7 @@
 """Simple top-down drawing of the oven wall, Matt's preferred style (2026-11-12): concentric rings, each layer's
 measurement written INSIDE its ring, no side labels, no grooves, no arrows. Thin layers are drawn wider than true
-scale so their text fits; the numbers are the real ones from FAB_PACKAGE_2026-11-12 (hnc_params).
-Run: .venv-cad/bin/python Scripts/draw_top_down_simple.py   ->  Renders/top_down_simple_2026-11-12.png
+scale so their text fits; the numbers are the real ones from hnc_params (FAB_PACKAGE_2026-11-12; the wall layers are the same in FAB_PACKAGE_2026-11-28).
+Run: .venv-cad/bin/python Scripts/draw_top_down_simple.py   ->  Renders/top_down_simple_2026-11-29.png
 """
 import os, sys
 import matplotlib; matplotlib.use("Agg")
@@ -36,5 +36,5 @@ ax.text(0, 0, f"Chamber\n{f1(2 * cer_in)}", ha="center", va="center", fontsize=2
 for i, (lab, t, w, c, fs) in enumerate(LAYERS):
     ax.text(0, (radii[i] + radii[i + 1]) / 2, f"{lab}  {f1(t)}", ha="center", va="center", fontsize=fs, weight="bold")
 lim = radii[-1] + 6; ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_aspect("equal")
-out = os.path.join(ROOT, "Renders", "top_down_simple_2026-11-12.png")
+out = os.path.join(ROOT, "Renders", "top_down_simple_2026-11-29.png")
 fig.savefig(out, dpi=100, facecolor="white"); print(out, [round(t, 2) for _, t, *_ in LAYERS])
