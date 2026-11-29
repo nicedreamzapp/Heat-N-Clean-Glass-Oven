@@ -4,22 +4,26 @@
 
 **In one sentence:** an open-hardware design for a bolt-together stainless and ceramic oven that heats glass dab pieces to a set temperature with a PID controller, then runs hotter to burn them clean.
 
-**Status:** design complete, 14-part metal fab package ([FAB_PACKAGE_2026-11-28](FAB_PACKAGE_2026-11-28/): stainless weld nuts in 24 bolt positions (01's bottom row takes 5 loose nuts), real hinge centred at 292.5°, [build plan old vs new](FAB_PACKAGE_2026-11-28/BUILD_PLAN.md)) generated from Python CAD, every STEP checked as one solid and re-measured from the file. **October 2026: the first full plastic test print came back from the factory and was test-fit on the real ceramic core** (photos below). Stainless samples are next.
+**Status:** design complete, 14-part metal fab package ([FAB_PACKAGE_2026-11-28](FAB_PACKAGE_2026-11-28/): stainless weld nuts in 24 bolt positions (01's bottom row takes 5 loose nuts), real hinge centred at 292.5°, [build plan old vs new](FAB_PACKAGE_2026-11-28/BUILD_PLAN.md)) generated from Python CAD, every STEP checked as one solid and re-measured from the file. **October 2026: the first full plastic test print came back from Alice's shop and was test-fit on the real ceramic core** (photos below). Stainless samples are next.
 
-![Heat & Clean Glass Oven on its steel tray with the controller box, lid open](Renders/product_2026-11-12/hero_tray_lid_open_2026-11-12.png)
-![Heat & Clean Glass Oven on its steel tray with the controller box, lid closed](Renders/product_2026-11-12/hero_tray_lid_closed_2026-11-12.png)
+![Heat & Clean Glass Oven on its steel tray with the controller box, lid open](Renders/product_2026-11-29/hero_tray_lid_open_2026-11-29.png)
+![Heat & Clean Glass Oven on its steel tray with the controller box, lid closed](Renders/product_2026-11-29/hero_tray_lid_closed_2026-11-29.png)
 
 *With tray and controller (controller box is a concept)*
 
-![Heat & Clean Glass Oven, 2026-11-12, lid open](Renders/product_2026-11-12/oven_lid_open_2026-11-12.png)
+![Heat & Clean Glass Oven, 2026-11-29, lid open](Renders/product_2026-11-29/oven_lid_open_2026-11-29.png)
 
-**Watch it build itself (2026-11-28, orange = weld nuts welded in their part):** https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build · [MP4](Renders/oven_builds_itself_2026-11-28.mp4)
+**Watch it build itself (2026-11-28, orange = weld nuts welded in their part):** https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build
 
-![Top-down: every wall layer with its measurement](Renders/top_down_simple_2026-11-12.png)
+**Complete with wiring (2026-11-29): the same build, then the heater leads and the controller box wired up, with a live wiring diagram and the parts used:** https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven-wired.html
+
+**Parts sheet (every part on one letter-size page):** https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-parts-sheet.html
+
+![Top-down: every wall layer with its measurement](Renders/top_down_simple_2026-11-29.png)
 
 ## Latest: plastic test print on the real ceramic (October 2026)
 
-Before cutting steel, the factory printed every part in plastic from the fab package and assembled it around the real ceramic heater core. These are their photos.
+Before cutting steel, Alice's shop printed every part in plastic from the fab package and assembled it around the real ceramic heater core. These are their photos.
 
 | | | |
 |---|---|---|
@@ -28,7 +32,7 @@ Before cutting steel, the factory printed every part in plastic from the fab pac
 
 <a id="oven"></a>
 <picture><source media="(max-width: 610px), (min-width: 768px) and (max-width: 895px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s01-banner-m.svg"><source media="(max-width: 1149px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s01-banner-mid.svg"><img src="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s01-banner.svg" width="100%" alt="01. The oven. An open-hardware oven for glass dab pieces"></picture>
-<picture><source media="(max-width: 610px), (min-width: 768px) and (max-width: 895px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s01-r1-m.svg"><source media="(max-width: 1149px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s01-r1-mid.svg"><img src="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s01-r1.svg" width="100%" alt="13 metal parts per kit. 0 welded joints beyond the rolled tube seams. 13 STEP files in the fab package."></picture>
+<picture><source media="(max-width: 610px), (min-width: 768px) and (max-width: 895px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s01-r1-m.svg"><source media="(max-width: 1149px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s01-r1-mid.svg"><img src="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s01-r1.svg" width="100%" alt="14 metal parts per kit. 24 weld nuts, welded in their parts. 14 STEP files in the fab package."></picture>
 
 Heat & Clean is a precision ceramic oven that heats your glass pieces to the perfect dabbing or vaping temperature -- no torch, no guessing, no hot spots. Set your temp, drop in your piece, and get a perfect session every time. And when your glass gets gunked up? Same oven, higher temp, walk away. Comes back looking brand new.
 
@@ -91,7 +95,7 @@ Crank the temperature up. Walk away. The oven burns off all char, resin, and bui
 - **Stainless hinge at 292.5°** -- centred in the arc with no glass slot, on its own bolts; lid swings open past vertical for easy loading; flush ceramic disk seals the chamber
 - **Clamp-fit hold-down ring** -- keeps the ceramic core centered and seated with no fasteners of its own
 
-![Heat & Clean Glass Oven, 2026-11-12, closed](Renders/product_2026-11-12/oven_lid_closed_2026-11-12.png)
+![Heat & Clean Glass Oven, 2026-11-29, closed](Renders/product_2026-11-29/oven_lid_closed_2026-11-29.png)
 
 | Component | Material |
 |-----------|----------|
@@ -130,8 +134,8 @@ Crank the temperature up. Walk away. The oven burns off all char, resin, and bui
 
 
 <a id="build"></a>
-<picture><source media="(max-width: 610px), (min-width: 768px) and (max-width: 895px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-banner-m.svg"><source media="(max-width: 1149px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-banner-mid.svg"><img src="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-banner.svg" width="100%" alt="04. Built to be built. Zero welds, all bolts, and the design journey"></picture>
-<picture><source media="(max-width: 610px), (min-width: 768px) and (max-width: 895px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-r1-m.svg"><source media="(max-width: 1149px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-r1-mid.svg"><img src="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-r1.svg" width="100%" alt="M6 bolts into weld nuts. 3 fastener types total. Bolted hinge. No welded hinge, low profile. Measured, not copied. Thickness was measured from the STEP files."></picture>
+<picture><source media="(max-width: 610px), (min-width: 768px) and (max-width: 895px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-banner-m.svg"><source media="(max-width: 1149px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-banner-mid.svg"><img src="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-banner.svg" width="100%" alt="04. Built to be built. Weld nuts, all bolts, and the design journey"></picture>
+<picture><source media="(max-width: 610px), (min-width: 768px) and (max-width: 895px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-r1-m.svg"><source media="(max-width: 1149px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-r1-mid.svg"><img src="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s04-r1.svg" width="100%" alt="M6 bolts into weld nuts. 3 fastener types total. Bolted hinge H1/H2/H3. On its own weld nuts at 292.5°. Measured, not copied. Thickness was measured from the STEP files."></picture>
 
 The entire oven assembles with **M6 bolts** that thread into **stainless M6 projection weld nuts** (DIN 929, A2) welded
 inside 01, 03, 06 and 09 by the metal shop that makes the parts (24 in all, since 2026-11-28; 01's bottom row of 5 bolts takes 5 loose ISO 4032 M6 nuts instead), plus **M5 leg screws** and **M4 handle screws**.
@@ -165,7 +169,7 @@ decision reviewed against 3D renders before any shop quotes:
    weren't really cut (now real boolean-cut holes), and a recessed ceramic
    lid face (now flush). The commit log tells the whole story.
 4. The hinge strap stiffness question from June is settled differently: since
-   2026-09-28 the factory fits its own stock butt hinge, and the strap (11) and
+   2026-09-28 Alice's shop fits its own stock butt hinge, and the strap (11) and
    pin (13) in the package are placeholders.
 
 ### Current metal spec (2026-11-28)
@@ -249,15 +253,16 @@ Scripts/
   render_change_sheets.py       -- before/after section + change sheets (Renders/)
   build_print_set.py            -- plastic print set (PRINT_SET_2026-11-28/)
   make_parts_list.py            -- PARTS_LIST.md from the package
-  render_product_2026-11-12.py  -- photoreal product stills (Blender, Renders/product_2026-11-12/)
-  render_hero_tray_2026-11-12.py -- hero stills on the tray with the controller box
-  draw_top_down_simple.py       -- top-down wall layers drawing (Renders/top_down_simple_2026-11-12.png)
+  render_product_2026-11-29.py  -- photoreal product stills (Blender, Renders/product_2026-11-29/)
+  render_hero_tray_2026-11-29.py -- hero stills on the tray with the controller box (concept box, no CAD)
+  draw_top_down_simple.py       -- top-down wall layers drawing (Renders/top_down_simple_2026-11-29.png)
 cad-source/                     -- Sept 9 solids still used for 10, 11, 13, 14
 
 viewer-*.html                   -- interactive 3D viewers (GitHub Pages)
   viewer-oven.html              -- ONE page: build animation / whole oven / base / lid tabs, cut in half on every tab
   viewer-complete.html          -- whole oven, lid open on its hinge, cut in half / separated
-  viewer-oven-build.html        -- the whole oven builds itself (auto-play), MP4 in Renders/
+  viewer-oven-build.html        -- the whole oven builds itself (auto-play)
+  viewer-oven-wired.html        -- the build, then the heater leads + controller wired, with the wiring diagram and parts used
   viewer-base-full.html         -- base, every part, cut in half, measurements
   viewer-base-assembly.html     -- base, step-by-step build
   viewer-lid-full.html          -- lid, every part, cut in half
