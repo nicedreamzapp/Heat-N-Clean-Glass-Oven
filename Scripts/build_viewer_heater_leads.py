@@ -10,3 +10,14 @@ models["c1"] = "data:application/octet-stream;base64," + base64.b64encode((ROOT 
 tpl = (ROOT / "Scripts" / "viewer_heater_leads_template.html").read_text()
 (ROOT / "viewer-heater-leads.html").write_text(tpl.replace("__MODELS__", json.dumps(models)))
 print("wrote viewer-heater-leads.html")
+
+# 2026-11-29: a stray apostrophe in a step string once left the live page stuck on "Loading"; refuse to ship a page whose script does not parse.
+import re, subprocess, tempfile, shutil
+if shutil.which("node"):
+    src = re.search(r'<script type="module">(.*?)</script>', tpl, re.S).group(1)
+    with tempfile.NamedTemporaryFile("w", suffix=".mjs", delete=False) as fh:
+        fh.write(src)
+    r = subprocess.run(["node", "--check", fh.name], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit("viewer_heater_leads_template.html script does not parse:\n" + r.stderr)
+    print("script parses (node --check)")
