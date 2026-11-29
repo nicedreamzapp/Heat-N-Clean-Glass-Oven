@@ -107,7 +107,7 @@ canvas{display:block;width:100%;height:100%}
  <text x="58" y="436" class="s">kanthal coil in the grooves</text>
  <circle id="b_tc" cx="290" cy="416" r="5" fill="#8a6d4a"/><text x="236" y="432" class="s">temp hole Ø6.4</text>
  <path class="w" id="w_tc" d="M290 411 V306 H252 V168"/><text x="256" y="300" class="s">K-type thermocouple</text><text x="256" y="311" class="s">03 Ø6.4 + 04 at 315°</text>
- <rect class="bx dash" id="b_tf" x="262" y="226" width="92" height="30" rx="4"/><text x="268" y="239">Thermal fuse</text><text x="268" y="251" class="s">~900 °F, on oven body</text>
+ <rect class="bx dash" id="b_tf" x="262" y="226" width="92" height="30" rx="4"/><text x="268" y="239">Thermal fuse</text><text x="268" y="251" class="s">~900/930 °F, on body</text>
  <path class="w dash" id="w_tf" d="M308 226 V200 H330 V168"/><text x="270" y="214" class="n">spot + circuit:</text><text x="270" y="194" class="n">not in docs</text>
  <text x="14" y="470" class="n">Earth / ground: not specified in the docs.</text>
  <text x="14" y="482" class="s">orange = connecting now · dark = connected · dashed = the docs don't say</text>
@@ -183,7 +183,7 @@ const STEPS=[
  {add:[],wire:1,d:5,v:'box',p:['blk','ssr'],w:['w_blk_ssr','b_ssr','w_ret'],t:'34. In the controller box: from the steatite terminal block (Tempco EHD-108-101, stainless hardware), regular wire runs to the 40 A SSR, which switches the kanthal coil.',z:'在控制盒里：从滑石瓷接线端子（Tempco EHD-108-101，不锈钢螺丝）用普通导线接到 40 A 固态继电器，由它开关康铝线圈。'},
  {add:[],wire:1,d:5,v:'box',p:['rex','ssr'],w:['w_rex_ssr','b_rex'],t:'35. REX-C100 SSR output to the SSR\'s control input. The REX-C100 (K-type input, SSR output) reads the thermocouple and switches the SSR.',z:'REX-C100 的 SSR 输出接到固态继电器的控制端。REX-C100（K 型输入，SSR 输出）读热电偶，控制固态继电器。'},
  {add:[],wire:1,d:6,v:'box',p:['wall','fuse','sw','tim','rex'],w:['b_wall','w_wall_fuse','b_fuse','w_fuse_sw','b_sw','w_sw_tim','b_tim','w_tim_rex','w_ssr_sup'],t:'36. Power in, in the guide\'s order: wall power (120 V AC), On/Off switch, DH48S-2Z timer (6 h auto-shutoff), REX-C100 power. The inline fuse protects against surges; the guide doesn\'t say where in the line it sits.',z:'电源，按指南的顺序：墙插 120 V 交流，开关，DH48S-2Z 定时器（6 小时自动断电），REX-C100 电源。保险丝防浪涌；指南没写它在线路的哪个位置。'},
- {add:[],wire:1,d:5,v:'all',p:['tf'],w:['b_tf','w_tf'],t:'37. Thermal fuse (~900°F) on the oven body: it cuts power for good if the controller or SSR fails. The docs don\'t say where on the body or where in the circuit, so it is drawn dashed in the diagram only.',z:'炉体上的温度保险丝（约 900°F）：控制器或固态继电器坏了时永久断电。文件没写装在炉体哪里、接在电路哪里，所以只在接线图里用虚线画。'},
+ {add:[],wire:1,d:5,v:'all',p:['tf'],w:['b_tf','w_tf'],t:'37. Thermal fuse on the oven body (~900°F in the guide\'s parts list, ~930°F in its safety section, not settled yet): it cuts power for good if the controller or SSR fails. The docs don\'t say where on the body or where in the circuit, so it is drawn dashed in the diagram only.',z:'炉体上的温度保险丝（指南零件表写约 900°F，安全部分写约 930°F，还没定）：控制器或固态继电器坏了时永久断电。文件没写装在炉体哪里、接在电路哪里，所以只在接线图里用虚线画。'},
  {add:[],wire:1,d:6,v:'all',on:true,p:[],w:['*'],t:'38. Wired. Switch on: the coil heats, the REX-C100 holds the set temperature (100-870°F, locked with LCK 0110), alarm AL1 kills the output at 900°F, and the timer cuts power at 6 hours.',z:'接线完成。打开开关：线圈加热，REX-C100 保持设定温度（100-870°F，LCK 0110 锁定），900°F 时 AL1 报警切断输出，定时器 6 小时断电。'},
 ];
 const IW=STEPS.findIndex(s=>s.wire);
@@ -208,7 +208,7 @@ const PL=[
   ['Block','Steatite terminal block, stainless hardware (Tempco EHD-108-101)','blk']]],
  ['Controller box (Controller_Setup_Guide.md)',[
   ['PID','REX-C100, K-type input, SSR output','rex'],['Timer','DH48S-2Z timer relay, 6-hour auto-shutoff','tim'],['SSR','Solid state relay 40 A','ssr'],
-  ['Switch','On/Off switch, master power','sw'],['Fuse','Inline fuse, surge protection','fuse'],['T-fuse','Thermal fuse ~900°F, on the oven body','tf'],
+  ['Switch','On/Off switch, master power','sw'],['Fuse','Inline fuse, surge protection','fuse'],['T-fuse','Thermal fuse, on the oven body (~900°F in the guide\'s parts list, ~930°F in its safety section)','tf'],
   ['TC','K-type thermocouple','tc'],['Mains','Wall power 120 V AC','wall'],['Box','Controller box enclosure: drawn as a concept, no CAD yet','box']]],
 ];
 document.getElementById('parts').innerHTML=PL.map(([h,rows])=>`<h4>${h}</h4><table>${rows.map(([a,b,k])=>`<tr data-k="${k}"><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`).join('')+

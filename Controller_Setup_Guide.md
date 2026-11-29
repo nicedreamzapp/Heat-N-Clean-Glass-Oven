@@ -17,8 +17,9 @@ Customer can ONLY change the target temperature. All other settings are locked.
 | On/Off switch | Master power | ~$2 |
 | Inline fuse | Surge protection | ~$0.50 |
 | Thermal fuse (~900°F) | Failsafe on oven body | ~$1 |
+| Steatite terminal block, stainless hardware (Tempco EHD-108-101) | Where the 2 MG heater wires land (see [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md)) | $10-15 |
 
-**Total controller cost: ~$28-30 per unit**
+**Total controller cost: ~$28-30 per unit** (before the steatite block above and the heater lead parts, about $110 for both leads with spares, listed in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md))
 
 ---
 
@@ -27,12 +28,21 @@ Customer can ONLY change the target temperature. All other settings are locked.
 ```
 Wall Power (120V AC) → On/Off Switch → DH48S Timer → REX-C100 Power
                                                         ↓
-                                              REX-C100 SSR Output → SSR → Kanthal Coil
+                                              REX-C100 SSR Output → SSR → steatite terminal block → MG wire → nickel crimp → doubled kanthal lead → Kanthal Coil
                                                         ↓
                                               K-Type Thermocouple ← Oven Chamber
 ```
 
-The kanthal coil leads join the power wire at 1-way porcelain terminal blocks. How to prepare the leads so the blocks don't burn: [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md).
+### Heater lead connection (changed 2026-11-20)
+
+Each kanthal coil lead connects like this (full build, parts and sources: [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md); 3D: [viewer-heater-leads.html](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-heater-leads.html), and wired into the whole oven: [viewer-oven-wired.html](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven-wired.html)):
+
+1. **Doubled cold lead:** the last ~70 mm of the lead is the same kanthal folded in half and twisted, with 10-12 porcelain beads over it, through the Ø10 lead hole in 03.
+2. **Nickel crimp:** a nickel-plated crimp (Skutt element connector or a 12-10 AWG high-temp butt splice) joins the kanthal to 12 AWG MG wire (450 °C). No screw. The crimp sits in the 25 mm chamber between 03 and 04.
+3. **Out through 04:** the MG wire runs down through a Skutt porcelain insulator in each Ø11.5 lead hole in 04, with a stainless P-clip as strain relief past the joint.
+4. **Controller box:** the MG wire lands on a steatite terminal block with stainless hardware (Tempco EHD-108-101); regular wire runs on to the SSR.
+
+**Replaced:** the 1-way porcelain terminal blocks this guide used to name. On the 2026-11-20 prototype the block went black, its brass screw oxidized, the porcelain cracked and the single-strand kanthal lead melted into a ball: the lead ran as hot as the coil all the way to the screw, the oxide raised the contact resistance and the joint heated itself. Photos: [burnt block, screw side](Wiring/burnt_block_2026-11-20_a.jpg), [burnt block in the oven](Wiring/burnt_block_2026-11-20_b.jpg); the full write-up is in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md).
 
 ---
 
@@ -129,6 +139,8 @@ No reset button. No backdoor. Locked is locked.
 1. **REX-C100** — Max setpoint locked at 870°F (software limit)
 2. **AL1 alarm at 900°F** — Controller kills output if temp exceeds 900°F
 3. **Thermal fuse on oven body (~930°F)** — Permanently cuts power if controller fails
+
+Open question: the parts list above says the thermal fuse is ~900°F, this section says ~930°F (both written 2026-09-28, the README safety line also says 930 F). The exact rating is not settled yet.
 
 ---
 
