@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heat &amp; Clean Glass Oven: complete with wiring (2026-11-29)</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><title>Heat &amp; Clean Glass Oven: complete with wiring (2026-11-29)</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+/* phone: no pinch / double-tap zoom of the page (the 3D canvas has its own pinch), nothing can widen the page */
+html{touch-action:pan-x pan-y} button,a,#chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{background:#e8e8ec;font-family:-apple-system,"PingFang SC",sans-serif;color:#16181d;overflow:hidden}
-#wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #hdr{padding:10px 12px 8px;z-index:10}
 #tabs{display:flex;gap:4px;background:rgba(255,255,255,.75);padding:4px;border-radius:12px;margin-bottom:6px;width:max-content;max-width:100%}
 #tabs a{font-size:15px;padding:6px 14px;border-radius:9px;color:#16181d;text-decoration:none;white-space:nowrap}
@@ -13,8 +16,9 @@ body{background:#e8e8ec;font-family:-apple-system,"PingFang SC",sans-serif;color
 #ctl b{font-size:16px} #ctl button{font-size:15px;padding:6px 14px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer;color:#16181d}
 #ctl a#wdl{font-size:15px;padding:6px 14px;border-radius:8px;border:1px solid #c0392b;background:#fff;color:#c0392b;text-decoration:none;font-weight:600}
 #ctl button.on{background:#1f5fb3;color:#fff;border-color:#1f5fb3}
-#main{flex:1;min-height:0;display:flex}
-#stage{position:relative;flex:1;min-width:0;min-height:0}
+#main{flex:1;min-height:0;min-width:0;display:flex;overflow:hidden}
+#stage{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden}
+#ib{display:none}
 canvas{display:block;width:100%;height:100%}
 #loading{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font-size:18px;color:#666;z-index:20}
 #bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.08);z-index:10} #bar i{display:block;height:100%;width:0;background:#1f5fb3}
@@ -62,8 +66,10 @@ canvas{display:block;width:100%;height:100%}
 /* phone (Matt 8:23 PM "I want full view nothings clicking my view on phone"): 3D fills the screen, one thin control strip, nothing over the oven */
 @media (max-width:500px){
   #tabs,#again,#wireb,#cut,#zhb,#ppn{display:none!important}
-  #hdr{padding:4px 4px 3px} #ctl{padding:3px 4px;gap:4px;flex-wrap:nowrap;border-radius:8px;justify-content:space-between}
-  #ctl button,#ctl a#wdl{font-size:13px;padding:6px 8px;min-height:34px;flex:0 0 auto}
+  #hdr{padding:3px 4px} #ctl{padding:2px 3px;gap:3px;flex-wrap:nowrap;border-radius:8px;justify-content:space-between;width:100%}
+  #ctl button,#ctl a#wdl{font-size:15px;padding:0 4px;min-height:44px;min-width:0;flex:1 1 0;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+  #ctl a#wdl{flex:1.6 1 0;font-size:14px} #ctl #ib{display:flex}
+  #step{top:44px;left:6px;right:6px;font-size:15px;line-height:1.4;max-height:calc(100% - 60px);overflow:auto;overflow-wrap:anywhere;touch-action:pan-y}
   #chip{top:4px;left:4px;font-size:12px;padding:4px 9px}
   #ppnote{bottom:8px!important;max-height:38%!important}
 }
@@ -71,7 +77,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="wrap">
 <div id="hdr"><div id="tabs"><a class="on">Build animation</a><a href="viewer-oven.html#whole">Whole oven</a><a href="viewer-oven.html#base">Base</a><a href="viewer-oven.html#lid">Lid</a></div><div id="ctl">
   <b>THE OVEN BUILDS ITSELF, THEN GETS WIRED</b>
-  <button id="play">❚❚ Pause</button><button id="prev">◀ Back</button><button id="next">Next ▶</button><button id="again">↻ Restart</button><button id="wireb">Jump to wiring</button><a id="wdl" href="wiring-diagram.html" target="_blank" rel="noopener">Wiring diagram ↗</a><button id="cut">Cut in half</button><button id="ppb" class="on">⚠ Pain points</button><button id="ppn">Next ⚠</button><button id="zhb">中文</button>
+  <button id="play">❚❚ Pause</button><button id="prev">◀ Back</button><button id="next">Next ▶</button><button id="again">↻ Restart</button><button id="wireb">Jump to wiring</button><a id="wdl" href="wiring-diagram.html" target="_blank" rel="noopener">Wiring diagram ↗</a><button id="cut">Cut in half</button><button id="ib" aria-label="Step text">ⓘ</button><button id="ppb" class="on">⚠ Pain points</button><button id="ppn">Next ⚠</button><button id="zhb">中文</button>
 </div></div>
 <div id="main">
 <div id="stage">
@@ -197,8 +203,12 @@ const V='?v='+Date.now();
 THREE.Object3D.DEFAULT_UP.set(0,0,1);
 const $=id=>document.getElementById(id);
 const canvas=$('c'), stageEl=$('stage');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
-renderer.setPixelRatio(devicePixelRatio); renderer.setClearColor(0xe8e8ec); renderer.localClippingEnabled=true;
+const PHONE0=innerWidth<=500;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:!PHONE0});
+renderer.setPixelRatio(Math.min(devicePixelRatio,PHONE0?2:3));
+// iOS drops the WebGL context when the tab sits in the background (grey empty stage): reload on the same step when it comes back
+canvas.addEventListener('webglcontextlost',e=>{ e.preventDefault(); },false);
+canvas.addEventListener('webglcontextrestored',()=>{ location.replace(location.pathname+location.search+'#step='+(stepAt(t)+1)); location.reload(); },false); renderer.setClearColor(0xe8e8ec); renderer.localClippingEnabled=true;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.13;
 const lr=new CSS2DRenderer(); Object.assign(lr.domElement.style,{position:'absolute',top:'0',left:'0',pointerEvents:'none',zIndex:'5'}); stageEl.appendChild(lr.domElement);
 const scene=new THREE.Scene();
@@ -412,16 +422,16 @@ function buildState(t){
     else { const a=-2.08+0.45*Math.min(1,t/ST[IW]), el=0.36, r=camDist;
       cam.position.set(BCT.x+r*Math.cos(a)*Math.cos(el),BCT.y+r*Math.sin(a)*Math.cos(el),BCT.z+r*Math.sin(el)); ctl.target.copy(BCT); } }
   if(hs&&HP) HP.apply(hs,u); }
-function setPlaying(p){ playing=p; playb.textContent=playing?(innerWidth<=500?'❚❚':'❚❚ Pause'):'▶ Play'; }
+function setPlaying(p){ playing=p; playb.textContent=playing?(innerWidth<=500?'❚❚':'❚❚ Pause'):(innerWidth<=500?'Play':'▶ Play'); }
 // phone: short labels so the strip is one thin row
 const PH=()=>innerWidth<=500;
-function shortLabels(){ if(!PH()) return; $('prev').textContent='◀'; $('next').textContent='▶'; $('ppb').textContent='⚠'; $('wdl').textContent='Wiring ↗'; playb.textContent=playing?'❚❚':'▶ Play'; }
+function shortLabels(){ if(!PH()) return; $('prev').textContent='◀'; $('next').textContent='▶'; $('ppb').textContent='⚠'; $('wdl').textContent='Wiring ↗'; playb.textContent=playing?'❚❚':'Play'; }
 
 playb.onclick=()=>{ if(!playing&&t>=TOTAL) t=0; setPlaying(!playing); };
 $('next').onclick=()=>{ t=ST[Math.min(STEPS.length-1,stepAt(t)+1)]; userCam=false; };
 $('prev').onclick=()=>{ t=ST[Math.max(0,stepAt(t)-1)]; userCam=false; };
 $('wireb').onclick=()=>{ t=ST[IW]; userCam=false; setPlaying(true); };
-chipEl.onclick=()=>{ document.body.classList.toggle('stepopen'); setChip(stepAt(t)); };
+chipEl.onclick=()=>{ document.body.classList.toggle('stepopen'); setChip(stepAt(t)); }; $('ib').onclick=chipEl.onclick;
 stepEl.onclick=()=>{ if(NARROW()){ document.body.classList.remove('stepopen'); setChip(stepAt(t)); } };
 const zhb=$('zhb'); zhb.onclick=()=>{ const on=document.body.classList.toggle('zhon'); zhb.classList.toggle('on',on); };
 $('again').onclick=()=>{ t=0; userCam=false; setPlaying(true); };
@@ -429,7 +439,8 @@ cutb.onclick=()=>{ cutOn=!cutOn; cutb.textContent=(cutOn?'✓ ':'')+'Cut in half
 document.querySelectorAll('#stabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#stabs button').forEach(x=>x.classList.toggle('on',x===b));
   $('sch').classList.toggle('hide',b.dataset.p!=='sch'); $('parts').classList.toggle('hide',b.dataset.p!=='parts'); });
 function fit(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); lr.setSize(w,h); PP.setSize(w,h); cam.aspect=w/h; fitBuild(); cam.updateProjectionMatrix(); }
-new ResizeObserver(fit).observe(stageEl);
+new ResizeObserver(fit).observe(stageEl); addEventListener('resize',fit); addEventListener('orientationchange',()=>setTimeout(fit,250)); if(window.visualViewport) visualViewport.addEventListener('resize',fit);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ fit(); if(renderer.getContext().isContextLost()) location.reload(); } });
 $('loading').remove();
 fit();
 const H=location.hash.slice(1).split(','), hs=H.find(x=>x.startsWith('step='));
