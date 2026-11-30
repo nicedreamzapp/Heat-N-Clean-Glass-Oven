@@ -32,7 +32,7 @@ out+=["","We supply (not in the machining package):","","| Item | Qty | Size |",
 "| M6 bolts, A2 stainless | 29 | 25 ring bolts (5 per ring × 5 rings, 41.5° + n × 72°) + hinge: 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 24 thread into weld nuts, the 5 bottom bolts of 01 take loose nuts (next row) |",
 "| M6 projection weld nuts, DIN 929, A2 stainless | 24 | welded by Alice's shop inside 01 (7), 03 (5), 06 (5), 09 (7); part of those parts in the files |",
 "| Loose M6 hex nuts, ISO 4032, A2 stainless (10 AF x 5.2), no washers | 5 | on 01's bottom bolt row (z -24); held from above through 03's Ø72.5 hole |",
-"| Ceramic insulation fabric | as needed (packed) | packed tight with a tool, last, in 2 places: the ring around the ceramic base disk right after it goes on 03 (base disk to the 01 wall, 14.6 mm), and all around the coil and kanthal right before the top cap goes on (14.6 mm gap, 9.6 mm at each top weld nut); no pre-cut pad |",
+"| Ceramic insulation fabric | as needed (packed) | packed tight with a tool, in 3 places: under the ceramic base disk before it goes on (through 03's Ø72.5 centre hole down to the 04 floor), the ring around the base disk right after it goes on 03 (base disk to the 01 wall, 14.6 mm), and all around the coil and kanthal right before the top cap goes on (14.6 mm gap, 9.6 mm at each top weld nut); no pre-cut pad |",
 "| M4 screws | 2 | handle |",
 "| Leg screws M5 x 40 | 3 | socket head ISO 4762, A2 stainless, + M5 washer + nut under the tray |",""]
 open(R+"PARTS_LIST.md","w",encoding="utf-8").write("\n".join(out)); print("parts list ok")

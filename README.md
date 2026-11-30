@@ -261,7 +261,7 @@ cad-source/                     -- Sept 9 solids still used for 10, 11, 13, 14
 viewer-*.html                   -- interactive 3D viewers (GitHub Pages)
   viewer-oven.html              -- ONE page: build animation / whole oven / base / lid tabs, cut in half on every tab
   viewer-complete.html          -- whole oven, lid open on its hinge, cut in half / separated
-  viewer-oven-build.html        -- forwards to viewer-oven.html#build (old links keep working)
+  viewer-oven-build.html        -- forwards to viewer-oven-wired.html, the one build animation (old links keep working)
   viewer-oven-wired.html        -- the build, then the heater leads + controller wired, with the wiring diagram and parts used
   viewer-base-full.html         -- base, every part, cut in half, measurements
   viewer-base-assembly.html     -- base, step-by-step build

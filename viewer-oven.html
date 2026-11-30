@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heat &amp; Clean Glass Oven: one viewer (2026-11-28)</title>
+<script>// 2026-11-29 (Matt 6:05 PM "show electrical too in build now"): the build animation is ONE page, viewer-oven-wired.html (31 build steps with all the wiring, insulation packing and pain points, then 10 wiring steps, wiring diagram + parts list). #build (or no tab) forwards there with its flags; #whole/#base/#lid stay here.
+(function(){ const H=location.hash.slice(1).split(',').filter(Boolean); if(!H.some(x=>['whole','base','lid'].includes(x))) location.replace('viewer-oven-wired.html'+(H.filter(x=>x!=='build').length?'#'+H.filter(x=>x!=='build').join(','):'')); })();</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#e8e8ec;font-family:-apple-system,"PingFang SC",sans-serif;color:#16181d;overflow:hidden}
@@ -133,26 +135,27 @@ const STEPS=[
  {add:['bolts_bot','nuts_bot'],how:'in',hw:{nuts_bot:'thru'},d:5,close:true,t:'8. 5 bottom bolts from outside through the cap rim, 02, the spacer and 01. Each takes a loose M6 nut (grey, not welded), held from above through 03\'s Ø72.5 centre hole: 19.4 mm out and 22.8 mm down from the hole edge, a fingertip or bent-nose pliers.',z:'5 颗底部螺栓从外面穿过底盖边、02、垫环、01。每颗配一颗散装 M6 螺母（灰色，不焊），从上面通过 03 的 Ø72.5 中心孔扶住：从孔边往外 19.4 mm、往下 22.8 mm，用手指或弯头钳。'},
  {add:[],close:true,t:'9. Feed the 2 lead wires up through the insulators and 03\'s lead holes.',z:'2 根引线从绝缘子穿上来，穿过 03 的引线孔。'},
  {add:['spacer_top'],how:'down',t:'10. Top ceramic spacer into the gap at the top holes.',z:'顶部陶瓷垫环放进空隙，对准上排孔。'},
- {add:['basedisk'],how:'down',t:'11. Ceramic base disk onto the raised seat of 03; it closes the centre hole.',z:'陶瓷底盘放在 03 抬高的座面上，盖住中心孔。'},
- {add:['pack_base'],how:'fill',close:true,d:5.5,t:'12. Pack ceramic insulation fabric tight with a packing tool into the ring around the base disk: base disk to the 01 wall (14.6 mm), from the 03 floor up to the top of the base disk. Keep the 2 lead wires standing up through it.',z:'用填塞工具把陶瓷保温布塞紧在底盘周围的环里：底盘到 01 内壁（14.6 mm），从 03 底面到底盘顶面。2 根引线要从里面竖着穿出来。'},
- {add:['core'],how:'down',t:'13. Heater core onto the base disk, glass slots lined up. Crimp its leads to the wires, push the crimps down through 03\'s lead holes.',z:'加热芯放在底盘上，玻璃槽对齐。把加热芯引线和导线压接好，压接头从 03 的引线孔推下去。'},
- {add:['pack_coil'],how:'fill',close:true,d:6.5,t:'14. Right before the top cap: pack ceramic insulation fabric tight with the packing tool all around the coil and kanthal, from the base disk up under the cap ring. The gap is 14.6 mm, only 9.6 mm at each top weld nut, so pack around the nuts.',z:'装顶盖之前：用填塞工具把陶瓷保温布塞紧在线圈和康铝丝周围，从底盘一直到顶盖环下面。间隙 14.6 mm，每颗顶部焊接螺母处只有 9.6 mm，要塞在螺母周围。'},
- {add:['cap'],how:'down',t:'15. One-piece Top Cap 05: tabs and the hinge pad down the outside, grooves into the glass slots. Ring is 20.0 mm wide.',z:'一体顶盖 05：折边片和合页垫片沿外侧向下，金属槽落进玻璃槽。圆环宽 20.0 mm。'},
- {add:['bolts_top'],how:'in',t:'16. 5 top bolts go in LAST, from outside: cap tabs, 02, spacer, 01, into the weld nuts inside the top of 01.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、02、垫环、01，拧进 01 顶部里面的焊接螺母。'},
- {add:['h1','bolts_hinge'],how:'in',t:'17. Hinge body leaf H1 at 292.5° on the 05 hinge pad: 2 M6 × 16 into its own 2 weld nuts in 01. The base is done.',z:'合页本体页 H1 装在 292.5° 的 05 合页垫片上：2 颗 M6 × 16 拧进 01 里自己的 2 颗焊接螺母。底座完成。'},
- {add:['09'],how:'down',t:'18. Lid: Ceramic Holder 09 first, with its 7 weld nuts on the wall. Its 48 vent holes line up with the top cap vents.',z:'盖子：先放陶瓷托架 09，立墙上有 7 颗焊接螺母。48 个通风孔对准顶盖通风孔。'},
- {add:['06'],how:'down',t:'19. Lid Inner Tube 06 (5 weld nuts inside) over the holder wall; its nuts stay 8.2 mm above the wall.',z:'盖子内管 06（里面 5 颗焊接螺母）套在托架立墙外；螺母在立墙上方 8.2 mm。'},
- {add:['spacer_low'],how:'down',t:'20. Lower lid ceramic spacer.',z:'盖子下排陶瓷垫环。'},
- {add:['07'],how:'down',t:'21. Lid Outer Perforated Tube 07.',z:'盖子外冲孔管 07。'},
- {add:['bolts_low'],how:'in',t:'22. 5 lower lid bolts from outside through 07, spacer and 06, into the weld nuts on the 09 wall.',z:'5 颗盖子下排螺栓从外面穿过 07、垫环、06，拧进 09 立墙上的焊接螺母。'},
- {add:['spacer_high'],how:'down',t:'23. Upper lid ceramic spacer.',z:'盖子上排陶瓷垫环。'},
- {add:['08'],how:'down',t:'24. Lid Top Disk 08, skirt down the outside.',z:'盖子顶盘 08，裙边沿外侧向下。'},
- {add:['bolts_high'],how:'in',t:'25. 5 upper lid bolts from outside through the 08 skirt, 07 and spacer, into the weld nuts inside 06.',z:'5 颗盖子上排螺栓从外面穿过 08 裙边、07、垫环，拧进 06 里面的焊接螺母。'},
- {add:['10'],how:'down',t:'26. Handle 10: two M4 screws come up from inside the lid into its posts.',z:'提手 10：两颗 M4 螺丝从盖子里面往上拧进提手脚。'},
- {add:['liddisk'],how:'up',t:'27. Glue the ceramic lid disk into the 09 pocket.',z:'把陶瓷盖盘粘进 09 的槽位。'},
- {add:['h2','bolts_hinge_lid'],how:'in',t:'28. Hinge lid leaf H2: 2 M6 × 18 through its side wings, 07, spacer and 06, into its own 2 weld nuts on 09.',z:'合页盖子页 H2：2 颗 M6 × 18 穿过两侧翼片、07、垫环、06，拧进 09 上自己的 2 颗焊接螺母。'},
- {add:['h3'],how:'down',lid:'hang',t:'29. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
- {add:[],lid:'close',t:'30. Close the lid. Done: 24 weld nuts in their parts + 5 loose bottom nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：24 颗焊接螺母焊在各自零件里 + 5 颗底部散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
+ {add:['pack_under'],how:'fill',close:true,d:5.5,t:'11. Before the base disk goes on: stuff ceramic insulation fabric under where it will sit, through 03\'s Ø72.5 centre hole down to the 04 floor, packed tight with the packing tool and flat with the 03 seat so the base disk sits level.',z:'放陶瓷底盘之前：把陶瓷保温布从 03 的 Ø72.5 中心孔塞到底盘下面，一直塞到 04 底板，用填塞工具压紧，和 03 座面齐平，让底盘放得平。'},
+ {add:['basedisk'],how:'down',t:'12. Ceramic base disk onto the raised seat of 03; it closes the centre hole.',z:'陶瓷底盘放在 03 抬高的座面上，盖住中心孔。'},
+ {add:['pack_base'],how:'fill',close:true,d:5.5,t:'13. Pack ceramic insulation fabric tight with a packing tool into the ring around the base disk: base disk to the 01 wall (14.6 mm), from the 03 floor up to the top of the base disk. Keep the 2 lead wires standing up through it.',z:'用填塞工具把陶瓷保温布塞紧在底盘周围的环里：底盘到 01 内壁（14.6 mm），从 03 底面到底盘顶面。2 根引线要从里面竖着穿出来。'},
+ {add:['core'],how:'down',t:'14. Heater core onto the base disk, glass slots lined up. Crimp its leads to the wires, push the crimps down through 03\'s lead holes.',z:'加热芯放在底盘上，玻璃槽对齐。把加热芯引线和导线压接好，压接头从 03 的引线孔推下去。'},
+ {add:['pack_coil'],how:'fill',close:true,d:6.5,t:'15. Right before the top cap: pack ceramic insulation fabric tight with the packing tool all around the coil and kanthal, from the base disk up under the cap ring. The gap is 14.6 mm, only 9.6 mm at each top weld nut, so pack around the nuts.',z:'装顶盖之前：用填塞工具把陶瓷保温布塞紧在线圈和康铝丝周围，从底盘一直到顶盖环下面。间隙 14.6 mm，每颗顶部焊接螺母处只有 9.6 mm，要塞在螺母周围。'},
+ {add:['cap'],how:'down',t:'16. One-piece Top Cap 05: tabs and the hinge pad down the outside, grooves into the glass slots. Ring is 20.0 mm wide.',z:'一体顶盖 05：折边片和合页垫片沿外侧向下，金属槽落进玻璃槽。圆环宽 20.0 mm。'},
+ {add:['bolts_top'],how:'in',t:'17. 5 top bolts go in LAST, from outside: cap tabs, 02, spacer, 01, into the weld nuts inside the top of 01.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、02、垫环、01，拧进 01 顶部里面的焊接螺母。'},
+ {add:['h1','bolts_hinge'],how:'in',t:'18. Hinge body leaf H1 at 292.5° on the 05 hinge pad: 2 M6 × 16 into its own 2 weld nuts in 01. The base is done.',z:'合页本体页 H1 装在 292.5° 的 05 合页垫片上：2 颗 M6 × 16 拧进 01 里自己的 2 颗焊接螺母。底座完成。'},
+ {add:['09'],how:'down',t:'19. Lid: Ceramic Holder 09 first, with its 7 weld nuts on the wall. Its 48 vent holes line up with the top cap vents.',z:'盖子：先放陶瓷托架 09，立墙上有 7 颗焊接螺母。48 个通风孔对准顶盖通风孔。'},
+ {add:['06'],how:'down',t:'20. Lid Inner Tube 06 (5 weld nuts inside) over the holder wall; its nuts stay 8.2 mm above the wall.',z:'盖子内管 06（里面 5 颗焊接螺母）套在托架立墙外；螺母在立墙上方 8.2 mm。'},
+ {add:['spacer_low'],how:'down',t:'21. Lower lid ceramic spacer.',z:'盖子下排陶瓷垫环。'},
+ {add:['07'],how:'down',t:'22. Lid Outer Perforated Tube 07.',z:'盖子外冲孔管 07。'},
+ {add:['bolts_low'],how:'in',t:'23. 5 lower lid bolts from outside through 07, spacer and 06, into the weld nuts on the 09 wall.',z:'5 颗盖子下排螺栓从外面穿过 07、垫环、06，拧进 09 立墙上的焊接螺母。'},
+ {add:['spacer_high'],how:'down',t:'24. Upper lid ceramic spacer.',z:'盖子上排陶瓷垫环。'},
+ {add:['08'],how:'down',t:'25. Lid Top Disk 08, skirt down the outside.',z:'盖子顶盘 08，裙边沿外侧向下。'},
+ {add:['bolts_high'],how:'in',t:'26. 5 upper lid bolts from outside through the 08 skirt, 07 and spacer, into the weld nuts inside 06.',z:'5 颗盖子上排螺栓从外面穿过 08 裙边、07、垫环，拧进 06 里面的焊接螺母。'},
+ {add:['10'],how:'down',t:'27. Handle 10: two M4 screws come up from inside the lid into its posts.',z:'提手 10：两颗 M4 螺丝从盖子里面往上拧进提手脚。'},
+ {add:['liddisk'],how:'up',t:'28. Glue the ceramic lid disk into the 09 pocket.',z:'把陶瓷盖盘粘进 09 的槽位。'},
+ {add:['h2','bolts_hinge_lid'],how:'in',t:'29. Hinge lid leaf H2: 2 M6 × 18 through its side wings, 07, spacer and 06, into its own 2 weld nuts on 09.',z:'合页盖子页 H2：2 颗 M6 × 18 穿过两侧翼片、07、垫环、06，拧进 09 上自己的 2 颗焊接螺母。'},
+ {add:['h3'],how:'down',lid:'hang',t:'30. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
+ {add:[],lid:'close',t:'31. Close the lid. Done: 24 weld nuts in their parts + 5 loose bottom nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：24 颗焊接螺母焊在各自零件里 + 5 颗底部散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
 ];
 const DUR=3.6, ANIM=1.5, LIFT=150, OPEN=110, GAP=40, RADIAL=70;
 // per-step start times: normal steps DUR, a step with s.d (the hard part, the loose bottom nuts) longer
@@ -214,7 +217,7 @@ const HP=makeHardPart({byF,scene,host:document.getElementById('stage'),cam,canva
   avoidBottom:()=>document.getElementById('key').offsetHeight+18});
 // insulation fabric packed with a tool (viewer-packing.js): two build steps, part of the build like any other part
 const PK=makePacking(), TOOL=makeTool(30,54); scene.add(TOOL);
-for(const [f,m] of [['pack_base',PK.base],['pack_coil',PK.coil]]){ m.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(m);
+for(const [f,m] of [['pack_under',PK.under],['pack_base',PK.base],['pack_coil',PK.coil]]){ m.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(m);
   const it={p:{f,col:'fab'},m,bb,c:bb.getCenter(new THREE.Vector3())}; it.g=new THREE.Group(); it.g.add(m); scene.add(it.g); items.push(it); byF[f]=it; }
 const missing=PARTS.filter(p=>!byF[p.f]).map(p=>p.f); if(missing.length) console.warn('missing meshes:',missing.join(', '));
 
@@ -288,8 +291,8 @@ function buildState(t){
     if(!it.kids && how==='in') it.g.position.set(60*f*Math.cos(HA),60*f*Math.sin(HA),0);
     const hot=(k===n)&&u<SD[n]-0.3; it.m.traverse(ch=>{ if(ch.isMesh) ch.material.emissive.setHex(hot?0x332200:ch.userData.em0); }); });
   if(hs) items.forEach(it=>{ if(it.p.f!=='01'&&it.p.f!=='03') it.g.visible=false; });
-  { const pf=s0=>s0.add.includes('pack_base')?[PK.base,-5.5,4.46]:s0.add.includes('pack_coil')?[PK.coil,4.46,93.6]:null, pk=pf(STEPS[n]); TOOL.visible=!!pk&&u<SD[n]-0.4;
-    if(pk){ const fk=Math.min(1,Math.max(0,(u-0.2)/(SD[n]-1.2))), top=pk[1]+(pk[2]-pk[1])*fk; TOOL.position.copy(TOOL.userData.base); TOOL.position.z=top-4+6*Math.abs(Math.sin(u*7)); } }   // the hard part: only 01 and 03, cut in half
+  { const pf=s0=>s0.add.includes('pack_under')?[PK.under,-31.5,-0.44,16]:s0.add.includes('pack_base')?[PK.base,-5.5,4.46,54]:s0.add.includes('pack_coil')?[PK.coil,4.46,93.6,54]:null, pk=pf(STEPS[n]); TOOL.visible=!!pk&&u<SD[n]-0.4;
+    if(pk){ const fk=Math.min(1,Math.max(0,(u-0.2)/(SD[n]-1.2))), top=pk[1]+(pk[2]-pk[1])*fk; TOOL.position.set(pk[3]*Math.cos(30*Math.PI/180),pk[3]*Math.sin(30*Math.PI/180),0); TOOL.position.z=top-4+6*Math.abs(Math.sin(u*7)); } }   // the hard part: only 01 and 03, cut in half
   let lz=LIFT, ang=0;
   if(n>=iH){ const eh=n===iH?e:1; lz=LIFT*(1-eh); ang=OPEN*eh; }
   if(n>=iC){ const ec=n===iC?e:1; lz=0; ang=OPEN*(1-ec); }
@@ -361,7 +364,7 @@ function setTab(name){ tab=name;
     if(it.kids) it.kids.forEach(kd=>kd.o.position.copy(kd.base)); });
   if(cutOn) v.showL=v.k>0.5;
   cam.position.set(-500,-900,420); ctl.target.set(0,0,0); apply(v,v.k); frame(v,v.k); syncBtns(v); }
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.t!==tab) setTab(b.dataset.t); });
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.t==='build'){ location.href='viewer-oven-wired.html'; return; } if(b.dataset.t!==tab) setTab(b.dataset.t); });
 
 function fit(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); PP.setSize(w,h); cam.aspect=w/h;
   if(tab==='build') fitBuild(); cam.updateProjectionMatrix();

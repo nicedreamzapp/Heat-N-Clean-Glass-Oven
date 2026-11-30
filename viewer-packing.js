@@ -1,6 +1,6 @@
 // Ceramic insulation fabric, packed tight with a tool (Matt 2026-11-29, approved 4:31 PM "Yes, add them"; 4:33 PM "also the insulation
 // will go around the coil and kanthal right before the top cap goes on"). Shared by viewer-oven.html (#build) and viewer-oven-wired.html.
-// Two packing steps, no other insulation (no pre-cut pad, nothing dropped through 03's hole):
+// Three packing steps (Matt 6:05 PM: "insulation goes under and on sides"): under the base disk, around it, around the coil. No other insulation (no pre-cut pad, nothing dropped through 03's hole):
 //   pack_base: right after the ceramic base disk goes onto 03: the ring around the base disk, base disk OD (r 46.25) to the 01 wall (r 60.85),
 //              from the 03 floor (z -0.44 inside the r 52 riser, z -5.5 outside it) up to the base disk top (z 4.46).
 //   pack_coil: right before the top cap 05: all around the wound core, coil (r 46.85) to the 01 wall (r 60.85) = 14.6 mm (9.6 mm at each
@@ -22,10 +22,13 @@ export function makePacking() {
   const mat = fabricMat();
   const base = new THREE.Group(); base.position.z = -5.5;           // children are relative to z -5.5
   base.add(ring(46.4, 51.8, -0.44 + 5.5, 4.46 + 0.44, mat), ring(52.2, 60.6, 0, 4.46 + 5.5, mat));
+  // under the base disk: 03's Ø72.5 centre hole (r 36.25) and the space below it, from the 04 floor (z -31.7) up to the 03 seat (z -0.44)
+  const under = new THREE.Group(); under.position.z = -31.5;
+  under.add(ring(0.5, 36.0, 0, 31.06, mat));
   const coil = new THREE.Group(); coil.position.z = 4.46;
   coil.add(ring(47.0, 60.6, 0, 93.6 - 4.46, mat));
-  [base, coil].forEach(g => g.traverse(ch => { if (ch.isMesh) { ch.userData.em0 = 0; ch.name = 'fabric'; } }));
-  return { base, coil, color: FAB };
+  [under, base, coil].forEach(g => g.traverse(ch => { if (ch.isMesh) { ch.userData.em0 = 0; ch.name = 'fabric'; } }));
+  return { under, base, coil, color: FAB };
 }
 // the packing tool: a flat blade on a round handle, pushed down into the gap at angle a (deg), radius r
 export function makeTool(a = 30, r = 54) {
