@@ -9,15 +9,15 @@
 // Each is a group whose children run from local z 0 up, so the page can "fill" it by scaling z. makeTool(): the packing tool, animated by the page.
 import * as THREE from 'three';
 
-const FAB = 0xffd23a;
+const FAB = 0xf6f1e6;
 function ring(ri, ro, z0, h, mat) { const s = new THREE.Shape(); s.absarc(0, 0, ro, 0, Math.PI * 2); const p = new THREE.Path(); p.absarc(0, 0, ri, 0, Math.PI * 2, true); s.holes.push(p);
   const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 72 }), mat); m.position.z = z0; return m; }
 function fabricMat() { // fibrous look: a little noise in the colour, matte
-  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#ffd23a'; x.fillRect(0, 0, 128, 128);
-  for (let i = 0; i < 900; i++) { x.strokeStyle = Math.random() < 0.5 ? 'rgba(255,248,200,0.85)' : 'rgba(190,130,0,0.5)'; x.lineWidth = 1.2;
-    const a = Math.random() * 128, b = Math.random() * 128, t = Math.random() * Math.PI; x.beginPath(); x.moveTo(a, b); x.lineTo(a + 9 * Math.cos(t), b + 9 * Math.sin(t)); x.stroke(); }
-  const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(0.08, 0.08);
-  return new THREE.MeshStandardMaterial({ color: 0xffc21a, map: tex, emissive: 0x2a1c00, roughness: 1, metalness: 0, side: THREE.DoubleSide, clippingPlanes: [] }); }   // bright yellow-white: the ONLY thing drawn in this colour is insulation
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#ece0c4'; x.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 2200; i++) { x.strokeStyle = Math.random() < 0.6 ? 'rgba(255,255,255,0.95)' : 'rgba(120,100,70,0.6)'; x.lineWidth = 0.6 + Math.random();
+    const a = Math.random() * 128, b = Math.random() * 128, t = Math.random() * Math.PI, r = 6 + Math.random() * 14; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(a + r * Math.cos(t + 0.8), b + r * Math.sin(t + 0.8), a + r * Math.cos(t), b + r * Math.sin(t)); x.stroke(); }   // fluffy fibre wool
+  const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(0.035, 0.035);
+  return new THREE.MeshStandardMaterial({ color: 0xf3ead6, map: tex, bumpMap: tex, bumpScale: 3, roughness: 1, metalness: 0, transparent: true, opacity: 0.72, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: [] }); }   // white ceramic fibre wool, see-through so the wiring always shows (Matt 11/29)
 
 export function makePacking() {
   const mat = fabricMat();
