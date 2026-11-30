@@ -200,7 +200,7 @@ Every size is re-measured from the STEP files themselves
 - **Fab package builder**: [Scripts/build_current_package.py](Scripts/build_current_package.py) -> [FAB_PACKAGE_2026-11-28/](FAB_PACKAGE_2026-11-28/) (14 STEP + STL, bilingual README, build plan), checked by [Scripts/verify_steps.py](Scripts/verify_steps.py) and [Scripts/check_weld_nuts_2026-11-28.py](Scripts/check_weld_nuts_2026-11-28.py)
 - **Verification**: [Scripts/verify_steps.py](Scripts/verify_steps.py) (one solid per STEP) and [Scripts/measure_package.py](Scripts/measure_package.py) (fresh-import sizes, overlaps, every bolt / leg / wire line clear)
 - **Change sheets** (EN/中文, old vs new, one per part): [Scripts/render_change_sheets.py](Scripts/render_change_sheets.py) -> [change-sheets-2026-11-12.html](change-sheets-2026-11-12.html)
-- **Browser 3D viewers**: [viewer-oven.html](viewer-oven.html) (one page: build animation, whole oven, base, lid), the self-building [viewer-oven-build.html](viewer-oven-build.html) and the other `viewer-*.html` pages
+- **Browser 3D viewers**: [viewer-oven.html](viewer-oven.html) (one page: build animation, whole oven, base, lid), the build animation at [viewer-oven.html#build](viewer-oven.html#build) (old viewer-oven-build.html links forward there) and the other `viewer-*.html` pages
 - **Controller configuration** for the upstream REX-C100 PID and DH48S timer: [Controller_Setup_Guide.md](Controller_Setup_Guide.md)
 - **Parts list** (14 metal parts, current sizes): [PARTS_LIST.md](PARTS_LIST.md)
 
@@ -261,7 +261,7 @@ cad-source/                     -- Sept 9 solids still used for 10, 11, 13, 14
 viewer-*.html                   -- interactive 3D viewers (GitHub Pages)
   viewer-oven.html              -- ONE page: build animation / whole oven / base / lid tabs, cut in half on every tab
   viewer-complete.html          -- whole oven, lid open on its hinge, cut in half / separated
-  viewer-oven-build.html        -- the whole oven builds itself (auto-play)
+  viewer-oven-build.html        -- forwards to viewer-oven.html#build (old links keep working)
   viewer-oven-wired.html        -- the build, then the heater leads + controller wired, with the wiring diagram and parts used
   viewer-base-full.html         -- base, every part, cut in half, measurements
   viewer-base-assembly.html     -- base, step-by-step build

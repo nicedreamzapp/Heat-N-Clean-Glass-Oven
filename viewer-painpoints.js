@@ -24,7 +24,7 @@ export const PAIN = [
   { id: 'a15', red: 0, steps: [6], pos: P(64.5, 113.5, -25.3), t: 'Bottom ring is 12.7 mm, not 10 (#15)',
     n: 'The bottom ceramic spacer is 12.7 mm tall; the other 4 rings are 10 mm. It stands on the 04 floor with its holes on the bolt line, 2.0 mm from the Skutt insulator lips (01 wall between). Don\'t mix it up with a 10 mm ring.',
     z: '底部陶瓷垫环高 12.7 mm，其他 4 个是 10 mm。它立在 04 底板上，孔对准螺栓线，离 Skutt 绝缘子边 2.0 mm。不要和 10 mm 的搞混。' },
-  { id: 'p2', red: 1, steps: [8, 34], pos: P(56, 181, -27), t: 'Loose nut 0.42 mm from the Skutt lip (#2)',
+  { id: 'p2', red: 1, steps: [8, 34], pos: P(56, 181, -27), at: { 8: P(58, 113.5, -24) }, atNote: { 8: 'In this cut view the icon sits on the 113.5° nut at the cut edge; the tight one is the 185.5° nut, on the half that is cut away.' }, t: 'Loose nut 0.42 mm from the Skutt lip (#2)',
     n: 'The 185.5° loose bottom nut sits 0.42 mm from the 173° Skutt insulator lip. Use the nut alone, NO washer (a washer hits the lip). Turn 01 so the holes line up before it drops in, and check against a real insulator (its size isn\'t published).',
     z: '185.5° 的底部散装螺母离 173° 的 Skutt 绝缘子边只有 0.42 mm。只用螺母，不要垫圈（垫圈会碰到）。放下去之前转好 01 对准孔，用真的绝缘子核对（尺寸没有公布）。' },
   { id: 'p10t', red: 1, steps: [10, 11, 12, 13, 14, 15], pos: P(64.5, 41.5, 61.66), t: 'Top spacer loose until the top bolts (#10)',
@@ -63,10 +63,11 @@ export function makePainPoints({ scene, lidFrame, host, goStep, onNote }) {
     d.addEventListener('pointerdown', e => { e.stopPropagation(); }); d.addEventListener('click', e => { e.stopPropagation(); open(p); });
     return { p, o, d }; });
   function open(p) { sel = p; note.className = p.red ? '' : 'amb';
-    note.innerHTML = `<button aria-label="close">✕</button><b>${p.red ? '⚠ Pain point' : '⚠ Take care'}: ${p.t}</b>${p.n}<div class="zh2">${p.z}</div>`;
+    note.innerHTML = `<button aria-label="close">✕</button><b>${p.red ? '⚠ Pain point' : '⚠ Take care'}: ${p.t}</b>${p.n}${p.atNote && p.atNote[stepNow] ? ' <i style="color:#555">' + p.atNote[stepNow] + '</i>' : ''}<div class="zh2">${p.z}</div>`;
     note.style.display = ''; note.querySelector('button').onclick = () => close(); icons.forEach(i => i.d.classList.toggle('sel', i.p === p)); if (onNote) onNote(p); }
   function close() { sel = null; note.style.display = 'none'; icons.forEach(i => i.d.classList.remove('sel')); }
-  function update(stepNo, active = true) { icons.forEach(i => { i.o.visible = on && active && i.p.steps.includes(stepNo); });
+  let stepNow = 0;
+  function update(stepNo, active = true) { stepNow = stepNo; icons.forEach(i => { i.o.visible = on && active && i.p.steps.includes(stepNo); const at = i.p.at && i.p.at[stepNo]; i.o.position.copy(at || i.p.pos); });
     if (sel && (!on || !active || !sel.steps.includes(stepNo))) close(); }
   const order = PAIN.slice().sort((a, b) => a.steps[0] - b.steps[0]);
   function next() { cur = (cur + 1) % order.length; const p = order[cur]; setOn(true); goStep(p.steps[0]); setTimeout(() => open(p), 60); return p; }
