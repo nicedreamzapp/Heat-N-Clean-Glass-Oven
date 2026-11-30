@@ -35,6 +35,9 @@ main{max-width:820px;margin:0 auto;padding:10px}
 #parts tr.now td{background:#fff3ea}
 #parts h4{margin:10px 0 3px;font-size:13px;color:#333}
 #parts .gap{color:#a33}
+#sch .w.done#w_coil,#sch .w.done#w_lead1,#sch .w.done#w_lead2{stroke:#ff4a14}
+#sch .w.done#w_tc{stroke:#8a6d4a} #sch .w.done#w_mg1,#sch .w.done#w_mg2{stroke:#9aa3ad}
+#ckey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:8px 0 2px} #ckey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 #sch svg{max-width:760px;margin:0 auto}
 #parts{font-size:14px;line-height:1.4}
 @media (max-width:700px){ #top b{width:100%} #top select{flex:1 1 100%} main{padding:6px} }
@@ -88,6 +91,7 @@ main{max-width:820px;margin:0 auto;padding:10px}
  <text x="14" y="470" class="n">Earth / ground: not specified in the docs.</text>
  <text x="14" y="482" class="s">orange = connecting now · dark = connected · dashed = the docs don't say</text>
 </svg>
+<div id="ckey"><span><i style="background:#ff4a14"></i>kanthal coil + doubled leads</span><span><i style="background:#fff;border:1px solid #999"></i>porcelain beads / Skutt insulators</span><span><i style="background:#9fb3c8"></i>nickel crimp</span><span><i style="background:#9aa3ad"></i>MG wire (white in 3D)</span><span><i style="background:#8a6d4a"></i>thermocouple</span><span><i style="background:#ffd23a;border:1px solid #c9a800"></i>ceramic insulation fabric (3D only)</span><span>same colours as the 3D build</span></div>
 <div class="note">Drawn from Controller_Setup_Guide.md (wiring order, controller parts) and Wiring/Heater_Leads.md (leads, joint, insulators, block). Anything those docs don't say is dashed and labeled, not guessed.</div>
 </div>
 <div id="parts" class="card hide"></div>

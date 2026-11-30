@@ -77,7 +77,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="stage">
 <div id="loading">Loading…</div>
 <div id="step"></div><button id="chip"></button>
-<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap 04</span><span><i style="background:#2fa84f"></i>support ring 03 / lid holder 09</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#ff6a00"></i>weld nuts</span><span><i style="background:#6e737a"></i>loose nuts</span><span><i style="background:#e0782a"></i>kanthal</span><span><i style="background:#fff;border:1px solid #999"></i>porcelain beads / Skutt insulators</span><span><i style="background:#9fb3c8"></i>nickel crimp</span><span><i style="background:#f4f4f4;border:1px solid #999"></i>MG wire</span><span><i style="background:#8a6d4a"></i>thermocouple</span><span><i style="background:#d62828;border-radius:50%"></i>pain point (tap it)</span><span><i style="background:#f2a20c;border-radius:50%"></i>take care</span></div>
+<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap 04</span><span><i style="background:#2fa84f"></i>support ring 03 / lid holder 09</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#ff6a00"></i>weld nuts</span><span><i style="background:#6e737a"></i>loose nuts</span><span><i style="background:#ff4a14"></i>kanthal coil + leads</span><span><i style="background:#ffd23a;border:1px solid #c9a800"></i>ceramic insulation fabric</span><span><i style="background:#fff;border:1px solid #999"></i>porcelain beads / Skutt insulators</span><span><i style="background:#9fb3c8"></i>nickel crimp</span><span><i style="background:#f4f4f4;border:1px solid #999"></i>MG wire</span><span><i style="background:#8a6d4a"></i>thermocouple</span><span><i style="background:#d62828;border-radius:50%"></i>pain point (tap it)</span><span><i style="background:#f2a20c;border-radius:50%"></i>take care</span></div>
 <div id="bar"><i></i></div>
 <canvas id="c"></canvas>
 </div>
@@ -124,11 +124,11 @@ const STEPS=[
  {add:['bolts_bot','nuts_bot'],how:'in',hw:{nuts_bot:'thru'},d:5,close:true,t:'8. 5 bottom bolts from outside through the cap rim, 02, the spacer and 01. Each takes a loose M6 nut (grey, not welded), held from above through 03\'s Ø72.5 centre hole: 19.4 mm out and 22.8 mm down from the hole edge, a fingertip or bent-nose pliers.',z:'5 颗底部螺栓从外面穿过底盖边、02、垫环、01。每颗配一颗散装 M6 螺母（灰色，不焊），从上面通过 03 的 Ø72.5 中心孔扶住：从孔边往外 19.4 mm、往下 22.8 mm，用手指或弯头钳。'},
  {add:[],close:true,cv:'lead',p:['mg'],w:['w_mg1','w_mg2'],t:'9. Feed the 2 lead wires up through the insulators and 03\'s lead holes.',z:'2 根引线从绝缘子穿上来，穿过 03 的引线孔。'},
  {add:['spacer_top'],how:'down',t:'10. Top ceramic spacer into the gap at the top holes.',z:'顶部陶瓷垫环放进空隙，对准上排孔。'},
- {add:['pack_under'],how:'fill',close:true,cv:'lead',d:5.5,t:'11. Before the base disk goes on: stuff ceramic insulation fabric under where it will sit, through 03\'s Ø72.5 centre hole down to the 04 floor, packed tight with the packing tool and flat with the 03 seat so the base disk sits level.',z:'放陶瓷底盘之前：把陶瓷保温布从 03 的 Ø72.5 中心孔塞到底盘下面，一直塞到 04 底板，用填塞工具压紧，和 03 座面齐平，让底盘放得平。'},
+ {add:['pack_under'],how:'fill',v:'packU',d:8,t:'11. Before the base disk goes on: stuff ceramic insulation fabric (yellow) through 03\'s Ø72.5 centre hole and pack it tight with the packing tool in layers, filling the WHOLE bottom of the oven: the 04 floor out to the 01 wall, around the loose nuts, the Skutt insulators and the lead wires, up under 03 and level with the 03 seat so the base disk sits flat.',z:'放陶瓷底盘之前：把陶瓷保温布（黄色）从 03 的 Ø72.5 中心孔塞进去，用填塞工具一层一层压紧，填满炉子整个底部：04 底板一直到 01 内壁，围住散装螺母、Skutt 绝缘子和引线，塞到 03 下面并和 03 座面齐平，让底盘放平。'},
  {add:['basedisk'],how:'down',t:'12. Ceramic base disk onto the raised seat of 03; it closes the centre hole.',z:'陶瓷底盘放在 03 抬高的座面上，盖住中心孔。'},
- {add:['pack_base'],how:'fill',close:true,cv:'lead',d:5.5,t:'13. Pack ceramic insulation fabric tight with a packing tool into the ring around the base disk: base disk to the 01 wall (14.6 mm), from the 03 floor up to the top of the base disk. Keep the 2 lead wires standing up through it.',z:'用填塞工具把陶瓷保温布塞紧在底盘周围的环里：底盘到 01 内壁（14.6 mm），从 03 底面到底盘顶面。2 根引线要从里面竖着穿出来。'},
- {add:['core'],how:'down',p:['c1','kan','lead','bead','crimp'],w:['w_coil','w_lead1','w_lead2','w_cr1','w_cr2','b_cr1','b_cr2'],t:'14. Heater core onto the base disk, glass slots lined up. Crimp its leads to the wires, push the crimps down through 03\'s lead holes.',z:'加热芯放在底盘上，玻璃槽对齐。把加热芯引线和导线压接好，压接头从 03 的引线孔推下去。'},
- {add:['pack_coil'],how:'fill',close:true,cv:'lead',d:6.5,t:'15. Right before the top cap: pack ceramic insulation fabric tight with the packing tool all around the coil and kanthal, from the base disk up under the cap ring. The gap is 14.6 mm, only 9.6 mm at each top weld nut, so pack around the nuts.',z:'装顶盖之前：用填塞工具把陶瓷保温布塞紧在线圈和康铝丝周围，从底盘一直到顶盖环下面。间隙 14.6 mm，每颗顶部焊接螺母处只有 9.6 mm，要塞在螺母周围。'},
+ {add:['pack_base'],how:'fill',v:'packB',d:7,t:'13. Pack ceramic insulation fabric tight with a packing tool into the ring around the base disk: base disk to the 01 wall (14.6 mm), from the 03 floor up to the top of the base disk. Keep the 2 lead wires standing up through it.',z:'用填塞工具把陶瓷保温布塞紧在底盘周围的环里：底盘到 01 内壁（14.6 mm），从 03 底面到底盘顶面。2 根引线要从里面竖着穿出来。'},
+ {add:['core'],how:'down',v:'coreIn',d:7,p:['c1','kan','lead','bead','crimp'],w:['w_coil','w_lead1','w_lead2','w_cr1','w_cr2','b_cr1','b_cr2'],t:'14. Heater core onto the base disk, glass slots lined up. Crimp its leads to the wires, push the crimps down through 03\'s lead holes.',z:'加热芯放在底盘上，玻璃槽对齐。把加热芯引线和导线压接好，压接头从 03 的引线孔推下去。'},
+ {add:['pack_coil'],how:'fill',v:'packC',d:8,t:'15. Right before the top cap: pack ceramic insulation fabric tight with the packing tool all around the coil and kanthal, from the base disk up under the cap ring. The gap is 14.6 mm, only 9.6 mm at each top weld nut, so pack around the nuts.',z:'装顶盖之前：用填塞工具把陶瓷保温布塞紧在线圈和康铝丝周围，从底盘一直到顶盖环下面。间隙 14.6 mm，每颗顶部焊接螺母处只有 9.6 mm，要塞在螺母周围。'},
  {add:['cap'],how:'down',t:'16. One-piece Top Cap 05: tabs and the hinge pad down the outside, grooves into the glass slots. Ring is 20.0 mm wide.',z:'一体顶盖 05：折边片和合页垫片沿外侧向下，金属槽落进玻璃槽。圆环宽 20.0 mm。'},
  {add:['bolts_top'],how:'in',t:'17. 5 top bolts go in LAST, from outside: cap tabs, 02, spacer, 01, into the weld nuts inside the top of 01.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、02、垫环、01，拧进 01 顶部里面的焊接螺母。'},
  {add:['h1','bolts_hinge'],how:'in',t:'18. Hinge body leaf H1 at 292.5° on the 05 hinge pad: 2 M6 × 16 into its own 2 weld nuts in 01. The base is done.',z:'合页本体页 H1 装在 292.5° 的 05 合页垫片上：2 颗 M6 × 16 拧进 01 里自己的 2 颗焊接螺母。底座完成。'},
@@ -239,7 +239,7 @@ const WIRE_R=53.5, LEADS=[145,173], R04=49, TC_A=315, PLATE_TOP=-5.5, PLATE_BOT=
 const inMats=[], allW=[];   // inMats: wiring inside the oven (cut with it); allW: every wiring mesh (glow on step 38)
 function M(color,o={},inside=true){ const m=new THREE.MeshStandardMaterial({color,roughness:o.rough??.6,metalness:o.metal??0,side:THREE.DoubleSide,emissive:o.em??0,transparent:o.op!==undefined,opacity:o.op??1,depthWrite:o.op===undefined,clippingPlanes:[]});
   if(inside) inMats.push(m); return m; }
-const mKan=M(0xe0782a,{rough:.4,metal:.45,em:0x3a1000}), mBead=M(0xffffff,{rough:.8}), mPorc=M(0xf5f0e0,{rough:.3}), mCrimp=M(0x9fb3c8,{rough:.35,metal:.35}),
+const mKan=M(0xff4a14,{rough:.35,metal:.5,em:0x5a1200}), mBead=M(0xffffff,{rough:.8}), mPorc=M(0xf5f0e0,{rough:.3}), mCrimp=M(0x9fb3c8,{rough:.35,metal:.35}),
   mMG=M(0xf4f4f4,{rough:.9}), mTC=M(0x8a6d4a,{rough:.5,metal:.3}), mC1=M(0xefe9da,{rough:.8,metal:.05});
 const mMGo=M(0xf4f4f4,{rough:.9},false), mTCo=M(0x8a6d4a,{rough:.5,metal:.3},false), mClip=M(0xb8c0c8,{rough:.3,metal:.7},false);
 const mBox=M(0x9aa0a6,{rough:.35,metal:.5,op:.22},false), mBlack=M(0x1d1f22,{rough:.5},false), mRed=M(0xc0392b,{rough:.5},false), mDark=M(0x2b2e33,{rough:.5},false), mSte=M(0xf0ece2,{rough:.6},false), mSSR=M(0x3a4a5a,{rough:.5},false), mWB=M(0x222222,{rough:.6},false), mWR=M(0xb3261e,{rough:.6},false);
@@ -271,7 +271,7 @@ if(byF.core){ const cm=byF.core.m; CZ=byF.core.bb.min.z;
   lead(leadPath(LEADS[0],[P(R,LEADS[0],Z0),P(49,LEADS[0],Z0-2),P(WIRE_R,LEADS[0],Z0-5)]));
   lead(leadPath(LEADS[1],[P(R,LEADS[1],Z1),P(50,LEADS[1],Z1-3),P(50.5,LEADS[1],(Z0+Z1)/2),P(51.5,LEADS[1],Z0+2),P(WIRE_R,LEADS[1],Z0-5)]));
   for(const a of LEADS) g.add(zcyl(2.4,-23,-12,P(WIRE_R,a,0),mCrimp));
-  tag(g); g.traverse(ch=>{ if(ch.isMesh) ch.userData.em0=ch.material===mKan?0x3a1000:0; }); }
+  tag(g); g.traverse(ch=>{ if(ch.isMesh) ch.userData.em0=ch.material===mKan?0x5a1200:0; }); }
 // MG wire, step 9: fed up from below through the insulators and 03's lead holes (ends above 03, ready to crimp)
 const mgFeed=new THREE.Group(); scene.add(mgFeed);
 for(const a of LEADS) mgFeed.add(tube([P(R04,a,UNDER+2),P(R04,a,CAP_TOP+1),P(WIRE_R-1,a,-24),P(WIRE_R,a,-12),P(WIRE_R,a,12)],1.6,mMG,80));
@@ -318,6 +318,11 @@ wire([BL.rkR,new THREE.Vector3(BX+40,FRONT+64,FLOOR+56),BL.timR],mWB,IW+7,0.4,0.
 wire([BL.timR,new THREE.Vector3(BX-10,FRONT+66,FLOOR+56),BL.rexR.clone().add(new THREE.Vector3(10,0,10))],mWB,IW+7,0.55,0.85);
 L(bw,'Wall power 120 V AC',new THREE.Vector3(BX-60,BY+BD/2+44,FLOOR+50),[39]);
 tag(bw);
+L(scene,'Ceramic insulation fabric',P(40,70,-22),[11]); L(scene,'Ceramic insulation fabric',P(56,75,2),[13]); L(scene,'Ceramic insulation fabric',P(54,75,55),[15]);
+L(scene,'Packing tool',P(18,30,20),[11]); L(scene,'Packing tool',P(54,30,40),[13]); L(scene,'Packing tool',P(54,30,110),[15]);
+L(scene,'MG wire fed up',P(WIRE_R,159,12),[9]); L(scene,'Skutt insulator',P(R04+6,LEADS[0]-6,CAP_BOT-6),[9,14]); L(scene,'03 lead hole Ø10',P(WIRE_R+3,LEADS[1],PLATE_TOP+3),[9]);
+L(scene,'Coil end',P(48,LEADS[0],CZ+17.2),[14]); L(scene,'Doubled lead (same kanthal, folded + twisted)',P(52,LEADS[1],CZ+44),[14]); L(scene,'Porcelain beads',P(WIRE_R+4,LEADS[0],CZ+2),[14]);
+L(scene,'Crimp',P(WIRE_R+4,LEADS[1],-17),[14]); L(scene,'MG wire, to the steatite block',P(R04+2,159,UNDER-4),[14]);
 // in-oven labels per wiring step
 L(scene,'C1 ceramic core',P(46,200,CZ+96),[32]); L(scene,'Kanthal coil (same wire as the leads)',P(48,250,CZ+40),[32]);
 L(scene,'Doubled + twisted kanthal lead',P(52,LEADS[1],CZ+52),[33]); L(scene,'Porcelain beads through 03 Ø10',P(WIRE_R+4,LEADS[0],PLATE_TOP+4),[33]);
@@ -346,6 +351,8 @@ const HBOX=new THREE.Box3(new THREE.Vector3(-62,-62,-32),new THREE.Vector3(62,62
 // wiring views: target, camera azimuth/elevation (deg), radius of the sphere that must fit, cut plane
 const INNER=['03','04','feet','legscrews','basedisk','core','nuts_bot','bolts_bot'];   // close-ups 29-31, 33: the tubes, rings and lid are hidden so the core and its wiring show
 const VIEWS={core:{t:new THREE.Vector3(0,0,36),az:200,el:14,rad:104,only:INNER}, lead:{t:P(40,159,-4),az:159,el:10,rad:52,only:INNER}, joint:{t:P(WIRE_R,159,-20),az:166,el:6,rad:32,only:INNER},
+  packU:{t:new THREE.Vector3(0,0,-16),az:249,el:26,rad:74,clip:'lead'}, packB:{t:new THREE.Vector3(0,0,-2),az:249,el:30,rad:74,clip:'lead'}, packC:{t:new THREE.Vector3(0,0,42),az:249,el:16,rad:86,clip:'lead'},
+  coreIn:{t:new THREE.Vector3(-35,25,14),az:160,el:10,rad:92,only:INNER},
   out:{t:new THREE.Vector3(-100,-60,-35),az:305,el:13,rad:140,clip:null}, tc:{t:P(30,315,-8),az:315,el:10,rad:62,only:INNER},
   box:{t:new THREE.Vector3(BX,BY-5,FLOOR+40),az:250,el:30,rad:105,clip:null}, all:{t:new THREE.Vector3(-90,-50,40),az:235,el:20,rad:230,clip:'build'}};
 function fitBuild(){ const vf=Math.tan(THREE.MathUtils.degToRad(cam.fov/2)), w=canvas.clientWidth, h=canvas.clientHeight; let top=0, bot=0;
@@ -369,14 +376,14 @@ function buildState(t){
   const ck=cutOn?(vw&&vw.clip||s.cv||'build'):(vw?(vw.clip||null):(zm?(s.cv||'build'):null)); if(ck!==clipKey) setClip(ck);
   if(!hs&&HP&&HP.on) HP.off();
   items.forEach(it=>{ const k=stepIn[it.p.f]; const vis=k!==undefined&&k<=n; it.g.visible=vis; if(!vis) return;
-    const f=(k===n)?1-e:0, how=(STEPS[k].hw&&STEPS[k].hw[it.p.f])||STEPS[k].how; const fk=(k===n)?Math.min(1,Math.max(0,(u-0.2)/(SD[n]-1.2))):1; if(how==='fill') it.m.scale.z=Math.max(0.002,fk); it.g.position.set(0,0,how==='down'?160*f:how==='up'?-120*f:0);
+    const f=(k===n)?1-e:0, how=(STEPS[k].hw&&STEPS[k].hw[it.p.f])||STEPS[k].how; const fk=(k===n)?Math.min(1,Math.max(0,(u-0.2)/(SD[n]-1.2))):1, LY=6, ly=fk*LY, fq=Math.min(1,(Math.floor(ly)+Math.min(1,(ly%1)*2.2))/LY); if(how==='fill') it.m.scale.z=Math.max(0.002,fk>=1?1:fq); it.g.position.set(0,0,how==='down'?160*f:how==='up'?-120*f:0);
     if(how==='fill') it.g.position.set(0,0,0);
     if(it.kids) it.kids.forEach(kd=>{ if(how==='thru') thruPos(kd,k===n?u:99); else kd.o.position.copy(kd.base).addScaledVector(kd.dir,how==='in'?60*f:0); });
     if(!it.kids && how==='in') it.g.position.set(60*f*Math.cos(HA),60*f*Math.sin(HA),0);
     const hot=(k===n)&&u<SD[n]-0.3; it.m.traverse(ch=>{ if(ch.isMesh&&ch.material.emissive&&!allW.includes(ch)) ch.material.emissive.setHex(hot?0x332200:ch.userData.em0); }); });
   if(hs) items.forEach(it=>{ if(it.p.f!=='01'&&it.p.f!=='03') it.g.visible=false; });
   { const pf=s0=>s0.add.includes('pack_under')?[PK.under,-31.5,-0.44,16]:s0.add.includes('pack_base')?[PK.base,-5.5,4.46,54]:s0.add.includes('pack_coil')?[PK.coil,4.46,93.6,54]:null, pk=pf(STEPS[n]); TOOL.visible=!!pk&&u<SD[n]-0.4;
-    if(pk){ const fk=Math.min(1,Math.max(0,(u-0.2)/(SD[n]-1.2))), top=pk[1]+(pk[2]-pk[1])*fk; TOOL.position.set(pk[3]*Math.cos(30*Math.PI/180),pk[3]*Math.sin(30*Math.PI/180),0); TOOL.position.z=top-4+6*Math.abs(Math.sin(u*7)); } }
+    if(pk){ const fk=Math.min(1,Math.max(0,(u-0.2)/(SD[n]-1.2))), top=pk[1]+(pk[2]-pk[1])*fk; TOOL.position.set(pk[3]*Math.cos(30*Math.PI/180),pk[3]*Math.sin(30*Math.PI/180),0); TOOL.position.z=top-6+10*Math.abs(Math.sin(u*Math.PI*6/Math.max(1,SD[n]-1.2))); } }
   if(vw&&vw.only&&!cutOn) items.forEach(it=>{ if(!vw.only.includes(it.p.f)) it.g.visible=false; });
   // wiring parts
   mgFeed.visible=n>=i9&&n<i12; if(n===i9) mgFeed.position.z=-60*(1-e); else mgFeed.position.z=0;
@@ -387,8 +394,8 @@ function buildState(t){
   // glow: this step's wiring parts pulse; on the last step the coil heats
   const pulse=0.5+0.5*Math.sin(t*5), pk=new Set(s.p||[]);
   const glowM=new Map([['kan',[mKan]],['lead',[mKan]],['bead',[mBead]],['crimp',[mCrimp]],['mg',[mMG,mMGo]],['ins',[mPorc]],['clip',[mClip]],['tc',[mTC,mTCo]],['blk',[mSte]],['ssr',[mSSR]]]);
-  [mKan,mBead,mCrimp,mMG,mMGo,mPorc,mClip,mTC,mTCo,mSte,mSSR,mBlack,mDark,mRed].forEach(m=>m.emissive.setHex(m===mKan?0x3a1000:0));
-  if(s.wire||n===i9||n===i12||n===6) pk.forEach(k=>(glowM.get(k)||[]).forEach(m=>m.emissive.setRGB(.55*pulse,.3*pulse,0)));
+  [mKan,mBead,mCrimp,mMG,mMGo,mPorc,mClip,mTC,mTCo,mSte,mSSR,mBlack,mDark,mRed].forEach(m=>m.emissive.setHex(m===mKan?0x5a1200:0));
+  if(s.wire||n===i9||n===i12||n===6) pk.forEach(k=>(glowM.get(k)||[]).forEach(m=>m===mKan?m.emissive.setRGB(.35+.3*pulse,.04,0):m.emissive.setRGB(.55*pulse,.3*pulse,0)));
   if(s.on){ mKan.emissive.setRGB(0.9,0.18+0.12*pulse,0); }
   labels.forEach(l=>l.visible=(l.userData.steps||[]).includes(n+1));
   let lz=LIFT, ang=0;
