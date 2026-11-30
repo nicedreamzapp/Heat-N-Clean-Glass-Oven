@@ -223,11 +223,11 @@ const IW=STEPS.findIndex(s=>s.wire), D2R=Math.PI/180, P=(r,deg,z)=>new THREE.Vec
 const WIRE_R=53.5, LEADS=[145,173], R04=49, TC_A=315, PLATE_TOP=-5.5, PLATE_BOT=-6.3, CAP_TOP=-31.7, CAP_BOT=-32.9, UNDER=-46;
 function M(color,o={}){ return new THREE.MeshStandardMaterial({color,roughness:o.rough??.6,metalness:o.metal??0,side:THREE.DoubleSide,emissive:o.em??0,transparent:o.op!==undefined,opacity:o.op??1,depthWrite:o.op===undefined,clippingPlanes:[]}); }
 const mKan=M(0xff4a14,{rough:.35,metal:.5,em:0x5a1200}), mBead=M(0xffffff,{rough:.8}), mPorc=M(0xf5f0e0,{rough:.3}), mCrimp=M(0x9fb3c8,{rough:.35,metal:.35}),
-  mMG=M(0xf4f4f4,{rough:.9}), mTC=M(0x8a6d4a,{rough:.5,metal:.3}), mC1=M(0xefe9da,{rough:.8,metal:.05}), mClip=M(0xb8c0c8,{rough:.3,metal:.7});
+  mMG=M(0xf4f4f4,{rough:.9}), mTC=M(0xffd400,{rough:.4,metal:.1,em:0x4a3a00}), mC1=M(0xefe9da,{rough:.8,metal:.05}), mClip=M(0xb8c0c8,{rough:.3,metal:.7});
 const mBox=M(0x9aa0a6,{rough:.35,metal:.5,op:.22}), mBlack=M(0x1d1f22,{rough:.5}), mRed=M(0xc0392b,{rough:.5}), mDark=M(0x2b2e33,{rough:.5}), mSte=M(0xf0ece2,{rough:.6}), mSSR=M(0x3a4a5a,{rough:.5}), mWB=M(0x222222,{rough:.6}), mWR=M(0xb3261e,{rough:.6});
 const em0=o=>{ o.traverse(ch=>{ if(ch.isMesh) ch.userData.em0=ch.material===mKan?0x5a1200:0; }); return o; };
 // Matt 11/29: "I wanna be able to always see the internal wiring through everything": a see-through copy of each wiring part draws over everything
-const ghostM=new Map(); function xray(o){ const list=[]; o.traverse(ch=>{ if(ch.isMesh&&!ch.userData.xr) list.push(ch); }); list.forEach(ch=>{ let gm=ghostM.get(ch.material); if(!gm){ gm=new THREE.MeshStandardMaterial({color:ch.material.color,emissive:ch.material.emissive.clone(),roughness:.5,transparent:true,opacity:ch.material===mKan?.95:.6,depthTest:false,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:[]}); ghostM.set(ch.material,gm); } const x=new THREE.Mesh(ch.geometry,gm); x.userData.xr=1; x.userData.wire=1; ch.userData.wire=1; x.userData.em0=ch.userData.em0; x.renderOrder=ch.material===mKan?6:4; ch.add(x); }); return o; }
+const ghostM=new Map(); function xray(o){ const list=[]; o.traverse(ch=>{ if(ch.isMesh&&!ch.userData.xr) list.push(ch); }); list.forEach(ch=>{ let gm=ghostM.get(ch.material); if(!gm){ gm=new THREE.MeshStandardMaterial({color:ch.material.color,emissive:ch.material.emissive.clone(),roughness:.5,transparent:true,opacity:(ch.material===mKan||ch.material===mTC)?.95:.6,depthTest:false,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:[]}); ghostM.set(ch.material,gm); } const x=new THREE.Mesh(ch.geometry,gm); x.userData.xr=1; x.userData.wire=1; ch.userData.wire=1; x.userData.em0=ch.userData.em0; x.renderOrder=ch.material===mKan?6:4; ch.add(x); }); return o; }
 function tube(points,r,mat,seg=200){ const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),seg,r,10,false),mat); t.userData.seg=seg; return t; }
 function zcyl(r,z0,z1,pos,mat){ const g=new THREE.CylinderGeometry(r,r,z1-z0,32); g.rotateX(Math.PI/2); const m=new THREE.Mesh(g,mat); m.position.set(pos.x,pos.y,(z0+z1)/2); return m; }
 function box(cx,cy,cz,sx,sy,sz,mat){ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat); m.position.set(cx,cy,cz); return m; }
@@ -259,10 +259,10 @@ if(byF.core){ const cm=byF.core.m; CZ=byF.core.bb.min.z;
   for(const a of LEADS) g.add(zcyl(2.4,-23,-12,P(WIRE_R,a,0),mCrimp));
   for(const a of LEADS) g.add(tube([P(WIRE_R,a,-23),P(WIRE_R-1.5,a,-26),P(R04,a,CAP_TOP+1),P(R04,a,UNDER+2),P(R04,a,UNDER-8),P(R04+18,a,UNDER-13),P(R04+50,a,UNDER-14)],1.6,mMG,80));
   // K-type thermocouple goes in with the core (Matt 11/30 "How is the thermocouple not in the build"): core temp hole at 315°, down through 03 Ø6.4 and 04
-  g.add(tube([P(41,314.6,CZ+8.2),P(46.5,314.6,CZ+8.2),P(51,315,CZ+7),P(WIRE_R,TC_A,CZ+2),P(WIRE_R,TC_A,PLATE_TOP),P(WIRE_R,TC_A,CAP_BOT-6),P(WIRE_R,TC_A,UNDER-8),P(WIRE_R+18,TC_A,UNDER-13),P(WIRE_R+50,TC_A,UNDER-14)],1.5,mTC,120));
+  g.add(tube([P(41,314.6,CZ+8.2),P(46.5,314.6,CZ+8.2),P(51,315,CZ+7),P(WIRE_R,TC_A,CZ+2),P(WIRE_R,TC_A,PLATE_TOP),P(WIRE_R,TC_A,CAP_BOT-6),P(WIRE_R,TC_A,UNDER-8),P(WIRE_R+18,TC_A,UNDER-13),P(WIRE_R+50,TC_A,UNDER-14)],2.4,mTC,120));
   em0(g); xray(g); }
 // MG wire, step 9: fed up from below through the insulators and 03's lead holes (a build part, gone when the core's own wires take over)
-{ const m=new THREE.Group(); m.add(tube([P(WIRE_R+50,TC_A,UNDER-14),P(WIRE_R+18,TC_A,UNDER-13),P(WIRE_R,TC_A,UNDER-8),P(WIRE_R,TC_A,CAP_BOT-6),P(WIRE_R,TC_A,PLATE_TOP),P(WIRE_R,TC_A,14)],1.5,mTC,80));
+{ const m=new THREE.Group(); m.add(tube([P(WIRE_R+50,TC_A,UNDER-14),P(WIRE_R+18,TC_A,UNDER-13),P(WIRE_R,TC_A,UNDER-8),P(WIRE_R,TC_A,CAP_BOT-6),P(WIRE_R,TC_A,PLATE_TOP),P(WIRE_R,TC_A,14)],2.4,mTC,80));
   for(const a of LEADS) m.add(tube([P(R04+50,a,UNDER-14),P(R04+18,a,UNDER-13),P(R04,a,UNDER-8),P(R04,a,UNDER+2),P(R04,a,CAP_TOP+1),P(WIRE_R-1,a,-24),P(WIRE_R,a,-12),P(WIRE_R,a,12)],1.6,mMG,80)); em0(m); xray(m); m.traverse(ch=>{ if(ch.isMesh) ch.userData.wire=1; });
   const it={p:{f:'mgfeed',col:'mg'},m,bb:new THREE.Box3().setFromObject(m)}; it.c=it.bb.getCenter(new THREE.Vector3()); it.g=new THREE.Group(); it.g.add(m); scene.add(it.g); items.push(it); byF.mgfeed=it; }
 // controller box (concept, 150 x 110 x 78) beside the oven, the MG run under the oven, thermocouple, wires in the box
@@ -304,7 +304,7 @@ L(LBG,'Packing tool',P(18,30,20),[11]); L(LBG,'Packing tool',P(54,30,40),[14]); 
 L(LBG,'Skutt insulators in 04',P(R04+6,LEADS[0]-6,CAP_BOT-6),[7]);
 L(LBG,'MG wire fed up',P(WIRE_R,159,12),[9]); L(LBG,'Thermocouple fed up',P(WIRE_R+4,TC_A,16),[9]); L(LBG,'3 wires out the bottom: 2 heater + thermocouple',P(R04+52,230,UNDER-16),[9,31]); L(LBG,'Skutt insulator',P(R04+6,LEADS[0]-6,CAP_BOT-6),[9,13]); L(LBG,'03 lead hole Ø10',P(WIRE_R+3,LEADS[1],PLATE_TOP+3),[9]);
 L(LBG,'Kanthal coil',P(48,250,CZ+40),[13]); L(LBG,'Doubled lead (same kanthal, folded + twisted)',P(52,LEADS[1],CZ+44),[13,31]); L(LBG,'Porcelain beads',P(WIRE_R+4,LEADS[0],CZ+2),[13]);
-L(LBG,'K-type thermocouple',P(WIRE_R+4,TC_A,CZ+10),[13,31]); L(LBG,'Crimp',P(WIRE_R+4,LEADS[1],-17),[13,31]); L(LBG,'MG wire, to the steatite block',P(R04+2,159,UNDER-4),[13,31]);
+L(LBG,'Thermocouple INTO the core temp hole',P(44,TC_A,CZ+12),[13,31]); L(LBG,'Thermocouple through 03 hole Ø6.4',P(WIRE_R+6,TC_A,PLATE_TOP+2),[9,13]); L(LBG,'Thermocouple out the 04 hole',P(WIRE_R+6,TC_A,CAP_BOT-6),[9,13,31]); L(LBG,'Crimp',P(WIRE_R+4,LEADS[1],-17),[13,31]); L(LBG,'MG wire, to the steatite block',P(R04+2,159,UNDER-4),[13,31]);
 L(LBG,'C1 ceramic core',P(46,200,CZ+96),[32]); L(LBG,'Kanthal coil (same wire as the leads)',P(48,250,CZ+40),[32]);
 L(LBG,'Doubled + twisted kanthal lead',P(52,LEADS[1],CZ+52),[33]); L(LBG,'Porcelain beads through 03 Ø10',P(WIRE_R+4,LEADS[0],PLATE_TOP+4),[33]);
 L(LBG,'Nickel crimp (kanthal in, MG wire out)',P(WIRE_R+4,LEADS[1],-17),[34]); L(LBG,'12 AWG MG wire',P(R04,LEADS[0],CAP_TOP+6),[34]);
