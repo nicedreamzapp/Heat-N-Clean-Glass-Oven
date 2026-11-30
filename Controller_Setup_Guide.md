@@ -35,7 +35,7 @@ Wall Power (120V AC) → On/Off Switch → DH48S Timer → REX-C100 Power
 
 ### Heater lead connection (changed 2026-11-20)
 
-Each kanthal coil lead connects like this (full build, parts and sources: [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md); 3D: [viewer-heater-leads.html](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-heater-leads.html), and wired into the whole oven: [viewer-oven-wired.html](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven-wired.html)):
+Each kanthal coil lead connects like this (full build, parts and sources: [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md); 3D: [viewer-heater-leads.html](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-heater-leads.html), and wired into the whole oven: [viewer-oven.html#build](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)):
 
 1. **Doubled cold lead:** the last ~70 mm of the lead is the same kanthal folded in half and twisted, with 10-12 porcelain beads over it, through the Ø10 lead hole in 03.
 2. **Nickel crimp:** a nickel-plated crimp (Skutt element connector or a 12-10 AWG high-temp butt splice) joins the kanthal to 12 AWG MG wire (450 °C). No screw. The crimp sits in the 25 mm chamber between 03 and 04.

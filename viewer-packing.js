@@ -1,5 +1,5 @@
 // Ceramic insulation fabric, packed tight with a tool (Matt 2026-11-29, approved 4:31 PM "Yes, add them"; 4:33 PM "also the insulation
-// will go around the coil and kanthal right before the top cap goes on"). Shared by viewer-oven.html (#build) and viewer-oven-wired.html.
+// will go around the coil and kanthal right before the top cap goes on"). Shared by viewer-oven.html (#build).
 // Three packing steps (Matt 6:05 PM: "insulation goes under and on sides"): under the base disk, around it, around the coil. No other insulation (no pre-cut pad, nothing dropped through 03's hole):
 //   pack_under: before the base disk: the whole bottom space inside 01 (04 floor up to 03, out to the 01 wall, through 03's hole to the seat).
 //   pack_base: right after the ceramic base disk goes onto 03: the ring around the base disk, base disk OD (r 46.25) to the 01 wall (r 60.85),

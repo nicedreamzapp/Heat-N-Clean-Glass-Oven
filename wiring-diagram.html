@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Heat &amp; Clean Glass Oven: wiring diagram</title>
 <!-- 2026-11-29 (Matt 8:20 PM "Wiring's diagram needs to be link to separate page"): the wiring diagram + parts used, on its own page.
-     Drawn from Controller_Setup_Guide.md and Wiring/Heater_Leads.md. ?step=N (or #step=N) lights that build step's connections (same numbers as viewer-oven-wired.html).
-     The diagram, parts list and step data are copied from viewer-oven-wired.html: change them there and here together. -->
+     Drawn from Controller_Setup_Guide.md and Wiring/Heater_Leads.md. ?step=N (or #step=N) lights that build step's connections (same numbers as viewer-oven.html#build).
+     The diagram, parts list and step data are copied from viewer-oven.html#build: change them there and here together. -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -45,7 +45,7 @@ main{max-width:820px;margin:0 auto;padding:10px}
 @media (max-width:700px){ #top b{width:100%} #top select{flex:1 1 100%} main{padding:6px} }
 </style></head><body>
 <div id="top"><b>Wiring diagram<span class="zh"> · 接线图</span></b>
- <a id="back" href="viewer-oven-wired.html">← Back to the build</a>
+ <a id="back" href="viewer-oven.html#build">← Back to the build</a>
  <button data-p="sch" class="on">Diagram</button><button data-p="parts">Parts used</button><button id="zhb">中文</button>
  <select id="sel"></select>
 </div>
@@ -132,7 +132,7 @@ function show(n){ n=+n||0; sel.value=STEPS.some(s=>s.n===n)?n:0; const st=STEPS.
   ALLW.forEach(el=>{ el.classList.toggle('now',all||now.has(el.id)); el.classList.toggle('done',!all&&!now.has(el.id)&&done.has(el.id)); });
   const pk=new Set(st?st.p:[]); document.querySelectorAll('#parts tr[data-k]').forEach(tr=>tr.classList.toggle('now',!!tr.dataset.k&&pk.has(tr.dataset.k)));
   stxt.innerHTML=st?`${st.t}<span class="zh"><br><span style="color:#444">${st.z}</span></span>`:'';
-  document.getElementById('back').href='viewer-oven-wired.html'+(n?'#step='+n:''); }
+  document.getElementById('back').href='viewer-oven.html#build'; }
 sel.onchange=()=>{ show(sel.value); history.replaceState(null,'',sel.value>0?'?step='+sel.value:location.pathname); };
 document.querySelectorAll('#top button[data-p]').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#top button[data-p]').forEach(x=>x.classList.toggle('on',x===b));
   document.getElementById('sch').classList.toggle('hide',b.dataset.p!=='sch'); document.getElementById('parts').classList.toggle('hide',b.dataset.p!=='parts'); });

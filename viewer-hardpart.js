@@ -1,4 +1,4 @@
-// "The hard part" (2026-11-28, later plan), shared by viewer-oven.html and viewer-oven-build.html.
+// "The hard part" (2026-11-28, later plan), shared by viewer-oven.html.
 // 01's bottom bolt row has NO weld nuts, so Support Ring 03 (OD r 60.65) slides UP into Inner Wall Tube 01 from its open
 // bottom, past the bare bottom holes, to its seat holes. It can never come from the top: 01's top + hinge weld nuts reach
 // in to r 55.90. Shown cut in half, 01 + 03 only: 03 rises from below and glows green when it reaches the seat line.

@@ -1,5 +1,5 @@
 // Pain points (2026-11-29, Matt: "i want to see the pain points in the animation and mark them with pain point icons").
-// Shared by viewer-oven.html (#build) and viewer-oven-wired.html. Every icon is a real tight spot from
+// Shared by viewer-oven.html (#build). Every icon is a real tight spot from
 // FAB_PACKAGE_2026-11-28/BUILD_PLAN.md "Tight spots and build challenges (measured)" (# = its row there), pinned at that 3D spot
 // and shown on the steps where it matters. Red = pain point, amber = solved but take care. Tap an icon for the note.
 // The two insulation markers are markers only (insulation is held off; no insulation geometry is drawn).

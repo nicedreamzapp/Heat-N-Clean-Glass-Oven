@@ -11,8 +11,6 @@ Everything older was moved OFF GitHub to the local folder `Desktop/PROJECTS/Heat
 | viewer-lid-assembly.html | Lid, step-by-step build |
 | viewer-lid-holder.html | Lid ceramic holder + ceramic lid disk on the core |
 | viewer-complete.html | Whole oven, lid open on its hinge, cut in half / separated (one of the 3 links for Tianrun) |
-| viewer-oven-wired.html | 2026-11-29: the approved 28-step build exactly as viewer-oven.html#build, then 10 wiring steps (heater core + coil, doubled kanthal leads + porcelain beads through 03 Ø10, nickel crimps in the 03-04 chamber, MG wire out through the Skutt insulators in 04, P-clips, thermocouple through 03/04 at 315°, controller box: steatite block, SSR, REX-C100, switch, DH48S-2Z timer, inline fuse); side panel with the wiring diagram (lights each connection as it is made) and every finalized part used; hash `#wiring` `#step=N` |
-| viewer-oven-build.html | 2026-11-29: forwards to viewer-oven.html#build (hash flags carry over, e.g. #hard), so old links keep working; the MP4 is retired |
 
 | Oven_All_Parts_2026-11-28.png | Letter-size sheet, every part laid out, EN + 中文, orange weld nuts, H1/H2/H3 (made by viewer-parts-sheet.html, headless), 2026-11-28 |
 | change-sheets-2026-11-12.html | The 11-08-R2 -> 11-12 change: overview (`Renders/change_sheet_2026-11-12.png`), assembly before/after (`Renders/ring_shrink_before_after_2026-11-12.png`) + one sheet per changed or moved part (`Renders/change_sheets_2026-11-12/`), old dashed vs new solid, EN + 中文 (`Scripts/render_change_sheets.py`) |

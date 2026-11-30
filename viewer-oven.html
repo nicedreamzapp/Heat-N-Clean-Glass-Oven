@@ -68,7 +68,7 @@ import { makePainPoints } from './viewer-painpoints.js?v=20261129c';
 import { makePacking, makeTool } from './viewer-packing.js?v=20261129c';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 // One page, one three.js scene, four tabs, built from the same code as the single pages:
-//   Build animation = viewer-oven-build.html (the oven builds itself, lid closes at the end)
+//   Build animation = viewer-oven.html#build (the oven builds itself, lid closes at the end)
 //   Whole oven      = viewer-complete.html  (lid open on its hinge, separate / assemble)
 //   Base            = viewer-base-full.html (every base part + measurements when cut and assembled)
 //   Lid             = viewer-lid-full.html  (every lid part)
@@ -110,7 +110,7 @@ const VIEWS={
   ['bolts_low','Lower Lid Bolts ×5','spacer_low'],['07','07 Lid Outer Perforated Tube'],['spacer_high','Upper Lid Spacer'],['08','08 Lid Top Disk'],
   ['bolts_high','Upper Lid Bolts ×5 (hold the top disk)','spacer_high'],['10','10 Lid Handle'],['h1','H1 Hinge Body Leaf','cap'],['bolts_hinge','Hinge Body Bolts ×2','cap'],['h2','H2 Hinge Lid Leaf','07'],['bolts_hinge_lid','Hinge Lid Bolts ×2','07'],['h3','H3 Hinge Pin','07']]},
 };
-// build animation steps, same as viewer-oven-build.html
+// build animation steps, 
 const STEPS=[
  {add:['01'],how:'down',t:'1. Inner Wall Tube 01 on the bench: 7 orange weld nuts welded inside (top row 5 + hinge 2). The bottom row holes are bare.',z:'内壁管 01 放在台面上：里面焊好 7 颗橙色焊接螺母（顶圈 5 颗 + 合页 2 颗）。底圈的孔没有螺母。'},
  {add:['03'],how:'up',hard:'slide',d:6,t:'2. The hard part: Support Ring 03 (5 weld nuts on its wall) slides UP into 01 from the open bottom, past the bare bottom holes, to its seat holes. Stand it on a 25 mm block so it stays there.',z:'难点：支撑环 03（墙上 5 颗焊接螺母）从 01 敞开的底部往上推进去，经过底圈没有螺母的孔，到座圈孔的位置。下面垫一块 25 mm 的块，让它停在那里。'},
@@ -144,7 +144,7 @@ const STEPS=[
  {add:['h3'],how:'down',lid:'hang',t:'30. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
  {add:[],lid:'close',t:'31. Close the lid. Done: 24 weld nuts in their parts + 5 loose bottom nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：24 颗焊接螺母焊在各自零件里 + 5 颗底部散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
 
- // ---- wiring (Wiring/Heater_Leads.md, Controller_Setup_Guide.md), same steps and geometry as viewer-oven-wired.html ----
+ // ---- wiring (Wiring/Heater_Leads.md, Controller_Setup_Guide.md) ----
  {add:[],wire:1,d:5.5,v:'core',t:'32. Wiring, close up (tubes, rings and lid hidden): the C1 ceramic heater core with the kanthal coil wound in its grooves. The coil and both of its leads are one wire.',z:'接线（近看，隐藏管子、垫环和盖子）：C1 陶瓷加热芯，康铝丝线圈绕在它的槽里。线圈和两根引线是同一根丝。'},
  {add:[],wire:1,d:6,v:'lead',t:'33. Each lead is the same kanthal folded in half and twisted (a doubled cold lead, so it runs cool), with 10-12 porcelain beads (3 mm bore, 8 mm wide) over the twist. The beaded leads pass straight through 03\'s Ø10 lead holes at 145° and 173°.',z:'每根引线是同一根康铝丝对折后拧紧（双股冷端，不发烫），外面套 10-12 颗陶瓷珠（孔 3 mm，宽 8 mm）。带珠的引线直接穿过 03 在 145° 和 173° 的 Ø10 引线孔。'},
  {add:[],wire:1,d:6,v:'joint',t:'34. The joint: a nickel-plated crimp (Skutt element connector or a 12-10 AWG high-temp butt splice), kanthal in one end, 12 AWG MG wire in the other. No screw. It sits in the 25 mm chamber between 03 and 04.',z:'接头：镀镍压接管（Skutt 电热丝接头或 12-10 AWG 耐高温对接管），一头康铝丝，一头 12 AWG MG 高温线。没有螺丝。接头在 03 和 04 之间 25 mm 的空腔里。'},
@@ -218,7 +218,7 @@ const HP=makeHardPart({byF,scene,host:document.getElementById('stage'),cam,canva
 const PK=makePacking(), TOOL=makeTool(30,54); scene.add(TOOL);
 for(const [f,m] of [['pack_under',PK.under],['pack_base',PK.base],['pack_coil',PK.coil]]){ m.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(m);
   const it={p:{f,col:'fab'},m,bb,c:bb.getCenter(new THREE.Vector3())}; it.g=new THREE.Group(); it.g.add(m); scene.add(it.g); items.push(it); byF[f]=it; }
-// ---------- heater wiring + controller (2026-11-29, geometry from viewer-oven-wired.html; numbers from Wiring/Heater_Leads.md, Controller_Setup_Guide.md) ----------
+// ---------- heater wiring + controller (2026-11-29, numbers from Wiring/Heater_Leads.md, Controller_Setup_Guide.md) ----------
 const IW=STEPS.findIndex(s=>s.wire), D2R=Math.PI/180, P=(r,deg,z)=>new THREE.Vector3(r*Math.cos(deg*D2R),r*Math.sin(deg*D2R),z);
 const WIRE_R=53.5, LEADS=[145,173], R04=49, TC_A=315, PLATE_TOP=-5.5, PLATE_BOT=-6.3, CAP_TOP=-31.7, CAP_BOT=-32.9, UNDER=-46;
 function M(color,o={}){ return new THREE.MeshStandardMaterial({color,roughness:o.rough??.6,metalness:o.metal??0,side:THREE.DoubleSide,emissive:o.em??0,transparent:o.op!==undefined,opacity:o.op??1,depthWrite:o.op===undefined,clippingPlanes:[]}); }
@@ -368,7 +368,7 @@ let hardNow=false;
 function setClip(){ const pl=(cutOn||(tab==='build'&&hardNow))?[CLIP[tab]]:[]; items.forEach(it=>it.m.traverse(ch=>{ if(ch.isMesh) ch.material.clippingPlanes=ch.userData.wire?[]:pl; })); }
 function setHot(on){ items.forEach(it=>it.m.traverse(ch=>{ if(ch.isMesh) ch.material.emissive.setHex(ch.userData.em0); })); }
 
-// ---------- build animation (viewer-oven-build.html) ----------
+// ---------- build animation ----------
 const stepIn={}; STEPS.forEach((s,i)=>s.add.forEach(f=>stepIn[f]=i));
 const ease=e=>e<=0?0:e>=1?1:1-Math.pow(1-e,3);
 let t=0, playing=true, lastStep=-1;
