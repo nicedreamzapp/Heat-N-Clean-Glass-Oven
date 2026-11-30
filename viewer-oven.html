@@ -42,7 +42,7 @@ body:not(.zhon) #oldnew p br{display:none}
   <div id="tabs"><button data-t="build">Build animation</button><button data-t="whole">Whole oven</button><button data-t="base">Base</button><button data-t="lid">Lid</button></div>
   <div id="ctl">
     <b id="title"></b>
-    <button id="play" data-tabs="build">❚❚ Pause</button><button id="prev" data-tabs="build">◀ Back</button><button id="next" data-tabs="build">Next ▶</button><button id="again" data-tabs="build">↻ Restart</button><button id="onb" data-tabs="build">Old vs new</button><button id="zhb" data-tabs="build">中文</button>
+    <button id="play" data-tabs="build">❚❚ Pause</button><button id="prev" data-tabs="build">◀ Back</button><button id="next" data-tabs="build">Next ▶</button><button id="again" data-tabs="build">↻ Restart</button><button id="onb" data-tabs="build">Old vs new</button><button id="zhb" data-tabs="build">中文</button><button id="ppb" class="on" data-tabs="build">⚠ Pain points</button><button id="ppn" data-tabs="build">Next ⚠</button>
     <button id="lidb" data-tabs="whole">Close lid</button>
     <button id="btn" data-tabs="whole base lid">Separate</button><input id="sl" data-tabs="whole base lid" type="range" min="0" max="1" step="0.01" value="0"><span id="mode" data-tabs="whole base lid">assembled</span>
     <button id="cut" data-tabs="build whole base lid">Cut in half</button>
@@ -62,7 +62,7 @@ body:not(.zhon) #oldnew p br{display:none}
 <p><b>Hinge.</b> Before: on a lid bolt at 257.5°. Now: centred at 292.5° in the slot-free arc, on its own 2 holes per leaf, with weld nuts.<br><span class="zh">合页。以前：装在 257.5° 的盖子螺栓上。现在：中心在没有玻璃槽那段弧的 292.5°，每片有自己的 2 个孔和焊接螺母。</span></p>
 <p><b>Alice's shop makes every part separate and welds 24 nuts into them (01 ×7, 03 ×5, 06 ×5, 09 ×7); all assembly happens here.</b> 03 never has to pass a nut, so no part has to go into another before shipping.<br><span class="zh">Alice 的车间把每个零件分开做好，并在零件里焊好 24 颗螺母（01 ×7、03 ×5、06 ×5、09 ×7）；全部组装在这边做。03 不用经过任何螺母，所以发货前不用把零件装在一起。</span></p>
 </div>
-<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff6a00"></i>weld nuts (welded in their part)</span><span><i style="background:#6e737a"></i>loose nuts (bottom row, not welded)</span><span><i style="background:#c0c6cf;border:1px solid #888"></i>hinge 292.5°</span></div>
+<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff6a00"></i>weld nuts (welded in their part)</span><span><i style="background:#6e737a"></i>loose nuts (bottom row, not welded)</span><span><i style="background:#c0c6cf;border:1px solid #888"></i>hinge 292.5°</span><span><i style="background:#d62828;border-radius:50%"></i>pain point (tap it)</span><span><i style="background:#f2a20c;border-radius:50%"></i>take care</span></div>
 <div id="bar" class="hide"><i></i></div>
 <canvas id="c"></canvas>
 </div>
@@ -76,6 +76,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { makeLabeler } from './viewer-labels.js';
 import { makeHardPart } from './viewer-hardpart.js';
+import { makePainPoints } from './viewer-painpoints.js';
+import { makePacking, makeTool } from './viewer-packing.js';
 // One page, one three.js scene, four tabs, built from the same code as the single pages:
 //   Build animation = viewer-oven-build.html (the oven builds itself, lid closes at the end)
 //   Whole oven      = viewer-complete.html  (lid open on its hinge, separate / assemble)
@@ -86,6 +88,7 @@ import { makeHardPart } from './viewer-hardpart.js';
 // The 2026-11-28 meshes (viewer-full/, viewer-lid-full/) are loaded once and shared by every tab.
 // "Cut in half" is one switch for all tabs and works live, also while the build animation plays.
 // Hash: #build | #whole | #base | #lid, plus ,cut ,separated ,assembled ,closed (e.g. #build,cut); #build,hard opens paused on the hard part (03 sliding up into 01 from the bottom), cut in half.
+// #build,pain: pain point icons (viewer-painpoints.js), Next ⚠ steps through them; the icons show on the build tab only.
 // Step text is English only unless the 中文 button is on; on a phone it is closed behind the step chip until tapped.
 const PARTS=[
   {f:'feet',col:'cer'},{f:'legscrews',col:'bolt'},{f:'04',col:'cap'},{f:'spacer_bot',col:'cer'},{f:'bolts_bot',col:'bolt',radial:true},
@@ -131,23 +134,25 @@ const STEPS=[
  {add:[],close:true,t:'9. Feed the 2 lead wires up through the insulators and 03\'s lead holes.',z:'2 根引线从绝缘子穿上来，穿过 03 的引线孔。'},
  {add:['spacer_top'],how:'down',t:'10. Top ceramic spacer into the gap at the top holes.',z:'顶部陶瓷垫环放进空隙，对准上排孔。'},
  {add:['basedisk'],how:'down',t:'11. Ceramic base disk onto the raised seat of 03; it closes the centre hole.',z:'陶瓷底盘放在 03 抬高的座面上，盖住中心孔。'},
- {add:['core'],how:'down',t:'12. Heater core onto the base disk, glass slots lined up. Crimp its leads to the wires, push the crimps down through 03\'s lead holes.',z:'加热芯放在底盘上，玻璃槽对齐。把加热芯引线和导线压接好，压接头从 03 的引线孔推下去。'},
- {add:['cap'],how:'down',t:'13. One-piece Top Cap 05: tabs and the hinge pad down the outside, grooves into the glass slots. Ring is 20.0 mm wide.',z:'一体顶盖 05：折边片和合页垫片沿外侧向下，金属槽落进玻璃槽。圆环宽 20.0 mm。'},
- {add:['bolts_top'],how:'in',t:'14. 5 top bolts go in LAST, from outside: cap tabs, 02, spacer, 01, into the weld nuts inside the top of 01.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、02、垫环、01，拧进 01 顶部里面的焊接螺母。'},
- {add:['h1','bolts_hinge'],how:'in',t:'15. Hinge body leaf H1 at 292.5° on the 05 hinge pad: 2 M6 × 16 into its own 2 weld nuts in 01. The base is done.',z:'合页本体页 H1 装在 292.5° 的 05 合页垫片上：2 颗 M6 × 16 拧进 01 里自己的 2 颗焊接螺母。底座完成。'},
- {add:['09'],how:'down',t:'16. Lid: Ceramic Holder 09 first, with its 7 weld nuts on the wall. Its 48 vent holes line up with the top cap vents.',z:'盖子：先放陶瓷托架 09，立墙上有 7 颗焊接螺母。48 个通风孔对准顶盖通风孔。'},
- {add:['06'],how:'down',t:'17. Lid Inner Tube 06 (5 weld nuts inside) over the holder wall; its nuts stay 8.2 mm above the wall.',z:'盖子内管 06（里面 5 颗焊接螺母）套在托架立墙外；螺母在立墙上方 8.2 mm。'},
- {add:['spacer_low'],how:'down',t:'18. Lower lid ceramic spacer.',z:'盖子下排陶瓷垫环。'},
- {add:['07'],how:'down',t:'19. Lid Outer Perforated Tube 07.',z:'盖子外冲孔管 07。'},
- {add:['bolts_low'],how:'in',t:'20. 5 lower lid bolts from outside through 07, spacer and 06, into the weld nuts on the 09 wall.',z:'5 颗盖子下排螺栓从外面穿过 07、垫环、06，拧进 09 立墙上的焊接螺母。'},
- {add:['spacer_high'],how:'down',t:'21. Upper lid ceramic spacer.',z:'盖子上排陶瓷垫环。'},
- {add:['08'],how:'down',t:'22. Lid Top Disk 08, skirt down the outside.',z:'盖子顶盘 08，裙边沿外侧向下。'},
- {add:['bolts_high'],how:'in',t:'23. 5 upper lid bolts from outside through the 08 skirt, 07 and spacer, into the weld nuts inside 06.',z:'5 颗盖子上排螺栓从外面穿过 08 裙边、07、垫环，拧进 06 里面的焊接螺母。'},
- {add:['10'],how:'down',t:'24. Handle 10: two M4 screws come up from inside the lid into its posts.',z:'提手 10：两颗 M4 螺丝从盖子里面往上拧进提手脚。'},
- {add:['liddisk'],how:'up',t:'25. Glue the ceramic lid disk into the 09 pocket.',z:'把陶瓷盖盘粘进 09 的槽位。'},
- {add:['h2','bolts_hinge_lid'],how:'in',t:'26. Hinge lid leaf H2: 2 M6 × 18 through its side wings, 07, spacer and 06, into its own 2 weld nuts on 09.',z:'合页盖子页 H2：2 颗 M6 × 18 穿过两侧翼片、07、垫环、06，拧进 09 上自己的 2 颗焊接螺母。'},
- {add:['h3'],how:'down',lid:'hang',t:'27. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
- {add:[],lid:'close',t:'28. Close the lid. Done: 24 weld nuts in their parts + 5 loose bottom nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：24 颗焊接螺母焊在各自零件里 + 5 颗底部散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
+ {add:['pack_base'],how:'fill',close:true,d:5.5,t:'12. Pack ceramic insulation fabric tight with a packing tool into the ring around the base disk: base disk to the 01 wall (14.6 mm), from the 03 floor up to the top of the base disk. Keep the 2 lead wires standing up through it.',z:'用填塞工具把陶瓷保温布塞紧在底盘周围的环里：底盘到 01 内壁（14.6 mm），从 03 底面到底盘顶面。2 根引线要从里面竖着穿出来。'},
+ {add:['core'],how:'down',t:'13. Heater core onto the base disk, glass slots lined up. Crimp its leads to the wires, push the crimps down through 03\'s lead holes.',z:'加热芯放在底盘上，玻璃槽对齐。把加热芯引线和导线压接好，压接头从 03 的引线孔推下去。'},
+ {add:['pack_coil'],how:'fill',close:true,d:6.5,t:'14. Right before the top cap: pack ceramic insulation fabric tight with the packing tool all around the coil and kanthal, from the base disk up under the cap ring. The gap is 14.6 mm, only 9.6 mm at each top weld nut, so pack around the nuts.',z:'装顶盖之前：用填塞工具把陶瓷保温布塞紧在线圈和康铝丝周围，从底盘一直到顶盖环下面。间隙 14.6 mm，每颗顶部焊接螺母处只有 9.6 mm，要塞在螺母周围。'},
+ {add:['cap'],how:'down',t:'15. One-piece Top Cap 05: tabs and the hinge pad down the outside, grooves into the glass slots. Ring is 20.0 mm wide.',z:'一体顶盖 05：折边片和合页垫片沿外侧向下，金属槽落进玻璃槽。圆环宽 20.0 mm。'},
+ {add:['bolts_top'],how:'in',t:'16. 5 top bolts go in LAST, from outside: cap tabs, 02, spacer, 01, into the weld nuts inside the top of 01.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、02、垫环、01，拧进 01 顶部里面的焊接螺母。'},
+ {add:['h1','bolts_hinge'],how:'in',t:'17. Hinge body leaf H1 at 292.5° on the 05 hinge pad: 2 M6 × 16 into its own 2 weld nuts in 01. The base is done.',z:'合页本体页 H1 装在 292.5° 的 05 合页垫片上：2 颗 M6 × 16 拧进 01 里自己的 2 颗焊接螺母。底座完成。'},
+ {add:['09'],how:'down',t:'18. Lid: Ceramic Holder 09 first, with its 7 weld nuts on the wall. Its 48 vent holes line up with the top cap vents.',z:'盖子：先放陶瓷托架 09，立墙上有 7 颗焊接螺母。48 个通风孔对准顶盖通风孔。'},
+ {add:['06'],how:'down',t:'19. Lid Inner Tube 06 (5 weld nuts inside) over the holder wall; its nuts stay 8.2 mm above the wall.',z:'盖子内管 06（里面 5 颗焊接螺母）套在托架立墙外；螺母在立墙上方 8.2 mm。'},
+ {add:['spacer_low'],how:'down',t:'20. Lower lid ceramic spacer.',z:'盖子下排陶瓷垫环。'},
+ {add:['07'],how:'down',t:'21. Lid Outer Perforated Tube 07.',z:'盖子外冲孔管 07。'},
+ {add:['bolts_low'],how:'in',t:'22. 5 lower lid bolts from outside through 07, spacer and 06, into the weld nuts on the 09 wall.',z:'5 颗盖子下排螺栓从外面穿过 07、垫环、06，拧进 09 立墙上的焊接螺母。'},
+ {add:['spacer_high'],how:'down',t:'23. Upper lid ceramic spacer.',z:'盖子上排陶瓷垫环。'},
+ {add:['08'],how:'down',t:'24. Lid Top Disk 08, skirt down the outside.',z:'盖子顶盘 08，裙边沿外侧向下。'},
+ {add:['bolts_high'],how:'in',t:'25. 5 upper lid bolts from outside through the 08 skirt, 07 and spacer, into the weld nuts inside 06.',z:'5 颗盖子上排螺栓从外面穿过 08 裙边、07、垫环，拧进 06 里面的焊接螺母。'},
+ {add:['10'],how:'down',t:'26. Handle 10: two M4 screws come up from inside the lid into its posts.',z:'提手 10：两颗 M4 螺丝从盖子里面往上拧进提手脚。'},
+ {add:['liddisk'],how:'up',t:'27. Glue the ceramic lid disk into the 09 pocket.',z:'把陶瓷盖盘粘进 09 的槽位。'},
+ {add:['h2','bolts_hinge_lid'],how:'in',t:'28. Hinge lid leaf H2: 2 M6 × 18 through its side wings, 07, spacer and 06, into its own 2 weld nuts on 09.',z:'合页盖子页 H2：2 颗 M6 × 18 穿过两侧翼片、07、垫环、06，拧进 09 上自己的 2 颗焊接螺母。'},
+ {add:['h3'],how:'down',lid:'hang',t:'29. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
+ {add:[],lid:'close',t:'30. Close the lid. Done: 24 weld nuts in their parts + 5 loose bottom nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：24 颗焊接螺母焊在各自零件里 + 5 颗底部散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
 ];
 const DUR=3.6, ANIM=1.5, LIFT=150, OPEN=110, GAP=40, RADIAL=70;
 // per-step start times: normal steps DUR, a step with s.d (the hard part, the loose bottom nuts) longer
@@ -207,6 +212,10 @@ const HAZ=(22.5-180)*Math.PI/180+0.35;   // hard-part camera azimuth: nearly squ
 const HP=makeHardPart({byF,scene,host:document.getElementById('stage'),cam,canvas,
   avoidTop:()=>{ const s=document.getElementById('step'), c=document.getElementById('chip'); const el=s.offsetHeight?s:c; return el.offsetHeight?el.offsetTop+el.offsetHeight+6:6; },
   avoidBottom:()=>document.getElementById('key').offsetHeight+18});
+// insulation fabric packed with a tool (viewer-packing.js): two build steps, part of the build like any other part
+const PK=makePacking(), TOOL=makeTool(30,54); scene.add(TOOL);
+for(const [f,m] of [['pack_base',PK.base],['pack_coil',PK.coil]]){ m.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(m);
+  const it={p:{f,col:'fab'},m,bb,c:bb.getCenter(new THREE.Vector3())}; it.g=new THREE.Group(); it.g.add(m); scene.add(it.g); items.push(it); byF[f]=it; }
 const missing=PARTS.filter(p=>!byF[p.f]).map(p=>p.f); if(missing.length) console.warn('missing meshes:',missing.join(', '));
 
 // per-tab views: wrappers around the shared parts, each with its own label text, stacking offset and labeler
@@ -240,6 +249,8 @@ dimLine([61.65,-2,20],[64.65,-2,20],'3.0 mm tube gap (spacer rings)',78,8);
 dimLine([42,-2,-0.44],[42,-2,-31.7],'31.3 mm base disk to floor',60,-40);
 
 const $=id=>document.getElementById(id);
+const PP=makePainPoints({scene,lidFrame:lidInner,host:document.getElementById('stage'),goStep:n=>{ if(tab!=='build') setTab('build'); t=ST[n-1]+Math.min(2.4,SD[n-1]-0.2); userCam=false; setPlaying(false); }});
+$('ppb').onclick=()=>{ PP.setOn(!PP.on); $('ppb').classList.toggle('on',PP.on); }; $('ppn').onclick=()=>{ PP.next(); $('ppb').classList.add('on'); };
 const stepEl=$('step'), chipEl=$('chip'), barEl=document.querySelector('#bar i'), sl=$('sl'), btn=$('btn'), mode=$('mode'), lbtn=$('lbtn'), cutb=$('cut'), playb=$('play'), lidb=$('lidb');
 const H=location.hash.slice(1).split(',');
 let tab='build', cutOn=false, lidAng=H.includes('closed')?0:110;
@@ -271,11 +282,14 @@ function buildState(t){
   if(zm!==hardNow){ hardNow=zm; setClip(); }
   if(!hs&&HP&&HP.on) HP.off();
   items.forEach(it=>{ const k=stepIn[it.p.f]; const vis=k!==undefined&&k<=n; it.g.visible=vis; if(!vis) return;
-    const f=(k===n)?1-e:0, how=(STEPS[k].hw&&STEPS[k].hw[it.p.f])||STEPS[k].how; it.g.position.set(0,0,how==='down'?160*f:how==='up'?-120*f:0);
+    const f=(k===n)?1-e:0, how=(STEPS[k].hw&&STEPS[k].hw[it.p.f])||STEPS[k].how; const fk=(k===n)?Math.min(1,Math.max(0,(u-0.2)/(SD[n]-1.2))):1; if(how==='fill') it.m.scale.z=Math.max(0.002,fk); it.g.position.set(0,0,how==='down'?160*f:how==='up'?-120*f:0);
+    if(how==='fill') it.g.position.set(0,0,0);
     if(it.kids) it.kids.forEach(kd=>{ if(how==='thru') thruPos(kd,k===n?u:99); else kd.o.position.copy(kd.base).addScaledVector(kd.dir,how==='in'?60*f:0); });
     if(!it.kids && how==='in') it.g.position.set(60*f*Math.cos(HA),60*f*Math.sin(HA),0);
     const hot=(k===n)&&u<SD[n]-0.3; it.m.traverse(ch=>{ if(ch.isMesh) ch.material.emissive.setHex(hot?0x332200:ch.userData.em0); }); });
-  if(hs) items.forEach(it=>{ if(it.p.f!=='01'&&it.p.f!=='03') it.g.visible=false; });   // the hard part: only 01 and 03, cut in half
+  if(hs) items.forEach(it=>{ if(it.p.f!=='01'&&it.p.f!=='03') it.g.visible=false; });
+  { const pf=s0=>s0.add.includes('pack_base')?[PK.base,-5.5,4.46]:s0.add.includes('pack_coil')?[PK.coil,4.46,93.6]:null, pk=pf(STEPS[n]); TOOL.visible=!!pk&&u<SD[n]-0.4;
+    if(pk){ const fk=Math.min(1,Math.max(0,(u-0.2)/(SD[n]-1.2))), top=pk[1]+(pk[2]-pk[1])*fk; TOOL.position.copy(TOOL.userData.base); TOOL.position.z=top-4+6*Math.abs(Math.sin(u*7)); } }   // the hard part: only 01 and 03, cut in half
   let lz=LIFT, ang=0;
   if(n>=iH){ const eh=n===iH?e:1; lz=LIFT*(1-eh); ang=OPEN*eh; }
   if(n>=iC){ const ec=n===iC?e:1; lz=0; ang=OPEN*(1-ec); }
@@ -349,7 +363,7 @@ function setTab(name){ tab=name;
   cam.position.set(-500,-900,420); ctl.target.set(0,0,0); apply(v,v.k); frame(v,v.k); syncBtns(v); }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.t!==tab) setTab(b.dataset.t); });
 
-function fit(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); cam.aspect=w/h;
+function fit(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); PP.setSize(w,h); cam.aspect=w/h;
   if(tab==='build') fitBuild(); cam.updateProjectionMatrix();
   if(tab!=='build'){ const v=cur(); frame(v,v.k); } }
 new ResizeObserver(fit).observe($('stage'));
@@ -361,14 +375,15 @@ fit(); setTab(['build','whole','base','lid'].find(n=>H.includes(n))||'build');
 if(H.includes('hard')){ t=ST[STEPS.findIndex(s=>s.hard==='slide')]+1.4; }   // #build,hard: paused on 03 sliding up into 01, cut in half
 if(H.includes('cut')||H.includes('hard')) cutb.onclick();
 if(H.includes('paused')||H.includes('hard')) setPlaying(false);
-window.__oven={setTab,get t(){return t;},set t(v){t=v;},setPlaying,get cut(){return cutOn;},TOTAL,cam,ctl,look:(x,y,z,d,az,el)=>{ userCam=true; ctl.target.set(x,y,z); cam.position.set(x+d*Math.cos(az)*Math.cos(el),y+d*Math.sin(az)*Math.cos(el),z+d*Math.sin(el)); ctl.update(); }};
+if(H.includes('pain')) PP.next();
+window.__oven={go:n=>{ if(tab!=='build') setTab('build'); t=ST[n-1]+Math.min(2.4,SD[n-1]-0.2); userCam=false; setPlaying(false); },pp:()=>PP,setTab,get t(){return t;},set t(v){t=v;},setPlaying,get cut(){return cutOn;},TOTAL,cam,ctl,look:(x,y,z,d,az,el)=>{ userCam=true; ctl.target.set(x,y,z); cam.position.set(x+d*Math.cos(az)*Math.cos(el),y+d*Math.sin(az)*Math.cos(el),z+d*Math.sin(el)); ctl.update(); }};
 let tPrev=performance.now();
 (function loop(){ requestAnimationFrame(loop); const now=performance.now(), dt=Math.min(0.1,(now-tPrev)/1000); tPrev=now;
   if(tab==='build'){ if(playing){ t=Math.min(TOTAL,t+dt); if(t>=TOTAL) setPlaying(false); } buildState(t); }
   else { const v=cur(); if(Math.abs(v.goal-v.k)>0.001){ v.k+=(v.goal-v.k)*0.08; if(Math.abs(v.goal-v.k)<=0.001) v.k=v.goal; sl.value=v.k; apply(v,v.k); frame(v,v.k); }
     const ls=cam.position.distanceTo(ctl.target)/900; v.LB.update(ls,v.k);
     dimG.children.forEach(o=>{ if(o.isSprite) o.scale.set(o.userData.w*ls*1.6,o.userData.h*ls*1.6,1); }); }
-  ctl.update(); renderer.render(scene,cam); })();
+  PP.update(stepAt(t)+1, tab==='build'); ctl.update(); renderer.render(scene,cam); PP.render(cam); })();
 document.getElementById('onb').onclick=()=>document.getElementById('oldnew').classList.toggle('hide'); document.getElementById('onx').onclick=()=>document.getElementById('oldnew').classList.add('hide');
 </script>
 </body></html>

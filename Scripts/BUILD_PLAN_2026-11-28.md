@@ -30,7 +30,7 @@ M6 hex projection weld nut, DIN 929, A2 (304) stainless (10 across flats, 5 thic
 
 Total 24 weld nuts (01 ×7, 03 ×5, 06 ×5, 09 ×7), welded into the parts by Alice's shop; the parts ship separate.
 
-Bolts: 25 ring bolts (as before) + hinge 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 5 loose nuts on 01's bottom row: 5 loose M6 nuts ISO 4032 A2 (10 AF x 5.2), NO washers (a washer pushes the 185.5° nut into the 173° Skutt insulator lip; the nut alone is 0.42 mm clear). Bottom insulation pad: 12.7 mm (1/2") ceramic fibre blanket, Ø96 with 2 Ø23.5 notches at the Skutt insulators, cut in 2 halves; each half rolls up and passes 03's Ø72.5 hole (a rigid board half would not).
+Bolts: 25 ring bolts (as before) + hinge 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 5 loose nuts on 01's bottom row: 5 loose M6 nuts ISO 4032 A2 (10 AF x 5.2), NO washers (a washer pushes the 185.5° nut into the 173° Skutt insulator lip; the nut alone is 0.42 mm clear). Insulation (Matt 2026-11-29): no pre-cut pad. Ceramic insulation fabric goes in last and is packed tight with a tool, in 2 places: around the base disk right after it goes on 03, and around the coil right before the top cap goes on (see the steps).
 
 ## 03 slides up from the bottom
 
@@ -46,12 +46,12 @@ Bolts: 25 ring bolts (as before) + hinge 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 
 6. Bottom ceramic spacer slides up into the 01/02 gap from below.
 7. Bottom cap 04 (2 Skutt insulators in, 3 ceramic feet + M5 leg screws already on): set 01+02+03 into it.
 8. 5 bottom bolts from outside through cap rim, 02, spacer, 01; loose M6 nut on each, held from above through 03's Ø72.5 hole (19.4 mm out and 22.8 mm down from the hole edge; fingertip or bent-nose pliers; A2 nuts aren't magnetic enough for a magnet holder).
-9. Bottom insulation pad (2 halves) rolled through 03's hole, laid flat; feed the 2 lead wires up through the insulators and 03's lead holes.
-10. Top spacer. 11. Base disk on 03 (closes the hole). 12. Core; crimp leads to the wires, push crimps down through 03's Ø10 lead holes; side insulation.
-13. Top cap 05. 14. 5 top bolts into 01's weld nuts. 15. H1 + 2 M6x16.
-16-28. Lid as before: 09 (7 weld nuts), 06 (5 weld nuts) over the 09 wall, lower spacer, 07, 5 lower lid bolts into the 09 weld nuts, upper spacer, 08, 5 upper lid bolts into the 06 weld nuts, handle, lid insulation + lid disk, H2 (2 × M6 x 18 into its 09 weld nuts), lid on the hinge + pin H3, close.
+9. Feed the 2 lead wires up through the insulators and 03's lead holes.
+10. Top spacer. 11. Base disk on 03 (closes the hole). 12. Pack ceramic insulation fabric tight with a packing tool into the ring around the base disk (base disk to the 01 wall, 14.6 mm), up to the base disk top; keep the 2 lead wires standing up through it. 13. Core; crimp leads to the wires, push crimps down through 03's Ø10 lead holes. 14. Right before the top cap: pack ceramic insulation fabric tight with the tool all around the coil and kanthal, up under the cap ring (14.6 mm gap, 9.6 mm at each top weld nut: pack around the nuts).
+15. Top cap 05. 16. 5 top bolts into 01's weld nuts. 17. H1 + 2 M6x16.
+18-30. Lid as before: 09 (7 weld nuts), 06 (5 weld nuts) over the 09 wall, lower spacer, 07, 5 lower lid bolts into the 09 weld nuts, upper spacer, 08, 5 upper lid bolts into the 06 weld nuts, handle, lid insulation + lid disk, H2 (2 × M6 x 18 into its 09 weld nuts), lid on the hinge + pin H3, close.
 
-装配步骤（零件分开发货，全部在美国组装）：1. 01 放在台面上：7 颗焊接螺母（顶圈 5 + 合页 2），底圈孔是空的。2.（难点）03（5 颗焊接螺母）从 01 敞开的底部向上滑入，经过空的底圈孔，到座圈孔位置；下面垫 25 mm 垫块。3. 座圈陶瓷垫圈套在 01 的座圈孔处。4. 02 套在外面。5. 5 颗座圈螺栓穿过 02、垫圈、01，拧进 03 的焊接螺母；03 固定，取出垫块。6. 底部陶瓷垫圈从下面向上滑入 01/02 间隙。7. 底盖 04（2 个 Skutt 绝缘子已装，3 个陶瓷脚和 M5 腿螺钉已装好）：把 01+02+03 放进去。8. 5 颗底部螺栓从外面穿过底盖边、02、垫圈、01；每颗配一个散装 M6 螺母，从上面穿过 03 的 Ø72.5 中心孔扶住（距孔边向外 19.4 mm、向下 22.8 mm；用指尖或尖嘴钳；A2 螺母磁性不够，不能用磁力吸取器）。9. 底部保温垫（2 半）卷起穿过 03 的孔后铺平；2 根引线从绝缘子和 03 的引线孔向上穿出。10. 顶部垫圈。11. 底座圆盘放在 03 上（封住中心孔）。12. 加热芯；引线压接，压接头从 03 的 Ø10 引线孔推下；侧面保温。13. 顶盖 05。14. 5 颗顶部螺栓拧进 01 的焊接螺母。15. H1 + 2 颗 M6x16。16-28. 盖子同前。
+装配步骤（零件分开发货，全部在美国组装）：1. 01 放在台面上：7 颗焊接螺母（顶圈 5 + 合页 2），底圈孔是空的。2.（难点）03（5 颗焊接螺母）从 01 敞开的底部向上滑入，经过空的底圈孔，到座圈孔位置；下面垫 25 mm 垫块。3. 座圈陶瓷垫圈套在 01 的座圈孔处。4. 02 套在外面。5. 5 颗座圈螺栓穿过 02、垫圈、01，拧进 03 的焊接螺母；03 固定，取出垫块。6. 底部陶瓷垫圈从下面向上滑入 01/02 间隙。7. 底盖 04（2 个 Skutt 绝缘子已装，3 个陶瓷脚和 M5 腿螺钉已装好）：把 01+02+03 放进去。8. 5 颗底部螺栓从外面穿过底盖边、02、垫圈、01；每颗配一个散装 M6 螺母，从上面穿过 03 的 Ø72.5 中心孔扶住（距孔边向外 19.4 mm、向下 22.8 mm；用指尖或尖嘴钳；A2 螺母磁性不够，不能用磁力吸取器）。9. 2 根引线从绝缘子和 03 的引线孔向上穿出。10. 顶部垫圈。11. 底座圆盘放在 03 上（封住中心孔）。12. 用填塞工具把陶瓷保温布塞紧在底盘周围（底盘到 01 内壁 14.6 mm），塞到和底盘顶面平；2 根引线竖着穿出来。13. 加热芯；引线压接，压接头从 03 的 Ø10 引线孔推下。14. 装顶盖之前：用工具把陶瓷保温布塞紧在线圈和康铝丝周围，一直到顶盖环下面（间隙 14.6 mm，顶部焊接螺母处 9.6 mm，塞在螺母周围）。15. 顶盖 05。16. 5 颗顶部螺栓拧进 01 的焊接螺母。17. H1 + 2 颗 M6x16。18-30. 盖子同前。
 
 ## Tight spots and build challenges (measured)
 
@@ -72,4 +72,4 @@ Bolts: 25 ring bolts (as before) + hinge 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 
 | 13 | Lid opening on the hinge | 0.00 mm³ overlap at 15, 45, 90, 110, 135° | OK. |
 | 14 | Bolts | every shank (at the M6 minor diameter) lines up with its holes and weld nut; no head touches a part | OK. |
 | 15 | Bottom spacer ring height | Was 10 mm (z -29..-19): it rested on the 04 floor, holes 2.7 mm below the bolt line | Fixed (Matt 11-28 10:28 AM "Yes, 12.7 mm"): 12.7 tall, z -31.7..-19.0, stands on the 04 floor, holes on z -24; 2.0 mm from the Skutt lips (01 wall between), 16.15 below the seat spacer, Ø6 bolt clear in the Ø6.6 holes. The other 4 rings stay 10 mm. |
-| 16 | Bottom insulation pad through 03's Ø72.5 hole | Pad Ø96 x 12.7 on the floor: 7.65 to the loose nuts, 1.75 to the leg screw heads, 0.70 to the Skutt lips, 12.70 under 03 (room for the Ø8 crimps) | A rigid half (96 x 48) will not pass flat; a rolled half of blanket (Ø~28 x 48) does. |
+| 16 | Insulation packing (Matt 2026-11-29, replaces the rolled bottom pad) | Side gap coil to 01 wall 14.6 mm, 9.6 mm at each top and hinge weld nut; ring around the base disk 14.6 mm wide | Pack ceramic insulation fabric tight with a tool, last, at 2 steps: around the base disk right after it goes on 03 (keep the lead wires standing up through it), and around the coil and kanthal right before the top cap. Work it in around every weld nut so there are no voids. No pre-cut pad, nothing dropped through 03's hole. |
