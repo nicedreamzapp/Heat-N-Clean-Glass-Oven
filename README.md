@@ -15,7 +15,7 @@
 
 **Watch it build itself (2026-11-28, orange = weld nuts welded in their part):** https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build
 
-**Complete with wiring (2026-11-29): the same build, then the heater leads and the controller box wired up, with a live wiring diagram and the parts used:** https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build
+**Complete with wiring and insulation (2026-11-30), same link:** insulation packed under the base, then the base disk, then the core with its kanthal coil wound on it, then insulation packed around it. The twisted kanthal leads with their porcelain beads, the crimps, the 2 heater wires and the K-type thermocouple (threaded tip screwed into the core, soft wire down between the core and 01, through 03's Ø6.4 hole and out 04) show through every part on every tab, and 3 wires come out the bottom. Then the wiring out to the controller box.
 
 **Parts sheet (every part on one letter-size page):** https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-parts-sheet.html
 
