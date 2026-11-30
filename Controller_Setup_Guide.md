@@ -16,7 +16,7 @@ Customer can ONLY change the target temperature. All other settings are locked.
 | SSR (40A solid state relay) | Switches Kanthal coil | ~$5 |
 | On/Off switch | Master power | ~$2 |
 | Inline fuse | Surge protection | ~$0.50 |
-| Thermal fuse (~900°F) | Failsafe on oven body | ~$1 |
+| Thermal fuse (~930°F) | Failsafe on oven body | ~$1 |
 | Steatite terminal block, stainless hardware (Tempco EHD-108-101) | Where the 2 MG heater wires land (see [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md)) | $10-15 |
 
 **Total controller cost: ~$28-30 per unit** (before the steatite block above and the heater lead parts, about $110 for both leads with spares, listed in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md))
@@ -139,8 +139,6 @@ No reset button. No backdoor. Locked is locked.
 1. **REX-C100** — Max setpoint locked at 870°F (software limit)
 2. **AL1 alarm at 900°F** — Controller kills output if temp exceeds 900°F
 3. **Thermal fuse on oven body (~930°F)** — Permanently cuts power if controller fails
-
-Open question: the parts list above says the thermal fuse is ~900°F, this section says ~930°F (both written 2026-09-28, the README safety line also says 930 F). The exact rating is not settled yet.
 
 ---
 
