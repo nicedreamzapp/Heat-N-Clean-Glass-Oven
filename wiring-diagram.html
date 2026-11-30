@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heat &amp; Clean Glass Oven: wiring diagram</title>
+<!-- 2026-11-29 (Matt 8:20 PM "Wiring's diagram needs to be link to separate page"): the wiring diagram + parts used, on its own page.
+     Drawn from Controller_Setup_Guide.md and Wiring/Heater_Leads.md. ?step=N (or #step=N) lights that build step's connections (same numbers as viewer-oven-wired.html).
+     The diagram, parts list and step data are copied from viewer-oven-wired.html: change them there and here together. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#eef0f3;font-family:-apple-system,"PingFang SC",sans-serif;color:#16181d}
+#top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid #d5d7dc;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#top b{font-size:15px;margin-right:6px}
+#top a,#top button,#top select{font-size:14px;padding:6px 11px;border-radius:8px;border:1px solid #c8ccd2;background:#fff;color:#16181d;text-decoration:none;cursor:pointer}
+#top .on{background:#1f5fb3;color:#fff;border-color:#1f5fb3}
+#top select{max-width:100%}
+main{max-width:820px;margin:0 auto;padding:10px}
+#stxt{background:#fff;border-left:5px solid #c0392b;border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.4;margin-bottom:10px}
+#stxt:empty{display:none}
+.card{background:#fff;border-radius:10px;padding:10px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.zh{display:none} body.zhon .zh{display:inline}
+.hide{display:none!important}
+#sch svg{width:100%;height:auto;display:block}
+#sch .w{fill:none;stroke:#c9ccd2;stroke-width:2.2;transition:stroke .3s}
+#sch .w.done{stroke:#3a3f46}
+#sch .w.now{stroke:#e8590c;stroke-width:3.6}
+#sch .w.dash{stroke-dasharray:5 4}
+#sch .bx{fill:#f6f7f9;stroke:#8a9099;stroke-width:1.2}
+#sch .bx.dash{stroke-dasharray:4 3;fill:#fff}
+#sch .bx.now{stroke:#e8590c;stroke-width:2.4;fill:#fff3ea}
+#sch text{font-size:10.5px;fill:#16181d;font-family:-apple-system,sans-serif}
+#sch text.s{font-size:9px;fill:#555}
+#sch text.n{font-size:9px;fill:#a33}
+#sch .note{font-size:12px;color:#444;margin-top:6px}
+#parts table{width:100%;border-collapse:collapse}
+#parts td{padding:4px 4px;border-bottom:1px solid #eceef1;vertical-align:top}
+#parts td:first-child{white-space:nowrap;font-weight:600;color:#1f5fb3;width:1%}
+#parts tr.now td{background:#fff3ea}
+#parts h4{margin:10px 0 3px;font-size:13px;color:#333}
+#parts .gap{color:#a33}
+#sch svg{max-width:760px;margin:0 auto}
+#parts{font-size:14px;line-height:1.4}
+@media (max-width:700px){ #top b{width:100%} #top select{flex:1 1 100%} main{padding:6px} }
+</style></head><body>
+<div id="top"><b>Wiring diagram<span class="zh"> · 接线图</span></b>
+ <a id="back" href="viewer-oven-wired.html">← Back to the build</a>
+ <button data-p="sch" class="on">Diagram</button><button data-p="parts">Parts used</button><button id="zhb">中文</button>
+ <select id="sel"></select>
+</div>
+<main>
+<div id="stxt"></div>
+<div id="sch" class="card">
+<svg viewBox="0 0 360 486" xmlns="http://www.w3.org/2000/svg">
+ <!-- mains -->
+ <rect class="bx" id="b_wall" x="6" y="8" width="88" height="38" rx="5"/><text x="14" y="24">Wall power</text><text x="14" y="38" class="s">120 V AC</text>
+ <rect class="bx dash" id="b_fuse" x="112" y="14" width="62" height="26" rx="4"/><text x="120" y="31">Inline fuse</text>
+ <rect class="bx" id="b_sw" x="190" y="14" width="62" height="26" rx="4"/><text x="200" y="31">On/Off</text>
+ <rect class="bx" id="b_tim" x="270" y="8" width="84" height="38" rx="5"/><text x="278" y="24">DH48S-2Z</text><text x="278" y="38" class="s">timer, 6 h off</text>
+ <path class="w dash" id="w_wall_fuse" d="M94 27 H112"/>
+ <path class="w dash" id="w_fuse_sw" d="M174 27 H190"/>
+ <path class="w" id="w_sw_tim" d="M252 27 H270"/>
+ <path class="w" id="w_tim_rex" d="M312 46 V96"/>
+ <!-- controller -->
+ <rect class="bx" id="b_rex" x="196" y="96" width="158" height="72" rx="6"/><text x="206" y="113">REX-C100</text><text x="206" y="127" class="s">K-type input, SSR output</text>
+ <text x="282" y="148" class="s">power</text><text x="206" y="148" class="s">SSR out</text><text x="238" y="162" class="s">TC in</text>
+ <rect class="bx" id="b_ssr" x="14" y="108" width="112" height="48" rx="6"/><text x="24" y="126">SSR 40 A</text><text x="24" y="140" class="s">switches the coil</text>
+ <path class="w" id="w_rex_ssr" d="M196 138 H126"/>
+ <path class="w dash" id="w_ssr_sup" d="M40 46 V108"/><text x="44" y="80" class="n">load supply:</text><text x="44" y="91" class="n">not in docs</text>
+ <rect class="bx" id="b_blk" x="14" y="200" width="150" height="36" rx="5"/><text x="22" y="215">Steatite terminal block</text><text x="22" y="229" class="s">Tempco EHD-108-101, stainless</text>
+ <path class="w" id="w_blk_ssr" d="M70 156 V200"/><text x="76" y="182" class="s">regular wire</text>
+ <path class="w dash" id="w_ret" d="M14 218 H6 V46"/><text x="9" y="190" class="n" transform="rotate(-90 9 190)">return: not in docs</text>
+ <!-- oven -->
+ <rect class="bx" x="14" y="262" width="340" height="190" rx="8" style="fill:#fbfbfc"/><text x="22" y="278">Oven</text>
+ <path class="w" id="w_mg1" d="M40 236 V300"/><path class="w" id="w_mg2" d="M150 236 V300"/>
+ <text x="46" y="252" class="s">12 AWG MG wire, 450 °C</text>
+ <rect class="bx" id="b_ins1" x="32" y="286" width="16" height="12" rx="2"/><rect class="bx" id="b_ins2" x="142" y="286" width="16" height="12" rx="2"/>
+ <text x="56" y="295" class="s">Skutt insulators in 04 Ø11.5</text>
+ <rect class="bx" id="b_cr1" x="35" y="306" width="10" height="16" rx="2"/><rect class="bx" id="b_cr2" x="145" y="306" width="10" height="16" rx="2"/>
+ <path class="w" id="w_cr1" d="M40 300 V306 M40 322 V328"/><path class="w" id="w_cr2" d="M150 300 V306 M150 322 V328"/>
+ <text x="56" y="318" class="s">nickel crimps, 03-04 chamber</text>
+ <path class="w" id="w_lead1" d="M40 328 V384"/><path class="w" id="w_lead2" d="M150 328 V384"/>
+ <g class="beads" fill="#fff" stroke="#8a9099" stroke-width="1"><circle cx="40" cy="340" r="3"/><circle cx="40" cy="350" r="3"/><circle cx="40" cy="360" r="3"/><circle cx="150" cy="340" r="3"/><circle cx="150" cy="350" r="3"/><circle cx="150" cy="360" r="3"/></g>
+ <text x="56" y="346" class="s">doubled kanthal lead + beads,</text><text x="56" y="357" class="s">through 03 Ø10 (145°, 173°)</text>
+ <rect class="bx" id="b_core" x="26" y="378" width="290" height="62" rx="6" style="fill:#f4efe2"/><text x="190" y="394">C1 ceramic core</text>
+ <path class="w" id="w_coil" d="M40 384 L40 400 L52 426 L64 400 L76 426 L88 400 L100 426 L112 400 L124 426 L136 400 L150 426 L150 384"/>
+ <text x="58" y="436" class="s">kanthal coil in the grooves</text>
+ <circle id="b_tc" cx="290" cy="416" r="5" fill="#8a6d4a"/><text x="236" y="432" class="s">temp hole Ø6.4</text>
+ <path class="w" id="w_tc" d="M290 411 V306 H252 V168"/><text x="256" y="300" class="s">K-type thermocouple</text><text x="256" y="311" class="s">03 Ø6.4 + 04 at 315°</text>
+ <rect class="bx dash" id="b_tf" x="262" y="226" width="92" height="30" rx="4"/><text x="268" y="239">Thermal fuse</text><text x="268" y="251" class="s">~930 °F, on oven body</text>
+ <path class="w dash" id="w_tf" d="M308 226 V200 H330 V168"/><text x="270" y="214" class="n">spot + circuit:</text><text x="270" y="194" class="n">not in docs</text>
+ <text x="14" y="470" class="n">Earth / ground: not specified in the docs.</text>
+ <text x="14" y="482" class="s">orange = connecting now · dark = connected · dashed = the docs don't say</text>
+</svg>
+<div class="note">Drawn from Controller_Setup_Guide.md (wiring order, controller parts) and Wiring/Heater_Leads.md (leads, joint, insulators, block). Anything those docs don't say is dashed and labeled, not guessed.</div>
+</div>
+<div id="parts" class="card hide"></div>
+</main>
+<script>
+const PL=[
+ ['Metal parts (FAB_PACKAGE_2026-11-28, made by Alice\'s shop, 24 weld nuts welded in)',[
+  ['01','Inner Wall Tube, 7 weld nuts',''],['02','Outer Perforated Tube',''],['03','Support Ring, 5 weld nuts; lead holes Ø10 at 145°/173°, TC hole Ø6.4 at 315°',''],
+  ['04','Bottom Cap; lead holes Ø11.5 at r 49 (Skutt insulators), TC hole at 315°',''],['05','One-Piece Top Cap',''],['06','Lid Inner Tube, 5 weld nuts',''],['07','Lid Outer Perforated Tube',''],
+  ['08','Lid Top Disk',''],['09','Lid Ceramic Holder, 7 weld nuts',''],['10','Lid Handle',''],['H1','Hinge Body Leaf',''],['H2','Hinge Lid Leaf',''],['H3','Hinge Pin','']]],
+ ['Ceramics we supply (PRINT_SET_2026-11-28 / PARTS_LIST.md)',[
+  ['C1','Ceramic heater core Ø92.5 / Ø81.5, 90.4 tall, coil grooves + Ø6.4 temp hole','c1'],['C2','Ceramic base disk Ø92.5 × 4.9',''],['C3','Ceramic lid disk',''],
+  ['C5 ×5','Ceramic spacer rings (bottom ring C5B 12.7 mm, others 10 mm)',''],['C6 ×3','Ceramic feet, 25 tall','']]],
+ ['Hardware (PARTS_LIST.md)',[
+  ['×29','M6 bolts, A2 stainless (25 ring + 2 × M6x16 H1 + 2 × M6x18 H2)',''],['×24','M6 projection weld nuts, DIN 929, A2 (in 01, 03, 06, 09)',''],
+  ['×5','Loose M6 hex nuts, ISO 4032, A2, no washers (01 bottom row)',''],['×3','Leg screws M5 x 40, ISO 4762, A2',''],['×2','M4 screws, handle','']]],
+ ['Heater and leads (Wiring/Heater_Leads.md)',[
+  ['Coil','Kanthal coil in the C1 grooves (wire gauge not in the docs)','kan'],['×2','Doubled cold lead: the same kanthal folded in half + twisted, last ~70 mm','lead'],
+  ['10-12/lead','Tapered porcelain beads, 3 mm bore, 8 mm wide, 7 mm long (uxcell B07WLWXHWS)','bead'],
+  ['×2','Nickel-plated crimp: Skutt element connector, or Crimp Supply 12-10 AWG high-temp butt splice','crimp'],
+  ['MG','12 AWG MG high-temp wire, 450 °C (Supco or Nassau)','mg'],['×2','Skutt porcelain insulator ELPINS (body Ø11.2, lip Ø22.1), in 04','ins'],
+  ['×2','Stainless P-clip, strain relief on the MG wire past the joint (mount point not in the docs)','clip'],
+  ['Block','Steatite terminal block, stainless hardware (Tempco EHD-108-101)','blk']]],
+ ['Controller box (Controller_Setup_Guide.md)',[
+  ['PID','REX-C100, K-type input, SSR output','rex'],['Timer','DH48S-2Z timer relay, 6-hour auto-shutoff','tim'],['SSR','Solid state relay 40 A','ssr'],
+  ['Switch','On/Off switch, master power','sw'],['Fuse','Inline fuse, surge protection','fuse'],['T-fuse','Thermal fuse ~930°F, on the oven body','tf'],
+  ['TC','K-type thermocouple','tc'],['Mains','Wall power 120 V AC','wall'],['Box','Controller box enclosure: drawn as a concept, no CAD yet','box']]],
+];
+document.getElementById('parts').innerHTML=PL.map(([h,rows])=>`<h4>${h}</h4><table>${rows.map(([a,b,k])=>`<tr data-k="${k}"><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`).join('')+
+ '<h4 class="gap">Not in the docs yet (left out, not guessed)</h4><table><tr><td class="gap">gaps</td><td>Kanthal wire gauge and coil turns; thermocouple model/length; earth/ground; mains cord and plug; regular wire gauge to the SSR; SSR load supply and coil return path; inline fuse rating and place in the line; thermal fuse spot on the body and place in the circuit; controller enclosure. Insulation is held off for now (no pad, side or lid insulation, no fibre sleeve on the leads).</td></tr></table>';
+const STEPS=[{"n": 7, "t": "7. Bottom Cap 04, with the 2 Skutt insulators in its lead holes and the 3 ceramic feet already screwed on: set 01 + 02 + 03 into it.", "z": "底盖 04（2 个 Skutt 绝缘子已装进引线孔，3 个陶瓷脚已拧好）：把 01 + 02 + 03 放进去。", "w": ["b_ins1", "b_ins2"], "p": ["ins"]}, {"n": 9, "t": "9. Feed the 2 lead wires up through the insulators and 03's lead holes.", "z": "2 根引线从绝缘子穿上来，穿过 03 的引线孔。", "w": ["w_mg1", "w_mg2"], "p": ["mg"]}, {"n": 14, "t": "14. Heater core onto the base disk, glass slots lined up. Crimp its leads to the wires, push the crimps down through 03's lead holes.", "z": "加热芯放在底盘上，玻璃槽对齐。把加热芯引线和导线压接好，压接头从 03 的引线孔推下去。", "w": ["w_coil", "w_lead1", "w_lead2", "w_cr1", "w_cr2", "b_cr1", "b_cr2"], "p": ["c1", "kan", "lead", "bead", "crimp"]}, {"n": 32, "t": "32. Wiring, close up (tubes, rings and lid hidden): the C1 ceramic heater core with the kanthal coil wound in its grooves. The coil and both of its leads are one wire.", "z": "接线（近看，隐藏管子、垫环和盖子）：C1 陶瓷加热芯，康铝丝线圈绕在它的槽里。线圈和两根引线是同一根丝。", "w": ["w_coil", "b_core"], "p": ["c1", "kan"]}, {"n": 33, "t": "33. Each lead is the same kanthal folded in half and twisted (a doubled cold lead, so it runs cool), with 10-12 porcelain beads (3 mm bore, 8 mm wide) over the twist. The beaded leads pass straight through 03's Ø10 lead holes at 145° and 173°.", "z": "每根引线是同一根康铝丝对折后拧紧（双股冷端，不发烫），外面套 10-12 颗陶瓷珠（孔 3 mm，宽 8 mm）。带珠的引线直接穿过 03 在 145° 和 173° 的 Ø10 引线孔。", "w": ["w_lead1", "w_lead2"], "p": ["lead", "bead"]}, {"n": 34, "t": "34. The joint: a nickel-plated crimp (Skutt element connector or a 12-10 AWG high-temp butt splice), kanthal in one end, 12 AWG MG wire in the other. No screw. It sits in the 25 mm chamber between 03 and 04.", "z": "接头：镀镍压接管（Skutt 电热丝接头或 12-10 AWG 耐高温对接管），一头康铝丝，一头 12 AWG MG 高温线。没有螺丝。接头在 03 和 04 之间 25 mm 的空腔里。", "w": ["w_cr1", "w_cr2", "b_cr1", "b_cr2"], "p": ["crimp", "mg"]}, {"n": 35, "t": "35. Out through 04: each MG wire runs down through a Skutt porcelain insulator in a Ø11.5 hole in 04 (lip on the floor), a stainless P-clip takes the strain past the joint, and the wires run under the oven to the steatite terminal block in the controller box.", "z": "从 04 出来：每根 MG 线穿过 04 的 Ø11.5 孔里的 Skutt 陶瓷绝缘子（边缘在底板上），过了接头用不锈钢 P 型线卡受力，然后从炉子下面走到控制盒里的滑石瓷接线端子。", "w": ["w_mg1", "w_mg2", "b_ins1", "b_ins2", "b_blk"], "p": ["ins", "mg", "clip", "blk", "box"]}, {"n": 36, "t": "36. K-type thermocouple: into the core temp hole (Ø6.4 at 314.6°), down through 03's Ø6.4 hole and 04's hole at 315°, and under the oven to the REX-C100 thermocouple input.", "z": "K 型热电偶：插进加热芯测温孔（Ø6.4，314.6°），向下穿过 03 的 Ø6.4 孔和 04 在 315° 的孔，从炉子下面接到 REX-C100 的热电偶输入。", "w": ["w_tc", "b_tc"], "p": ["tc", "rex"]}, {"n": 37, "t": "37. In the controller box: from the steatite terminal block (Tempco EHD-108-101, stainless hardware), regular wire runs to the 40 A SSR, which switches the kanthal coil.", "z": "在控制盒里：从滑石瓷接线端子（Tempco EHD-108-101，不锈钢螺丝）用普通导线接到 40 A 固态继电器，由它开关康铝线圈。", "w": ["w_blk_ssr", "b_ssr", "w_ret"], "p": ["blk", "ssr"]}, {"n": 38, "t": "38. REX-C100 SSR output to the SSR's control input. The REX-C100 (K-type input, SSR output) reads the thermocouple and switches the SSR.", "z": "REX-C100 的 SSR 输出接到固态继电器的控制端。REX-C100（K 型输入，SSR 输出）读热电偶，控制固态继电器。", "w": ["w_rex_ssr", "b_rex"], "p": ["rex", "ssr"]}, {"n": 39, "t": "39. Power in, in the guide's order: wall power (120 V AC), On/Off switch, DH48S-2Z timer (6 h auto-shutoff), REX-C100 power. The inline fuse protects against surges; the guide doesn't say where in the line it sits.", "z": "电源，按指南的顺序：墙插 120 V 交流，开关，DH48S-2Z 定时器（6 小时自动断电），REX-C100 电源。保险丝防浪涌；指南没写它在线路的哪个位置。", "w": ["b_wall", "w_wall_fuse", "b_fuse", "w_fuse_sw", "b_sw", "w_sw_tim", "b_tim", "w_tim_rex", "w_ssr_sup"], "p": ["wall", "fuse", "sw", "tim", "rex"]}, {"n": 40, "t": "40. Thermal fuse (~930°F) on the oven body: it cuts power for good if the controller or SSR fails. The docs don't say where on the body or where in the circuit, so it is drawn dashed in the diagram only.", "z": "炉体上的温度保险丝（约 930°F）：控制器或固态继电器坏了时永久断电。文件没写装在炉体哪里、接在电路哪里，所以只在接线图里用虚线画。", "w": ["b_tf", "w_tf"], "p": ["tf"]}, {"n": 41, "t": "41. Wired. Switch on: the coil heats, the REX-C100 holds the set temperature (100-870°F, locked with LCK 0110), alarm AL1 kills the output at 900°F, and the timer cuts power at 6 hours.", "z": "接线完成。打开开关：线圈加热，REX-C100 保持设定温度（100-870°F，LCK 0110 锁定），900°F 时 AL1 报警切断输出，定时器 6 小时断电。", "w": ["*"], "p": []}];
+const ALLW=[...document.querySelectorAll('#sch .w, #sch .bx[id]')], sel=document.getElementById('sel'), stxt=document.getElementById('stxt');
+sel.innerHTML='<option value="0">All connections</option>'+STEPS.map(s=>`<option value="${s.n}">Step ${s.n}: ${s.t.replace(/^\d+\. /,'').slice(0,60)}…</option>`).join('');
+function show(n){ n=+n||0; sel.value=STEPS.some(s=>s.n===n)?n:0; const st=STEPS.find(s=>s.n===n);
+  const done=new Set(); STEPS.forEach(s=>{ if(!n||s.n<n) s.w.forEach(x=>done.add(x)); }); const now=new Set(st?st.w:[]), all=now.has('*');
+  ALLW.forEach(el=>{ el.classList.toggle('now',all||now.has(el.id)); el.classList.toggle('done',!all&&!now.has(el.id)&&done.has(el.id)); });
+  const pk=new Set(st?st.p:[]); document.querySelectorAll('#parts tr[data-k]').forEach(tr=>tr.classList.toggle('now',!!tr.dataset.k&&pk.has(tr.dataset.k)));
+  stxt.innerHTML=st?`${st.t}<span class="zh"><br><span style="color:#444">${st.z}</span></span>`:'';
+  document.getElementById('back').href='viewer-oven-wired.html'+(n?'#step='+n:''); }
+sel.onchange=()=>{ show(sel.value); history.replaceState(null,'',sel.value>0?'?step='+sel.value:location.pathname); };
+document.querySelectorAll('#top button[data-p]').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#top button[data-p]').forEach(x=>x.classList.toggle('on',x===b));
+  document.getElementById('sch').classList.toggle('hide',b.dataset.p!=='sch'); document.getElementById('parts').classList.toggle('hide',b.dataset.p!=='parts'); });
+const zhb=document.getElementById('zhb'); zhb.onclick=()=>zhb.classList.toggle('on',document.body.classList.toggle('zhon'));
+const q=new URLSearchParams(location.search).get('step')||(location.hash.match(/step=(\d+)/)||[])[1]; show(q||0);
+</script>
+</body></html>

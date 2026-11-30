@@ -11,6 +11,7 @@ body{background:#e8e8ec;font-family:-apple-system,"PingFang SC",sans-serif;color
 @media (max-width:700px){ #tabs{width:auto} #tabs a{flex:1;text-align:center;font-size:14px;padding:6px 4px} }
 #ctl{background:rgba(255,255,255,.9);padding:8px 12px;border-radius:10px;display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap;max-width:100%}
 #ctl b{font-size:16px} #ctl button{font-size:15px;padding:6px 14px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer;color:#16181d}
+#ctl a#wdl{font-size:15px;padding:6px 14px;border-radius:8px;border:1px solid #c0392b;background:#fff;color:#c0392b;text-decoration:none;font-weight:600}
 #ctl button.on{background:#1f5fb3;color:#fff;border-color:#1f5fb3}
 #main{flex:1;min-height:0;display:flex}
 #stage{position:relative;flex:1;min-width:0;min-height:0}
@@ -50,18 +51,27 @@ canvas{display:block;width:100%;height:100%}
 .zh{display:none} body.zhon .zh{display:inline}
 .hide{display:none!important}
 @media (max-width:700px){
-  #hdr{padding:6px 6px 4px} #ctl{padding:6px 8px;gap:6px} #ctl b{display:none} #ctl button{font-size:14px;padding:6px 10px}
-  #main{flex-direction:column} #stage{flex:none;height:54%} #side{width:auto;flex:1;border-left:0;border-top:1px solid #d5d7dc}
+  #hdr{padding:6px 6px 4px} #ctl{padding:6px 8px;gap:6px} #ctl b{display:none} #ctl button,#ctl a#wdl{font-size:14px;padding:6px 10px}
+  
   #step{top:40px;left:8px;right:8px;max-width:none;font-size:14px;padding:8px 10px;display:none} body.stepopen #step{display:block}
   #step small{font-size:12px} #chip{display:block}
   #key{display:none}
   .lbl{font-size:10px;padding:1px 5px}
 }
+
+/* phone (Matt 8:23 PM "I want full view nothings clicking my view on phone"): 3D fills the screen, one thin control strip, nothing over the oven */
+@media (max-width:500px){
+  #tabs,#again,#wireb,#cut,#zhb,#ppn{display:none!important}
+  #hdr{padding:4px 4px 3px} #ctl{padding:3px 4px;gap:4px;flex-wrap:nowrap;border-radius:8px;justify-content:space-between}
+  #ctl button,#ctl a#wdl{font-size:13px;padding:6px 8px;min-height:34px;flex:0 0 auto}
+  #chip{top:4px;left:4px;font-size:12px;padding:4px 9px}
+  #ppnote{bottom:8px!important;max-height:38%!important}
+}
 </style></head><body>
 <div id="wrap">
 <div id="hdr"><div id="tabs"><a class="on">Build animation</a><a href="viewer-oven.html#whole">Whole oven</a><a href="viewer-oven.html#base">Base</a><a href="viewer-oven.html#lid">Lid</a></div><div id="ctl">
   <b>THE OVEN BUILDS ITSELF, THEN GETS WIRED</b>
-  <button id="play">❚❚ Pause</button><button id="prev">◀ Back</button><button id="next">Next ▶</button><button id="again">↻ Restart</button><button id="wireb">Jump to wiring</button><button id="cut">Cut in half</button><button id="ppb" class="on">⚠ Pain points</button><button id="ppn">Next ⚠</button><button id="zhb">中文</button>
+  <button id="play">❚❚ Pause</button><button id="prev">◀ Back</button><button id="next">Next ▶</button><button id="again">↻ Restart</button><button id="wireb">Jump to wiring</button><a id="wdl" href="wiring-diagram.html" target="_blank" rel="noopener">Wiring diagram ↗</a><button id="cut">Cut in half</button><button id="ppb" class="on">⚠ Pain points</button><button id="ppn">Next ⚠</button><button id="zhb">中文</button>
 </div></div>
 <div id="main">
 <div id="stage">
@@ -71,55 +81,6 @@ canvas{display:block;width:100%;height:100%}
 <div id="bar"><i></i></div>
 <canvas id="c"></canvas>
 </div>
-<div id="side">
-  <div id="stabs"><button data-p="sch" class="on">Wiring diagram</button><button data-p="parts">Parts used</button></div>
-  <div id="pane">
-  <div id="sch">
-<svg viewBox="0 0 360 486" xmlns="http://www.w3.org/2000/svg">
- <!-- mains -->
- <rect class="bx" id="b_wall" x="6" y="8" width="88" height="38" rx="5"/><text x="14" y="24">Wall power</text><text x="14" y="38" class="s">120 V AC</text>
- <rect class="bx dash" id="b_fuse" x="112" y="14" width="62" height="26" rx="4"/><text x="120" y="31">Inline fuse</text>
- <rect class="bx" id="b_sw" x="190" y="14" width="62" height="26" rx="4"/><text x="200" y="31">On/Off</text>
- <rect class="bx" id="b_tim" x="270" y="8" width="84" height="38" rx="5"/><text x="278" y="24">DH48S-2Z</text><text x="278" y="38" class="s">timer, 6 h off</text>
- <path class="w dash" id="w_wall_fuse" d="M94 27 H112"/>
- <path class="w dash" id="w_fuse_sw" d="M174 27 H190"/>
- <path class="w" id="w_sw_tim" d="M252 27 H270"/>
- <path class="w" id="w_tim_rex" d="M312 46 V96"/>
- <!-- controller -->
- <rect class="bx" id="b_rex" x="196" y="96" width="158" height="72" rx="6"/><text x="206" y="113">REX-C100</text><text x="206" y="127" class="s">K-type input, SSR output</text>
- <text x="282" y="148" class="s">power</text><text x="206" y="148" class="s">SSR out</text><text x="238" y="162" class="s">TC in</text>
- <rect class="bx" id="b_ssr" x="14" y="108" width="112" height="48" rx="6"/><text x="24" y="126">SSR 40 A</text><text x="24" y="140" class="s">switches the coil</text>
- <path class="w" id="w_rex_ssr" d="M196 138 H126"/>
- <path class="w dash" id="w_ssr_sup" d="M40 46 V108"/><text x="44" y="80" class="n">load supply:</text><text x="44" y="91" class="n">not in docs</text>
- <rect class="bx" id="b_blk" x="14" y="200" width="150" height="36" rx="5"/><text x="22" y="215">Steatite terminal block</text><text x="22" y="229" class="s">Tempco EHD-108-101, stainless</text>
- <path class="w" id="w_blk_ssr" d="M70 156 V200"/><text x="76" y="182" class="s">regular wire</text>
- <path class="w dash" id="w_ret" d="M14 218 H6 V46"/><text x="9" y="190" class="n" transform="rotate(-90 9 190)">return: not in docs</text>
- <!-- oven -->
- <rect class="bx" x="14" y="262" width="340" height="190" rx="8" style="fill:#fbfbfc"/><text x="22" y="278">Oven</text>
- <path class="w" id="w_mg1" d="M40 236 V300"/><path class="w" id="w_mg2" d="M150 236 V300"/>
- <text x="46" y="252" class="s">12 AWG MG wire, 450 °C</text>
- <rect class="bx" id="b_ins1" x="32" y="286" width="16" height="12" rx="2"/><rect class="bx" id="b_ins2" x="142" y="286" width="16" height="12" rx="2"/>
- <text x="56" y="295" class="s">Skutt insulators in 04 Ø11.5</text>
- <rect class="bx" id="b_cr1" x="35" y="306" width="10" height="16" rx="2"/><rect class="bx" id="b_cr2" x="145" y="306" width="10" height="16" rx="2"/>
- <path class="w" id="w_cr1" d="M40 300 V306 M40 322 V328"/><path class="w" id="w_cr2" d="M150 300 V306 M150 322 V328"/>
- <text x="56" y="318" class="s">nickel crimps, 03-04 chamber</text>
- <path class="w" id="w_lead1" d="M40 328 V384"/><path class="w" id="w_lead2" d="M150 328 V384"/>
- <g class="beads" fill="#fff" stroke="#8a9099" stroke-width="1"><circle cx="40" cy="340" r="3"/><circle cx="40" cy="350" r="3"/><circle cx="40" cy="360" r="3"/><circle cx="150" cy="340" r="3"/><circle cx="150" cy="350" r="3"/><circle cx="150" cy="360" r="3"/></g>
- <text x="56" y="346" class="s">doubled kanthal lead + beads,</text><text x="56" y="357" class="s">through 03 Ø10 (145°, 173°)</text>
- <rect class="bx" id="b_core" x="26" y="378" width="290" height="62" rx="6" style="fill:#f4efe2"/><text x="190" y="394">C1 ceramic core</text>
- <path class="w" id="w_coil" d="M40 384 L40 400 L52 426 L64 400 L76 426 L88 400 L100 426 L112 400 L124 426 L136 400 L150 426 L150 384"/>
- <text x="58" y="436" class="s">kanthal coil in the grooves</text>
- <circle id="b_tc" cx="290" cy="416" r="5" fill="#8a6d4a"/><text x="236" y="432" class="s">temp hole Ø6.4</text>
- <path class="w" id="w_tc" d="M290 411 V306 H252 V168"/><text x="256" y="300" class="s">K-type thermocouple</text><text x="256" y="311" class="s">03 Ø6.4 + 04 at 315°</text>
- <rect class="bx dash" id="b_tf" x="262" y="226" width="92" height="30" rx="4"/><text x="268" y="239">Thermal fuse</text><text x="268" y="251" class="s">~930 °F, on oven body</text>
- <path class="w dash" id="w_tf" d="M308 226 V200 H330 V168"/><text x="270" y="214" class="n">spot + circuit:</text><text x="270" y="194" class="n">not in docs</text>
- <text x="14" y="470" class="n">Earth / ground: not specified in the docs.</text>
- <text x="14" y="482" class="s">orange = connecting now · dark = connected · dashed = the docs don't say</text>
-</svg>
-  <div class="note">Drawn from Controller_Setup_Guide.md (wiring order, controller parts) and Wiring/Heater_Leads.md (leads, joint, insulators, block). Anything those docs don't say is dashed and labeled, not guessed.</div>
-  </div>
-  <div id="parts" class="hide"></div>
-  </div>
 </div>
 </div>
 </div>
@@ -221,8 +182,7 @@ const PL=[
   ['Switch','On/Off switch, master power','sw'],['Fuse','Inline fuse, surge protection','fuse'],['T-fuse','Thermal fuse ~930°F, on the oven body','tf'],
   ['TC','K-type thermocouple','tc'],['Mains','Wall power 120 V AC','wall'],['Box','Controller box enclosure: drawn as a concept, no CAD yet','box']]],
 ];
-document.getElementById('parts').innerHTML=PL.map(([h,rows])=>`<h4>${h}</h4><table>${rows.map(([a,b,k])=>`<tr data-k="${k}"><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`).join('')+
- '<h4 class="gap">Not in the docs yet (left out, not guessed)</h4><table><tr><td class="gap">gaps</td><td>Kanthal wire gauge and coil turns; thermocouple model/length; earth/ground; mains cord and plug; regular wire gauge to the SSR; SSR load supply and coil return path; inline fuse rating and place in the line; thermal fuse spot on the body and place in the circuit; controller enclosure. Insulation is held off for now (no pad, side or lid insulation, no fibre sleeve on the leads).</td></tr></table>';
+// the parts list and wiring diagram live on wiring-diagram.html (Matt 8:20 PM)
 const DUR=3.6, ANIM=1.5, LIFT=150, OPEN=110;
 const SD=STEPS.map(s=>s.d||DUR), ST=[]; { let a=0; SD.forEach(d=>{ ST.push(a); a+=d; }); }
 const TOTAL=ST[ST.length-1]+SD[SD.length-1]+2.5, NREAL=STEPS.length;
@@ -403,7 +363,7 @@ const wDone=n=>{ const s=new Set(); for(let k=0;k<=n;k++) (STEPS[k].w||[]).forEa
 function setSchematic(n){ const now=new Set(STEPS[n].w||[]), all=now.has('*'), done=wDone(n-1);
   ALLW.forEach(el=>{ const id=el.id; el.classList.toggle('now',all||now.has(id)); el.classList.toggle('done',!all&&!now.has(id)&&done.has(id)); });
   const pk=new Set(STEPS[n].p||[]); document.querySelectorAll('#parts tr[data-k]').forEach(tr=>tr.classList.toggle('now',!!tr.dataset.k&&pk.has(tr.dataset.k)));
-  stepEl.classList.toggle('wire',!!STEPS[n].wire); }
+  stepEl.classList.toggle('wire',!!STEPS[n].wire); const wl=document.getElementById('wdl'); if(wl) wl.href='wiring-diagram.html?step='+(n+1); }
 function buildState(t){
   const n=stepAt(t), u=t-ST[n], e=ease(u/ANIM), s=STEPS[n], hs=s.hard, zm=!!(hs||s.close), vw=s.v&&VIEWS[s.v];
   const ck=cutOn?(vw&&vw.clip||s.cv||'build'):(vw?(vw.clip||null):(zm?(s.cv||'build'):null)); if(ck!==clipKey) setClip(ck);
@@ -445,7 +405,11 @@ function buildState(t){
     else { const a=-2.08+0.45*Math.min(1,t/ST[IW]), el=0.36, r=camDist;
       cam.position.set(BCT.x+r*Math.cos(a)*Math.cos(el),BCT.y+r*Math.sin(a)*Math.cos(el),BCT.z+r*Math.sin(el)); ctl.target.copy(BCT); } }
   if(hs&&HP) HP.apply(hs,u); }
-function setPlaying(p){ playing=p; playb.textContent=playing?'❚❚ Pause':'▶ Play'; }
+function setPlaying(p){ playing=p; playb.textContent=playing?(innerWidth<=500?'❚❚':'❚❚ Pause'):'▶ Play'; }
+// phone: short labels so the strip is one thin row
+const PH=()=>innerWidth<=500;
+function shortLabels(){ if(!PH()) return; $('prev').textContent='◀'; $('next').textContent='▶'; $('ppb').textContent='⚠'; $('wdl').textContent='Wiring ↗'; playb.textContent=playing?'❚❚':'▶ Play'; }
+
 playb.onclick=()=>{ if(!playing&&t>=TOTAL) t=0; setPlaying(!playing); };
 $('next').onclick=()=>{ t=ST[Math.min(STEPS.length-1,stepAt(t)+1)]; userCam=false; };
 $('prev').onclick=()=>{ t=ST[Math.max(0,stepAt(t)-1)]; userCam=false; };
@@ -467,7 +431,8 @@ if(H.includes('wiring')) t=ST[IW];
 if(H.includes('hard')){ t=ST[STEPS.findIndex(s=>s.hard==='slide')]+1.4; setPlaying(false); }
 if(H.includes('paused')) setPlaying(false);
 if(H.includes('cut')) cutb.onclick();
-if(H.includes('pain')) PP.next();
+if(H.includes('pain')){ PP.next(); if(PH()) setTimeout(()=>PP.close(),120); }   // phone: icons only, the note opens on tap
+shortLabels();
 buildState(t);
 window.__oven={get t(){return t;},set t(v){t=v;},ST,setPlaying,TOTAL,cam,ctl,go:n=>{ t=ST[n-1]+Math.min(2.4,SD[n-1]-0.2); userCam=false; setPlaying(false); }};
 let tPrev=performance.now();

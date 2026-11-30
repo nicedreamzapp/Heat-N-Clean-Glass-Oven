@@ -268,6 +268,7 @@ viewer-*.html                   -- interactive 3D viewers (GitHub Pages)
   viewer-lid-full.html          -- lid, every part, cut in half
   viewer-lid-assembly.html      -- lid, step-by-step build
   viewer-lid-holder.html        -- lid ceramic holder + ceramic lid disk on the core
+  wiring-diagram.html           -- wiring diagram + parts used (from Controller_Setup_Guide.md + Wiring/Heater_Leads.md), ?step=N lights a build step
   viewer-parts-sheet.html       -- the letter-size parts sheet (Oven_All_Parts_2026-11-28.png)
 change-sheets-2026-11-12.html   -- what changed on 2026-11-12, one sheet per changed part, EN + 中文
 viewer-full/ · viewer-lid-full/ -- the meshes the viewers load
