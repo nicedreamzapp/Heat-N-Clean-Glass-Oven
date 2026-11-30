@@ -4,9 +4,9 @@ from build123d import *
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"; TAG="2026-11-28"; P=R+f"FAB_PACKAGE_{TAG}/STEP/"
 rows=[("01","Inner Wall Tube","内壁管","0.8 mm 304/430 SS","ID 121.7 / OD 123.3, h 125.36, 4 glass slots 13.3, 17 M6 holes (5 per ring at 41.5 + n × 72° + 2 hinge at 286.5/298.5°); WELDMENT: 7 M6 weld nuts welded inside (top 5, hinge 2); the bottom 5 holes are bare (loose nuts, since 11-28 later)"),
 ("02","Outer Perforated Tube","外冲孔管","1.2 mm 304 SS","ID 129.3 / OD 131.7 (air gap 3.0), h 125.36, Ø4 @ 6 mm perforation (68 per row), 4 slots 10.5, 17 M6 holes (15 + 2 hinge)"),
-("03","Support Ring","支撑环","0.8 mm 304/430 SS","OD 121.3, raised ceramic seat r 36.25-47.25, 5 M6 in the bolt wall; WELDMENT: 5 M6 weld nuts welded inside the bolt wall; no leg holes (since 11-20); heater lead holes Ø10 at 145/173°, TC hole Ø6.4 at 315°, all r 53.5"),
+("03","Support Ring","支撑环","0.8 mm 304/430 SS","OD 121.3, raised ceramic seat r 36.25-47.25, 5 M6 in the bolt wall; WELDMENT: 5 M6 weld nuts welded inside the bolt wall; no leg holes; heater lead holes Ø10 at 145/173°, TC hole Ø6.4 at 315°, all r 53.5"),
 ("04","Bottom Cap","底盖","1.2 mm 304 SS","OD 134.7, skirt 17.2, 5 M6, 3 leg holes Ø5.5 on Ø108, heater lead holes Ø11.5 at r 49 (145/173°, Skutt insulators), TC hole r 53.5 (315°)"),
-("05","One-Piece Top Cap","一体顶盖","1.2 mm 304 SS","ring OD 134.5, outer skirt (lip) back since 11-16, 5 bolt tabs + hinge pad (28 wide at 292.5°, 2 M6), 4 grooves, 48 vents Ø3.0 on Ø126.3"),
+("05","One-Piece Top Cap","一体顶盖","1.2 mm 304 SS","ring OD 134.5, outer skirt (lip), 5 bolt tabs + hinge pad (28 wide at 292.5°, 2 M6), 4 grooves, 48 vents Ø3.0 on Ø126.3"),
 ("06","Lid Inner Tube","盖子内管","0.8 mm 304/430 SS","ID 121.7 / OD 123.3, h 34.2, 12 M6 holes (10 + 2 hinge); WELDMENT: 5 M6 weld nuts welded inside (upper lid ring)"),
 ("07","Lid Outer Perforated Tube","盖子外冲孔管","1.2 mm 304 SS","ID 129.3 / OD 131.7, h 34.2, Ø4 @ 6 mm perforation, 12 M6 holes (10 + 2 hinge)"),
 ("08","Lid Top Disk","盖子顶盘","1.2 mm 304 SS","OD 134.7, skirt 14.2, 5 M6, 2 handle holes Ø4.5"),
@@ -15,10 +15,10 @@ rows=[("01","Inner Wall Tube","内壁管","0.8 mm 304/430 SS","ID 121.7 / OD 123
 ("H1","Hinge Body Leaf","合页本体页","304 SS","at 292.5° on the 05 hinge pad, 28 wide, 2 radial M6 (286.5/298.5°) with Ø13 spot faces, 2 outer knuckles Ø12"),
 ("H2","Hinge Lid Leaf","合页盖子页","304 SS","middle knuckle Ø12 + 2 side wings, 2 radial M6 (274.1/310.9°) into the 09 weld nuts"),
 ("H3","Hinge Pin","合页销","Ø6 304 SS rod","29 long + Ø10 x 1.5 head; H1 holes Ø6.1, H2 Ø6.4"),
-("14","Steel Tray","钢托盘","3 mm steel","3 leg holes Ø5.5 (M5) on Ø108 at 5.5/125.5/245.5° (even 120°); 1.2 lower than before, so the 25 mm feet meet the 04 floor exactly")]
+("14","Steel Tray","钢托盘","3 mm steel","3 leg holes Ø5.5 (M5) on Ø108 at 5.5/125.5/245.5° (even 120°), the 25 mm feet meet the 04 floor exactly")]
 out=[f"# Parts list ({TAG})","",f"Generated from `FAB_PACKAGE_{TAG}` (the only current machining files, see [CURRENT.md](CURRENT.md)) by `Scripts/make_parts_list.py`. Sizes in mm; overall size and volume measured from each STEP file.","",
-"2026-11-28: every M6 bolt except 01's bottom row threads into a stainless M6 projection weld nut (DIN 929, A2) that Alice's shop welds inside its part: 24 total (01 ×7, 03 ×5, 06 ×5, 09 ×7); the parts ship separate and are assembled in the US. 01's bottom 5 bolts take 5 loose M6 nuts (ISO 4032, A2), no washers, held from above through 03's Ø72.5 hole; 03 slides up into 01 from the open bottom. The real hinge H1/H2/H3 replaces placeholders 11/13 and is centred at 292.5° on its own 2 bolts per leaf. Build plan: [FAB_PACKAGE_2026-11-28/BUILD_PLAN.md](FAB_PACKAGE_2026-11-28/BUILD_PLAN.md).","",
-"2026-11-12: the top cap ring (ceramic OD to the 05 cap edge) is 20.0 mm (was 28.4) for the smallest glass slurper: insulation 14.6, air gap 3.0, 05 edge 0.4 past the outer tube. Heights as R2: the real ceramic stack (core 90.4 + base plate 4.9 = 95.3) ends flush with the 05 cap top. Later the same day: 5 bolts per ring (was 6), 72° apart between the 4 glass slots (41.5/113.5/185.5/257.5/329.5°); hinge on the 257.5° lid bolt; heater lead holes 160/170°; legs back to even 120° at 5.5/125.5/245.5° with M5 leg screws (Ø5.5 holes); tray 1.2 lower so the 25 mm feet meet the 04 floor exactly.","",
+"Every M6 bolt except 01's bottom row threads into a stainless M6 projection weld nut (DIN 929, A2) that Alice's shop welds inside its part: 24 total (01 ×7, 03 ×5, 06 ×5, 09 ×7); the parts ship separate and are assembled in the US. 01's bottom 5 bolts take 5 loose M6 nuts (ISO 4032, A2), no washers, held from above through 03's Ø72.5 hole; 03 slides up into 01 from the open bottom. The real hinge H1/H2/H3 replaces placeholders 11/13 and is centred at 292.5° on its own 2 bolts per leaf. Build plan: [FAB_PACKAGE_2026-11-28/BUILD_PLAN.md](FAB_PACKAGE_2026-11-28/BUILD_PLAN.md).","",
+"The top cap ring (ceramic OD to the 05 cap edge) is 20.0 mm so the smallest glass slurper fits: insulation 14.6, air gap 3.0, 05 edge 0.4 past the outer tube. The real ceramic stack (core 90.4 + base plate 4.9 = 95.3) ends flush with the 05 cap top. 5 M6 bolts per ring at 41.5/113.5/185.5/257.5/329.5°, between the 4 glass slots; hinge centred at 292.5°; 3 legs 120° apart at 5.5/125.5/245.5° with M5 leg screws.","",
 "| # | Part | 零件 | Material | Key sizes | Overall (x × y × z) | Volume cm³ |","|---|---|---|---|---|---|---|"]
 for no,en,zh,mat,key in rows:
     fn=[f for f in os.listdir(P) if f.startswith(no+"_")][0]; s=import_step(P+fn); bb=s.bounding_box()
@@ -27,7 +27,7 @@ out+=["","We supply (not in the machining package):","","| Item | Qty | Size |",
 "| Ceramic heater core | 1 | Ø92.5 / Ø81.5, 90.4 tall (measured), 4 glass slots 10.5 |",
 "| Ceramic base disk | 1 | Ø92.5, 4.9 thick (core + base = 95.3, measured) |",
 "| Ceramic lid disk | 1 | Ø92.5 with raised centre |",
-"| Ceramic spacer rings | 5 | ID 124.1 / OD 129.3 (wall 2.6); 10 mm tall except the bottom ring, 12.7 mm (z -31.7..-19.0, stands on the 04 floor with its holes on the -24 bolt line, 2026-11-28); 5 Ø6.6 holes each, the top and the lower lid ring +2 hinge holes |",
+"| Ceramic spacer rings | 5 | ID 124.1 / OD 129.3 (wall 2.6); 10 mm tall except the bottom ring, 12.7 mm (z -31.7..-19.0, stands on the 04 floor with its holes on the -24 bolt line); 5 Ø6.6 holes each, the top and the lower lid ring +2 hinge holes |",
 "| Ceramic feet | 3 | Ø28 base / Ø20 post, 25 tall, Ø5.5 hole; on Ø108 leg circle at 5.5/125.5/245.5° (120° apart) |",
 "| M6 bolts, A2 stainless | 29 | 25 ring bolts (5 per ring × 5 rings, 41.5° + n × 72°) + hinge: 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 24 thread into weld nuts, the 5 bottom bolts of 01 take loose nuts (next row) |",
 "| M6 projection weld nuts, DIN 929, A2 stainless | 24 | welded by Alice's shop inside 01 (7), 03 (5), 06 (5), 09 (7); part of those parts in the files |",
