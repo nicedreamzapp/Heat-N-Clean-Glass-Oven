@@ -94,6 +94,8 @@ WIRE = [(G["leads"][0], LEAD_R03), (G["leads"][1], LEAD_R03), (315.0, 3.2)]   # 
 R_WIRE = G["wire_r"]                      # inside 03's bolt wall (r 58 until 2026-11-12, then 53.5: 03's bolt wall moved to 59.85)
 # 2026-11-20: in 04 the two lead holes are Ø11.5 at r 49 for Skutt porcelain kiln insulators (lip on the floor, body down)
 WIRE04 = [(a, R_WIRE, r) for a, r in WIRE] if GEN == "R2" else [(a, HP.lead_hole_r04, HP.lead_hole_d / 2) if r == LEAD_R03 else (a, R_WIRE, r) for a, r in WIRE]
+if GEN == "2026-11-28":   # 2026-12-01: 04 insulator holes on their own angles/radius for lip room (see hnc_params)
+    WIRE04 = [(a4, HP.lead_hole_r04_new, HP.lead_hole_d / 2) for a4 in HP.lead_hole_angles04] + [w for w in WIRE04 if w[2] != HP.lead_hole_d / 2]
 # 2026-09-30 audit: leg screws at r 65.85 put the M6 head's flats right on 01's inside face (70.85) and its corners
 # 0.8 mm into the wall; moved in to r 64.0 (corners at 69.8, 1 mm clear) in 03, 04 and the tray.
 # 2026-11-08: moved in with the tube, r 60.0 (corners 65.8, same clearance to 03's bolt wall).
@@ -495,7 +497,7 @@ NB.export(os.path.join(ROOT, "viewer-full", "nuts_bot.glb"))
 # and the bottom bolt tips at r 53), notched Ø23.5 round the 2 Skutt insulator lips (Ø22.1 at r 49, 145 / 173 deg), cut in
 # 2 halves along 69 / 249 deg (between the leads and clear of every bolt) so each half rolls up and passes 03's Ø72.5 hole.
 _pad = Pos(0, 0, -31.5) * Cylinder(48.0, 12.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
-_pad = cut_all(_pad, [vhole(a, HP.lead_hole_r04, 11.75, -40, -10) for a in HP.lead_hole_angles])
+_pad = cut_all(_pad, [vhole(a, HP.lead_hole_r04_new, 11.75, -40, -10) for a in HP.lead_hole_angles04])
 _cutter = Rot(0, 0, 69.0) * Box(200.0, 1.0, 100.0)
 _tmp = os.path.join(OUT, "_pad.stl"); export_stl(solid(_pad - _cutter), _tmp); trimesh.load(_tmp).export(os.path.join(ROOT, "viewer-full", "pad.glb")); os.remove(_tmp)
 # ceramic spacer rings between the tubes (we supply them; not in the machining package): rebuilt at the new size,

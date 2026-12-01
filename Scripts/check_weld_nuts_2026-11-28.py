@@ -79,11 +79,14 @@ for k, ns in allnuts.items():
 def vcyl(a, r, rad, z0, z1):
     return Pos(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), z0) * Cylinder(rad, z1 - z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
 leads03 = Compound(children=[vcyl(a, 53.5, 5.0, -6.3, 4.46) for a in HP.lead_hole_angles])
-lips = Compound(children=[vcyl(a, 49.0, 11.05, -31.7, -28.7) for a in HP.lead_hole_angles])
-lead_col = Compound(children=[vcyl(a, 49.0 + (53.5 - 49.0) * 0.5, 4.0, -28.7, -6.3) for a in HP.lead_hole_angles])
+lips = Compound(children=[vcyl(a, HP.lead_hole_r04_new, 11.15, -31.7, -28.7) for a in HP.lead_hole_angles04])
+lead_col = Compound(children=[vcyl(a, 53.5, 4.0, -28.7, -6.3) for a in HP.lead_hole_angles] + [vcyl(a, HP.lead_hole_r04_new, 4.0, -28.7, -6.3) for a in HP.lead_hole_angles04])   # 2026-12-01: crimp path ends (03 hole, 04 insulator)
+_l = [vcyl(a, HP.lead_hole_r04_new, 11.15, -31.7, -28.7) for a in HP.lead_hole_angles04]
+say_lip_lip = _l[0].distance_to(_l[1])
 say(f"  heater leads: seat nuts to the 03 lead-hole column (Ø10 up to the base disk) {Compound(children=allnuts['03 seat']).distance_to(leads03):.2f}; "
     f"bottom nuts to the Skutt lips {Compound(children=allnuts['01 bottom LOOSE']).distance_to(lips):.2f}, to the Ø8 crimp path in the 03-04 chamber {Compound(children=allnuts['01 bottom LOOSE']).distance_to(lead_col):.2f}")
 legheads = Compound(children=[vcyl(a, 54.0, 4.25, -31.7, -26.7) for a in HP.leg_angles])
+say(f"  Skutt insulators (lip Ø22.3 measured 2026-12-01, 04 holes Ø12 at r {HP.lead_hole_r04_new} / {HP.lead_hole_angles04}): lip to lip {say_lip_lip:.2f}, lips to leg screw heads {legheads.distance_to(lips):.2f}")
 say(f"  bottom nuts to the M5 leg screw heads {Compound(children=allnuts['01 bottom LOOSE']).distance_to(legheads):.2f}")
 # 4. assembly: can each part slide into place past the nuts already welded on
 say("4. slide-in checks:")
@@ -117,7 +120,7 @@ for a in B:
         f"to 03 {c.distance_to(P['03_Support_Ring']):.2f}, to 04 {c.distance_to(P['04_Bottom_Cap']):.2f}")
 # bottom insulation pad: 12.7 blanket, Ø96 on the 04 floor, notched Ø23.5 at the Skutt lips, 2 halves
 pad = Pos(0, 0, -31.7) * Cylinder(48.0, 12.7, align=(Align.CENTER, Align.CENTER, Align.MIN))
-for a_ in HP.lead_hole_angles: pad = pad - vcyl(a_, 49.0, 11.75, -40, -10)
+for a_ in HP.lead_hole_angles04: pad = pad - vcyl(a_, HP.lead_hole_r04_new, 11.75, -40, -10)
 say(f"  pad Ø96 x 12.7 on the floor: to the loose nuts {Compound(children=allnuts['01 bottom LOOSE']).distance_to(pad):.2f}, to the leg screw heads {legheads.distance_to(pad):.2f}, "
     f"to the Skutt lips {lips.distance_to(pad):.2f}, pad top z -19.0 to 03 plate {-6.3 + 19.0:.2f} (room for the Ø8 crimps); "
     f"a half is 96 x 48: will not pass the Ø72.5 hole flat if rigid, a rolled half of blanket (Ø~28 x 48) does")

@@ -8,7 +8,8 @@ package: FAB_PACKAGE_2026-11-28
   09 lower lid  core 9.16  base disk 93.80  lid disk 8.65  spacers 1.87
   06 upper lid  core 24.23  base disk 113.04  lid disk 18.88  spacers 0.95
   01 bottom LOOSE core 24.56  base disk 20.12  lid disk 113.48  spacers 0.99
-  heater leads: seat nuts to the 03 lead-hole column (Ø10 up to the base disk) 2.10; bottom nuts to the Skutt lips 0.42, to the Ø8 crimp path in the 03-04 chamber 4.29
+  heater leads: seat nuts to the 03 lead-hole column (Ø10 up to the base disk) 2.10; bottom nuts to the Skutt lips 4.56, to the Ø8 crimp path in the 03-04 chamber 3.41
+  Skutt insulators (lip Ø22.3 measured 2026-12-01, 04 holes Ø12 at r 40.0 / (143.0, 182.5)): lip to lip 4.73, lips to leg screw heads 4.50
   bottom nuts to the M5 leg screw heads 2.59
 4. slide-in checks:
   03 support ring OD r 60.65 vs 01's top + hinge weld nuts (inner face r 55.90, z 55.9..67.4): from the top BLOCKED, 4.75 mm radial overlap; UP from 01's open bottom (bottom row bare) it passes, its top (z 8.50) stops at the seat 47.39 below the top nuts, radial clear to 01 0.20
@@ -20,12 +21,12 @@ package: FAB_PACKAGE_2026-11-28
   room under 03: 04 floor (z -31.7) to 03 plate underside (z -6.3) 25.40, to the raised middle underside (z -1.24) 30.46; nut corner to floor 1.93
   bottom bolt tip r 53.00 vs the nut face r 55.65: tip 2.65 mm past the nut (full 5.2 thread engagement)
   straight tool from the far rim of 01 (z 93.66) to a nut: 163 mm long, 46 deg down, crosses 03's hole at r 33.7 (edge 36.25) and passes the riser line r 47.25 at z -15.3 (plate underside -6.3): clear. A2 nuts are not magnetic enough for a magnet holder: fingertip, bent-nose pliers or a nut-gripping pick-up
-   41.5: to Skutt lips 68.47, to the lead column 77.13, to leg screw heads 25.04, to 03 11.93, to 04 1.93
-  113.5: to Skutt lips 13.91, to the lead column 20.84, to leg screw heads 2.59, to 03 11.93, to 04 1.93
-  185.5: to Skutt lips 0.42, to the lead column 4.29, to leg screw heads 46.40, to 03 11.93, to 04 1.93
-  257.5: to Skutt lips 56.15, to the lead column 64.50, to leg screw heads 2.59, to 03 11.93, to 04 1.93
-  329.5: to Skutt lips 90.60, to the lead column 99.80, to leg screw heads 25.04, to 03 11.93, to 04 1.93
-  pad Ø96 x 12.7 on the floor: to the loose nuts 7.65, to the leg screw heads 1.75, to the Skutt lips 0.70, pad top z -19.0 to 03 plate 12.70 (room for the Ø8 crimps); a half is 96 x 48: will not pass the Ø72.5 hole flat if rigid, a rolled half of blanket (Ø~28 x 48) does
+   41.5: to Skutt lips 61.11, to the lead column 68.23, to leg screw heads 25.04, to 03 11.93, to 04 1.93
+  113.5: to Skutt lips 14.46, to the lead column 21.05, to leg screw heads 2.59, to 03 11.93, to 04 1.93
+  185.5: to Skutt lips 4.56, to the lead column 3.41, to leg screw heads 46.40, to 03 11.93, to 04 1.93
+  257.5: to Skutt lips 45.31, to the lead column 52.42, to leg screw heads 2.59, to 03 11.93, to 04 1.93
+  329.5: to Skutt lips 79.63, to the lead column 86.76, to leg screw heads 25.04, to 03 11.93, to 04 1.93
+  pad Ø96 x 12.7 on the floor: to the loose nuts 7.65, to the leg screw heads 1.75, to the Skutt lips 0.60, pad top z -19.0 to 03 plate 12.70 (room for the Ø8 crimps); a half is 96 x 48: will not pass the Ø72.5 hole flat if rigid, a rolled half of blanket (Ø~28 x 48) does
 5. lid swing overlap (mm3) 15°: 0.00, 45°: 0.00, 90°: 0.00, 110°: 0.00, 135°: 0.00
   257.5 lower-lid bolt head to the H2 wing: 7.69 mm; 329.5 head: 9.99 mm
   257.5 / 329.5 top bolt heads to H1: 22.01 / 24.33 mm
