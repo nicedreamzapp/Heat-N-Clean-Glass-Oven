@@ -58,6 +58,12 @@ Two strands share the current, so the lead runs far cooler than the coil.
    loose bottom nuts and 4.5 mm from the leg screw heads; a clash check against 01, 02, 03, 04, the tray,
    feet, leg screws, spacers and every bolt is clean. The insulator length is not measured yet; with the
    body pointing down out of the oven, it doesn't change the fit.
+   A **third** identical Skutt insulator sits in a third Ø12 hole in 04 at r 40, 314.6 deg, for the
+   K-type thermocouple (6.9 mm to the nearest loose nut, 26.9 mm to a leg screw head, 50.8 mm to the lead
+   insulators). The thermocouple is threaded (M6 tip) into the core temp hole; its thin braided cable runs
+   down through 03's Ø6.4 hole (r 53.5, 315 deg) and out through that insulator. Snip off both fork terminals
+   (red + blue), feed the cable down through 03 and the 04 insulator, then crimp the spare forks from the
+   TC kit back on, same colour on the same wire.
 5. **Strain relief:** a stainless P-clip on the MG wire past the joint, so the splice never carries load.
 6. **To the controller:** in the controller box, the MG wire lands on a steatite terminal block with
    stainless hardware, then regular wire runs to the SSR.
@@ -65,7 +71,7 @@ Two strands share the current, so the lead runs far cooler than the coil.
 **MG wire size:** 14 AWG MG wire is fine for a heater under about 1500 W at 120 V (about 12.5 A). The
 heater's wattage is not recorded yet; check it before the first full-power run.
 
-**Build order:** follows the oven build in the 3D: the Skutt insulators go into 04 with the 3 feet before
+**Build order:** follows the oven build in the 3D: the Skutt insulators (3: two for the leads, one for the thermocouple) go into 04 with the 3 feet before
 01 + 02 + 03 are set into it, the MG wires and thermocouple are fed up at step 9, and the core goes in at
 step 13 with its leads already beaded and spliced.
 
@@ -77,7 +83,7 @@ Avoid: brass or zinc-plated screws on kanthal, porcelain wire nuts (they loosen 
 | Part | Source | Price |
 |---|---|---|
 | Porcelain beads, tapered, measured 7.4 mm OD, 3.2 mm bore | uxcell 200-pc, Amazon B07WLWXHWS | $9.99 |
-| Skutt porcelain insulator (ELPINS), ×4 | The Ceramic Shop, theceramicshop.com/product/7877/porcelain-insulator/ | $1.50 ea |
+| Skutt porcelain insulator (ELPINS), ×4 bought (3 used: 2 leads + thermocouple) | The Ceramic Shop, theceramicshop.com/product/7877/porcelain-insulator/ | $1.50 ea |
 | High-temp butt splice, 12-10 AWG, about Ø6 mm | Crimp Supply 50-pack, Amazon B00NV6QXII | $13.81 |
 | 14 AWG MG high-temp wire, 450 C, 16.4 ft | KToyeang, Amazon B0D8BB2XW6 | $12.98 |
 | Steatite terminal block, stainless hardware (controller box) | Tempco EHD-108-101 (Zoro), not bought yet | $10-15 |

@@ -11,7 +11,7 @@ The top cap ring (ceramic OD to the 05 cap edge) is 20.0 mm so the smallest glas
 | 01 | Inner Wall Tube | 内壁管 | 0.8 mm 304/430 SS | ID 121.7 / OD 123.3, h 125.36, 4 glass slots 13.3, 17 M6 holes (5 per ring at 41.5 + n × 72° + 2 hinge at 286.5/298.5°); WELDMENT: 7 M6 weld nuts welded inside (top 5, hinge 2); the bottom 5 holes are bare (loose nuts) | 123.3 × 123.3 × 125.4 | 39.41 |
 | 02 | Outer Perforated Tube | 外冲孔管 | 1.2 mm 304 SS | ID 129.3 / OD 131.7 (air gap 3.0), h 125.36, Ø4 @ 6 mm perforation (68 per row), 4 slots 10.5, 17 M6 holes (15 + 2 hinge) | 131.7 × 131.7 × 125.4 | 47.78 |
 | 03 | Support Ring | 支撑环 | 0.8 mm 304/430 SS | OD 121.3, raised ceramic seat r 36.25-47.25, 5 M6 in the bolt wall; WELDMENT: 5 M6 weld nuts welded inside the bolt wall; no leg holes; heater lead holes Ø10 at 145/173°, TC hole Ø6.4 at 315°, all r 53.5 | 121.3 × 121.3 × 14.8 | 14.72 |
-| 04 | Bottom Cap | 底盖 | 1.2 mm 304 SS | OD 134.7, skirt 17.2, 5 M6, 3 leg holes Ø5.5 on Ø108, heater lead holes Ø12 at r 40 (143/182.5°, Skutt insulators), TC hole r 53.5 (315°) | 134.7 × 134.7 × 17.2 | 24.55 |
+| 04 | Bottom Cap | 底盖 | 1.2 mm 304 SS | OD 134.7, skirt 17.2, 5 M6, 3 leg holes Ø5.5 on Ø108, 3 Skutt insulator holes Ø12 at r 40: 143/182.5° heater leads, 314.6° thermocouple | 134.7 × 134.7 × 17.2 | 24.45 |
 | 05 | One-Piece Top Cap | 一体顶盖 | 1.2 mm 304 SS | ring OD 134.5, outer skirt (lip), 5 bolt tabs + hinge pad (28 wide at 292.5°, 2 M6), 4 grooves, 48 vents Ø3.0 on Ø126.3 | 134.9 × 134.5 × 41.2 | 24.20 |
 | 06 | Lid Inner Tube | 盖子内管 | 0.8 mm 304/430 SS | ID 121.7 / OD 123.3, h 34.2, 12 M6 holes (10 + 2 hinge); WELDMENT: 5 M6 weld nuts welded inside (upper lid ring) | 123.3 × 123.3 × 34.2 | 11.84 |
 | 07 | Lid Outer Perforated Tube | 盖子外冲孔管 | 1.2 mm 304 SS | ID 129.3 / OD 131.7, h 34.2, Ø4 @ 6 mm perforation, 12 M6 holes (10 + 2 hinge) | 131.7 × 131.7 × 34.2 | 12.69 |
@@ -47,7 +47,7 @@ Heater wiring (details and sources: [Wiring/Heater_Leads.md](Wiring/Heater_Leads
 | Porcelain beads, tapered (uxcell, Amazon B07WLWXHWS) | 10-12 per lead | measured OD 7.4, bore 3.2, ~7 long; pass 03's Ø10 lead holes (r 53.5, 145/173°) |
 | High-temp butt splice, 12-10 AWG (Crimp Supply, Amazon B00NV6QXII) | 2 | about Ø6; kanthal in one end, MG wire in the other, crimped on the bench; sits in the 25 mm 03-04 chamber |
 | MG high-temp wire, 14 AWG, 450 °C (KToyeang, Amazon B0D8BB2XW6) | 2 runs | fine under about 1500 W at 120 V |
-| Skutt porcelain insulator ELPINS (The Ceramic Shop) | 2 | measured body Ø11.3, bore Ø5.0, lip Ø22.3 (length not measured); in 04's Ø12 holes at r 40, 143/182.5°, lip on the floor |
+| Skutt porcelain insulator ELPINS (The Ceramic Shop) | 3 | Matt owns 4; measured body Ø11.3, bore Ø5.0, lip Ø22.3 (length not measured); in 04's Ø12 holes at r 40: 143/182.5° heater leads, 314.6° thermocouple, lip on the floor |
 | Stainless P-clip | 2 | strain relief on the MG wire past the splice |
-| K-type thermocouple, threaded tip | 1 | screwed into the core temp hole (Ø6.4 at 315°), out through 03's Ø6.4 hole and 04 |
+| K-type thermocouple, threaded tip | 1 | screwed into the core temp hole (Ø6.4 at 314.6°), thin braided cable out through 03's Ø6.4 hole and the 3rd Skutt insulator in 04; snip both forks (red + blue), feed through, re-crimp the spare forks from the TC kit, same colour on the same wire |
 | Thermal fuse | 1 | ~930 °F, on the oven body |

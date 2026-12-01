@@ -86,7 +86,7 @@ say_lip_lip = _l[0].distance_to(_l[1])
 say(f"  heater leads: seat nuts to the 03 lead-hole column (Ø10 up to the base disk) {Compound(children=allnuts['03 seat']).distance_to(leads03):.2f}; "
     f"bottom nuts to the Skutt lips {Compound(children=allnuts['01 bottom LOOSE']).distance_to(lips):.2f}, to the Ø8 butt-splice envelope in the 03-04 chamber {Compound(children=allnuts['01 bottom LOOSE']).distance_to(lead_col):.2f}")
 legheads = Compound(children=[vcyl(a, 54.0, 4.25, -31.7, -26.7) for a in HP.leg_angles])
-say(f"  Skutt insulators (lip Ø22.3 measured 2026-12-01, 04 holes Ø12 at r {HP.lead_hole_r04_new} / {HP.lead_hole_angles04}): lip to lip {say_lip_lip:.2f}, lips to leg screw heads {legheads.distance_to(lips):.2f}")
+say(f"  Skutt insulators (lip Ø22.3 measured 2026-12-01, 04 holes Ø12 at r {HP.lead_hole_r04_new} / {HP.lead_hole_angles04} for the leads, plus the thermocouple one at {HP.tc_hole_04}): lip to lip {say_lip_lip:.2f}, lips to leg screw heads {legheads.distance_to(lips):.2f}")
 say(f"  bottom nuts to the M5 leg screw heads {Compound(children=allnuts['01 bottom LOOSE']).distance_to(legheads):.2f}")
 # 4. assembly: can each part slide into place past the nuts already welded on
 say("4. slide-in checks:")
