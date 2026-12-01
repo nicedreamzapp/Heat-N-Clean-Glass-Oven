@@ -47,10 +47,20 @@ Two strands share the current, so the lead runs far cooler than the coil.
 2. **Through 03:** the beaded lead passes straight through the Ø10 lead hole in the 03 support ring
    (r 53.5, at 145 and 173 deg; 1.3 mm clear around the 7.4 mm beads). The beads keep the kanthal off the
    steel edge, the way kilns pass beaded leads through brick.
-3. **The joint:** on the bench, before the core goes in, crimp a Crimp Supply 12-10 AWG high-temp butt
-   splice (about Ø6 mm) onto the kanthal, with 14 AWG MG wire in the other end. No screw. Use an
-   uninsulated-terminal crimper. Then feed the splice and MG wire down through the Ø10 hole in 03 (the
-   splice passes), so the joint sits in the 25 mm chamber between 03 and 04.
+3. **The joint (Matt's method, 12/1):** a Crimp Supply 12-10 AWG high-temp butt splice (about Ø6 mm),
+   kanthal in one end, 14 AWG MG wire in the other. No screw. Use an uninsulated-terminal crimper.
+   Assembly, in this order:
+   1. **Feed up from below:** push each MG wire UP through its Skutt insulator in 04 (r 40, 143 / 182.5 deg)
+      and through 03's Ø10 lead hole (r 53.5, 145 / 173 deg), with about 150 mm (6 in) of extra wire
+      sticking up above 03.
+   2. **Crimp up top:** with the core held beside or just above the oven, crimp the butt splice joining the
+      doubled, twisted, beaded kanthal lead (porcelain beads 7.4 OD) to the MG wire, in the open.
+   3. **Pull it down:** while the core is lowered into place, gently pull the MG wire from underneath so
+      the splice is drawn down through 03's hole into the 25 mm chamber between 03 and 04 (the splice
+      passes the Ø10 hole).
+   4. **Check:** the beads cover the kanthal right down to the splice, no bare kanthal above 03; leave a
+      small slack loop in the 03-04 chamber.
+   5. Only then pack the insulation fabric around the leads (the packing steps).
 4. **Out through 04:** a Skutt porcelain kiln insulator (ELPINS, measured body Ø11.3, bore Ø5.0, lip Ø22.3)
    sits in each Ø12 lead hole in the 04 bottom cap, at r 40, 143 and 182.5 deg, lip on the floor and body
    pointing down out of the oven. Each lead bends from its 03 hole down to its 04 insulator in the 25 mm
@@ -61,9 +71,12 @@ Two strands share the current, so the lead runs far cooler than the coil.
    A **third** identical Skutt insulator sits in a third Ø12 hole in 04 at r 40, 314.6 deg, for the
    K-type thermocouple (6.9 mm to the nearest loose nut, 26.9 mm to a leg screw head, 50.8 mm to the lead
    insulators). The thermocouple is threaded (M6 tip) into the core temp hole; its thin braided cable runs
-   down through 03's Ø6.4 hole (r 53.5, 315 deg) and out through that insulator. Snip off both fork terminals
-   (red + blue), feed the cable down through 03 and the 04 insulator, then crimp the spare forks from the
-   TC kit back on, same colour on the same wire.
+   down through 03's Ø6.4 hole (r 53.5, 315 deg) and out through that insulator. Same idea as the leads:
+   snip off both fork terminals (red + blue), screw the tip into the core while the core is still up top,
+   feed the cable down from the core temp hole through 03's TC hole and the third Skutt insulator, and
+   pull it down from underneath as the core is lowered, all before packing. The cable is very long: once
+   it is fed through, trim the extra so it just reaches the controller box, then crimp the spare forks
+   from the TC kit on underneath, red on red, blue on blue.
 5. **Strain relief:** a stainless P-clip on the MG wire past the joint, so the splice never carries load.
 6. **To the controller:** in the controller box, the MG wire lands on a steatite terminal block with
    stainless hardware, then regular wire runs to the SSR.
@@ -72,8 +85,10 @@ Two strands share the current, so the lead runs far cooler than the coil.
 heater's wattage is not recorded yet; check it before the first full-power run.
 
 **Build order:** follows the oven build in the 3D: the Skutt insulators (3: two for the leads, one for the thermocouple) go into 04 with the 3 feet before
-01 + 02 + 03 are set into it, the MG wires and thermocouple are fed up at step 9, and the core goes in at
-step 13 with its leads already beaded and spliced.
+01 + 02 + 03 are set into it, the MG wires and thermocouple are fed up at step 9, then steps 13-18 are the
+lead assembly above (feed up with ~150 mm spare, crimp up top, thermocouple fed down, core lowered while the
+wires are pulled from underneath, check beads + slack loop, thermocouple trimmed + forks), and the
+insulation is packed around the leads from step 19.
 
 Avoid: brass or zinc-plated screws on kanthal, porcelain wire nuts (they loosen on kanthal), solder
 (won't take on kanthal A1), and any screw joint inside the oven.
