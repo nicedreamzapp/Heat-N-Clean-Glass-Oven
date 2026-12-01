@@ -71,7 +71,7 @@ first, then makes the joint. None of them clamp kanthal under a brass screw agai
    connector (or a 12-10 AWG high-temp butt splice) onto it, with 12 AWG MG wire in the other end.
    No screw. Use an uninsulated-terminal crimper. Then feed the crimp and MG wire down through the Ø10
    hole in 03 (the crimp passes), so the joint sits in the 25 mm chamber between 03 and 04.
-4. **Out through 04:** a Skutt porcelain kiln insulator (body Ø11.3 measured, bore Ø5.0, lip Ø22.1, $1.50) sits in each
+4. **Out through 04:** a Skutt porcelain kiln insulator (body Ø11.3 measured, bore Ø5.0, lip Ø22.3, $1.50) sits in each
    Ø12 lead hole in the 04 bottom cap, lip on the floor and body pointing down out of the oven. The
    MG wire runs down through it.
 5. **To the controller:** in the controller box, the MG wire lands on a steatite terminal block with
@@ -79,8 +79,8 @@ first, then makes the joint. None of them clamp kanthal under a brass screw agai
 6. **Strain relief:** a stainless P-clip on the MG wire past the joint, so the crimp never carries load.
 
 **Lead holes (changed 2026-11-20 for the Skutt insulator):** 145 and 173 deg. 03: Ø10 at r 53.5 (Ø8 until 2026-11-21; widened so the 8 mm beads pass, 1.25 mm of metal left to the riser and 1.35 mm to the bolt wall).
-04: Ø12 at r 49, so the 22.1 mm lip clears the 01 tube that runs down to the floor. The two lips are
-1.6 mm apart, and a clash check against 01, 02, 03, 04, the tray, feet, leg screws, spacers and every
+04: Ø12 at r 40, at 143 and 182.5 deg (moved 2026-12-01 so the insulators have room from each other and from the nuts; each lead bends from its 03 hole down to its 04 insulator in the 25 mm chamber). The 22.3 mm lips are
+4.7 mm apart, 4.6 mm from the loose bottom nuts and 4.5 mm from the leg screw heads, and a clash check against 01, 02, 03, 04, the tray, feet, leg screws, spacers and every
 bolt came back clean. The insulator length isn't published; with the body pointing down out of the
 oven, the length doesn't matter.
 

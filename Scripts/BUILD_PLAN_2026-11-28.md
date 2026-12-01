@@ -21,7 +21,7 @@ M6 hex projection weld nut, DIN 929, A2 (304) stainless (10 across flats, 5 thic
 
 Total 24 weld nuts (01 ×7, 03 ×5, 06 ×5, 09 ×7), welded into the parts by Alice's shop; the parts ship separate.
 
-Bolts: 25 ring bolts + hinge 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 5 loose nuts on 01's bottom row: 5 loose M6 nuts ISO 4032 A2 (10 AF x 5.2), NO washers (a washer pushes the 185.5° nut into the 173° Skutt insulator lip; the nut alone is 0.42 mm clear). Insulation: ceramic insulation fabric is packed tight with a tool, in 3 places: under the base disk before it goes on, around the base disk right after it goes on 03, and around the coil right before the top cap goes on (see the steps).
+Bolts: 25 ring bolts + hinge 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 5 loose nuts on 01's bottom row: 5 loose M6 nuts ISO 4032 A2 (10 AF x 5.2), nut alone, no washers (since the 04 insulator holes moved 2026-12-01 the Skutt lips sit 4.56 mm from the loose nuts). Insulation: ceramic insulation fabric is packed tight with a tool, in 3 places: under the base disk before it goes on, around the base disk right after it goes on 03, and around the coil right before the top cap goes on (see the steps).
 
 ## 03 slides up from the bottom
 
@@ -49,7 +49,7 @@ Bolts: 25 ring bolts + hinge 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 5 loose nuts
 | # | Where | Measured | Status / recommended fix |
 |---|---|---|---|
 | 1 | 03 into 01 past the weld nuts | 4.75 mm radial overlap from the top (blocked); from the open bottom it passes (bottom row bare), radial clear to 01 0.20 | 03 slides UP into 01 from the bottom (above). Nothing to weld in a special order. |
-| 2 | Skutt insulator lips (Ø22.1 on the 04 floor) to the 01 bottom loose nuts | 185.5° nut to the 173° lip 0.42 mm (no washers!); to the lead column 4.29; other nuts 13.91+ | Nut alone only, a washer would hit the lip. Turn 01 so the holes line up before it drops; check against a real insulator (its size is not published). |
+| 2 | Skutt insulator lips (Ø22.3 on the 04 floor) to the 01 bottom loose nuts | SOLVED 2026-12-01: 04 holes moved to r 40 at 143°/182.5°; lips 4.56 mm from the loose nuts, 4.73 mm lip to lip, 4.50 mm from the leg screw heads | Nut alone is still the plan. Turn 01 so the holes line up before it drops; check against a real insulator. |
 | 3 | 01 hinge weld nut pair (286.5° / 298.5°) | 1.74 mm between the two nuts | Fine for projection welding one at a time. If the shop wants more room, H1 must get wider. |
 | 4 | 03 heater lead holes to the nearest seat weld nut | 2.10 mm | OK, the beaded lead goes straight up. |
 | 5 | M5 leg screw heads to the 01 bottom loose nuts | 113.5° and 257.5° nuts: 2.59 mm | OK. Also: the nuts are held through 03's hole, 25.4 mm of room under 03 (30.46 under the raised middle), nut corner 1.93 mm above the 04 floor, bolt tip 2.65 mm past the nut. |
@@ -62,5 +62,5 @@ Bolts: 25 ring bolts + hinge 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 5 loose nuts
 | 12 | Tool access | every bolt head is outside; nearest: H2 wing 7.69 mm from the 257.5° lower lid bolt head, 9.99 from the 329.5° one; H1 22.0 / 24.3 mm from the top bolt heads | OK for a thin-wall 10 mm socket. |
 | 13 | Lid opening on the hinge | 0.00 mm³ overlap at 15, 45, 90, 110, 135° | OK. |
 | 14 | Bolts | every shank (at the M6 minor diameter) lines up with its holes and weld nut; no head touches a part | OK. |
-| 15 | Bottom spacer ring height | 12.7 mm tall | OK: 12.7 tall, z -31.7..-19.0, stands on the 04 floor, holes on z -24; 2.0 mm from the Skutt lips (01 wall between), 16.15 below the seat spacer, Ø6 bolt clear in the Ø6.6 holes. The other 4 rings stay 10 mm. |
+| 15 | Bottom spacer ring height | 12.7 mm tall | OK: 12.7 tall, z -31.7..-19.0, stands on the 04 floor, holes on z -24; 16.15 below the seat spacer, Ø6 bolt clear in the Ø6.6 holes. The other 4 rings stay 10 mm. |
 | 16 | Insulation packing | Side gap coil to 01 wall 14.6 mm, 9.6 mm at each top and hinge weld nut; ring around the base disk 14.6 mm wide | Pack ceramic insulation fabric tight with a tool, at 3 steps: under the base disk (through 03's centre hole down to the 04 floor) right before it goes on, around the base disk right after it goes on 03 (keep the lead wires standing up through it), and around the coil and kanthal right before the top cap. Work it in around every weld nut so there are no voids. |

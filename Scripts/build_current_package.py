@@ -92,7 +92,7 @@ LEAD_R03 = 4.0 if GEN == "R2" else HP.lead_hole_d03 / 2   # 2026-11-21: Ø10 so 
 WIRE = [(G["leads"][0], LEAD_R03), (G["leads"][1], LEAD_R03), (315.0, 3.2)]   # heater leads (03: the beaded lead passes), thermocouple Ø6.4
 # (2026-09-30 audit: were 183/188, only 5.06 mm apart at r 58, so the two Ø8 holes merged into one slot; now 2.1 mm web)
 R_WIRE = G["wire_r"]                      # inside 03's bolt wall (r 58 until 2026-11-12, then 53.5: 03's bolt wall moved to 59.85)
-# 2026-11-20: in 04 the two lead holes are Ø11.5 at r 49 for Skutt porcelain kiln insulators (lip on the floor, body down)
+# 2026-11-20: in 04 the two lead holes were Ø11.5 at r 49 (now Ø12 at r 40, 143/182.5 deg since 2026-12-01) for Skutt porcelain kiln insulators (lip on the floor, body down)
 WIRE04 = [(a, R_WIRE, r) for a, r in WIRE] if GEN == "R2" else [(a, HP.lead_hole_r04, HP.lead_hole_d / 2) if r == LEAD_R03 else (a, R_WIRE, r) for a, r in WIRE]
 if GEN == "2026-11-28":   # 2026-12-01: 04 insulator holes on their own angles/radius for lip room (see hnc_params)
     WIRE04 = [(a4, HP.lead_hole_r04_new, HP.lead_hole_d / 2) for a4 in HP.lead_hole_angles04] + [w for w in WIRE04 if w[2] != HP.lead_hole_d / 2]
@@ -483,8 +483,8 @@ for key, (angs, rh, rt, zz) in BOLT_SETS.items():
         new.add_geometry(trimesh.util.concatenate([_shank_mesh(ang, rt, rh, zz), _hex_mesh(ang, rh, rh + 4.0, zz)]), node_name=nm, geom_name=nm)
     new.export(os.path.join(ROOT, key + ".glb"))
 # 2026-11-28 later: the 5 LOOSE bottom nuts (not welded): ISO 4032 M6 hex nut, 10 AF x 5.2, A2 stainless, face on 01's
-# inside face (r R01I), on the bolt axis z -24. NO washers: a 1.6 washer pushes the 185.5 nut into the 173 deg Skutt
-# insulator lip (0.00 mm, Scripts/check_weld_nuts_2026-11-28.py); the nut alone is 0.42 clear. One mesh per bolt so the
+# inside face (r R01I), on the bolt axis z -24. Nut alone, no washers (before the 2026-12-01 hole move a 1.6 washer pushed the 185.5 nut into the
+# old 173 deg Skutt lip; the lips now sit 4.56 mm from the nuts). One mesh per bolt so the
 # viewers can move each nut in through 03's centre hole.
 NB = trimesh.Scene()
 for i_, ang in enumerate(BOLT):
@@ -494,7 +494,7 @@ for i_, ang in enumerate(BOLT):
     nm = "n%d_%s" % (i_, ("%.1f" % ang).rstrip("0").rstrip(".")); NB.add_geometry(m_, node_name=nm, geom_name=nm)
 NB.export(os.path.join(ROOT, "viewer-full", "nuts_bot.glb"))
 # bottom insulation pad: 12.7 (1/2") ceramic fibre blanket on the 04 floor, Ø96 (inside the M5 leg screw heads at r 49.75
-# and the bottom bolt tips at r 53), notched Ø23.5 round the 2 Skutt insulator lips (Ø22.1 at r 49, 145 / 173 deg), cut in
+# and the bottom bolt tips at r 53), notched Ø23.5 round the 2 Skutt insulator lips (Ø22.3 at r 40, 143 / 182.5 deg), cut in
 # 2 halves along 69 / 249 deg (between the leads and clear of every bolt) so each half rolls up and passes 03's Ø72.5 hole.
 _pad = Pos(0, 0, -31.5) * Cylinder(48.0, 12.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
 _pad = cut_all(_pad, [vhole(a, HP.lead_hole_r04_new, 11.75, -40, -10) for a in HP.lead_hole_angles04])

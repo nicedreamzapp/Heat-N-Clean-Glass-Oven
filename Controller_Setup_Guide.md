@@ -39,7 +39,7 @@ Each kanthal coil lead connects like this (full build, parts and sources: [Wirin
 
 1. **Doubled cold lead:** the last ~70 mm of the lead is the same kanthal folded in half and twisted, with 10-12 porcelain beads over it, through the Ø10 lead hole in 03.
 2. **Nickel crimp:** a nickel-plated crimp (Skutt element connector or a 12-10 AWG high-temp butt splice) joins the kanthal to 12 AWG MG wire (450 °C). No screw. The crimp sits in the 25 mm chamber between 03 and 04.
-3. **Out through 04:** the MG wire runs down through a Skutt porcelain insulator in each Ø12 lead hole in 04, with a stainless P-clip as strain relief past the joint.
+3. **Out through 04:** the MG wire runs down through a Skutt porcelain insulator in each Ø12 lead hole in 04 (r 40, at 143 and 182.5 deg), with a stainless P-clip as strain relief past the joint.
 4. **Controller box:** the MG wire lands on a steatite terminal block with stainless hardware (Tempco EHD-108-101); regular wire runs on to the SSR.
 
 **Replaced:** the 1-way porcelain terminal blocks this guide used to name. On the 2026-11-20 prototype the block went black, its brass screw oxidized, the porcelain cracked and the single-strand kanthal lead melted into a ball: the lead ran as hot as the coil all the way to the screw, the oxide raised the contact resistance and the joint heated itself. Photos: [burnt block, screw side](Wiring/burnt_block_2026-11-20_a.jpg), [burnt block in the oven](Wiring/burnt_block_2026-11-20_b.jpg); the full write-up is in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md).

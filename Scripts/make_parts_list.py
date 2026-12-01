@@ -5,7 +5,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"; TAG="2026-11-
 rows=[("01","Inner Wall Tube","内壁管","0.8 mm 304/430 SS","ID 121.7 / OD 123.3, h 125.36, 4 glass slots 13.3, 17 M6 holes (5 per ring at 41.5 + n × 72° + 2 hinge at 286.5/298.5°); WELDMENT: 7 M6 weld nuts welded inside (top 5, hinge 2); the bottom 5 holes are bare (loose nuts, since 11-28 later)"),
 ("02","Outer Perforated Tube","外冲孔管","1.2 mm 304 SS","ID 129.3 / OD 131.7 (air gap 3.0), h 125.36, Ø4 @ 6 mm perforation (68 per row), 4 slots 10.5, 17 M6 holes (15 + 2 hinge)"),
 ("03","Support Ring","支撑环","0.8 mm 304/430 SS","OD 121.3, raised ceramic seat r 36.25-47.25, 5 M6 in the bolt wall; WELDMENT: 5 M6 weld nuts welded inside the bolt wall; no leg holes; heater lead holes Ø10 at 145/173°, TC hole Ø6.4 at 315°, all r 53.5"),
-("04","Bottom Cap","底盖","1.2 mm 304 SS","OD 134.7, skirt 17.2, 5 M6, 3 leg holes Ø5.5 on Ø108, heater lead holes Ø12 at r 49 (145/173°, Skutt insulators), TC hole r 53.5 (315°)"),
+("04","Bottom Cap","底盖","1.2 mm 304 SS","OD 134.7, skirt 17.2, 5 M6, 3 leg holes Ø5.5 on Ø108, heater lead holes Ø12 at r 40 (143/182.5°, Skutt insulators), TC hole r 53.5 (315°)"),
 ("05","One-Piece Top Cap","一体顶盖","1.2 mm 304 SS","ring OD 134.5, outer skirt (lip), 5 bolt tabs + hinge pad (28 wide at 292.5°, 2 M6), 4 grooves, 48 vents Ø3.0 on Ø126.3"),
 ("06","Lid Inner Tube","盖子内管","0.8 mm 304/430 SS","ID 121.7 / OD 123.3, h 34.2, 12 M6 holes (10 + 2 hinge); WELDMENT: 5 M6 weld nuts welded inside (upper lid ring)"),
 ("07","Lid Outer Perforated Tube","盖子外冲孔管","1.2 mm 304 SS","ID 129.3 / OD 131.7, h 34.2, Ø4 @ 6 mm perforation, 12 M6 holes (10 + 2 hinge)"),
