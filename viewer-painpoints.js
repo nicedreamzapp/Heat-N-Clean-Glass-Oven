@@ -24,7 +24,7 @@ export const PAIN = [
   { id: 'a15', red: 0, steps: [6], pos: P(64.5, 113.5, -25.3), t: 'Bottom ring is 12.7 mm, not 10 (#15)',
     n: 'The bottom ceramic spacer is 12.7 mm tall; the other 4 rings are 10 mm. It stands on the 04 floor with its holes on the bolt line. Don\'t mix it up with a 10 mm ring.',
     z: '底部陶瓷垫环高 12.7 mm，其他 4 个是 10 mm。它立在 04 底板上，孔对准螺栓线。不要和 10 mm 的搞混。' },
-  { id: 'p2', red: 0, steps: [8, 40], pos: P(56, 181, -27), at: { 8: P(58, 113.5, -24) }, atNote: { 8: 'In this cut view the icon sits on the 113.5° nut at the cut edge; the one nearest an insulator is the 185.5° nut, on the half that is cut away.' }, t: 'Loose nuts 4.6 mm from the Skutt lips (#2)',
+  { id: 'p2', red: 0, steps: [8, 41], pos: P(56, 181, -27), at: { 8: P(58, 113.5, -24) }, atNote: { 8: 'In this cut view the icon sits on the 113.5° nut at the cut edge; the one nearest an insulator is the 185.5° nut, on the half that is cut away.' }, t: 'Loose nuts 4.6 mm from the Skutt lips (#2)',
     n: 'The two Skutt insulators sit in 04\'s Ø12 holes at r 40 (143° and 182.5°): their Ø22.3 lips are 4.6 mm from the loose bottom nuts, 4.5 mm from the leg screw heads and 4.7 mm from each other. Nut alone, no washer. Turn 01 so its holes line up before it drops in, and check against the real insulators.',
     z: '两个 Skutt 绝缘子装在 04 的 Ø12 孔里，r 40（143° 和 182.5°）：Ø22.3 的边离底部散装螺母 4.6 mm，离脚螺丝头 4.5 mm，彼此相距 4.7 mm。只用螺母，不加垫圈。01 放下去之前转好让孔对齐，并用真的绝缘子核对。' },
   { id: 'p10t', red: 1, steps: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], pos: P(64.5, 41.5, 61.66), t: 'Top spacer loose until the top bolts (#10)',
@@ -39,7 +39,7 @@ export const PAIN = [
   { id: 'ins2', red: 1, steps: [20], pos: P(55, 41.5, 61.66), t: 'Pack tight around the coil, 9.6 mm at the weld nuts',
     n: 'Pack tight with tools around the coil, 9.6 mm at the weld nuts. The gap from the coil to the 01 wall is 14.6 mm, but the 5 top weld nuts (and the 2 hinge nuts) leave only 9.6 mm: work the fabric in around each nut so there are no voids, all the way up under the cap ring, then the top cap goes on.',
     z: '用工具在线圈周围塞紧，焊接螺母处只有 9.6 mm。线圈到 01 内壁 14.6 mm，但 5 颗顶部焊接螺母（和 2 颗合页螺母）处只剩 9.6 mm：在每颗螺母周围塞实，不留空隙，一直塞到顶盖环下面，然后装顶盖。' },
-  { id: 'a12', red: 0, steps: [34], lid: 1, pos: P(70, 266, 102.86), t: 'Tight socket room at H2 (#12)',
+  { id: 'a12', red: 0, steps: [35], lid: 1, pos: P(70, 266, 102.86), t: 'Tight socket room at H2 (#12)',
     n: 'The H2 hinge wing is 7.69 mm from the 257.5° lower lid bolt head (9.99 mm from the 329.5° one). Use a thin-wall 10 mm socket.',
     z: 'H2 合页翼片离 257.5° 的盖子下排螺栓头 7.69 mm（离 329.5° 的 9.99 mm）。用薄壁 10 mm 套筒。' },
 ];

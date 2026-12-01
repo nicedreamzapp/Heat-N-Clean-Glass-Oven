@@ -6,6 +6,11 @@
 //              from the 03 floor (z -0.44 inside the r 52 riser, z -5.5 outside it) up to the base disk top (z 4.46).
 //   pack_coil: right before the top cap 05: all around the wound core, coil (r 46.85) to the 01 wall (r 60.85) = 14.6 mm (9.6 mm at each
 //              weld nut), from the base disk top (z 4.46) up under the 05 ring (z 93.6).
+//   pack_lid (Matt 12/1 4:39 AM "there is insulation that needs to go in right before you put the ceramic lid on"): the lid cavity, in the lid frame,
+//              packed through 09's Ø77.6 centre opening (r 38.8) with the lid turned over: from the 08 top disk underside (z 129.86) down to the
+//              09 pocket top (z 100.7), out to the 09 wall (r 59.85, 06 above it r 60.85); the annulus between the pocket (r 47.2) and the wall
+//              down to the 09 plate (z 95.66); the centre opening down to the lid disk face (z 99.9). This one is a group whose children run
+//              from local z 0 DOWN (its origin is the 08 underside), so it fills from 08 toward the opening.
 // Each is a group whose children run from local z 0 up, so the page can "fill" it by scaling z. makeTool(): the packing tool, animated by the page.
 import * as THREE from 'three';
 
@@ -30,8 +35,10 @@ export function makePacking() {
   under.add(ring(0.5, 60.6, 0, 25.0, mat), ring(0.5, 51.5, 25.0, 5.2, mat), ring(0.5, 36.0, 30.2, 0.86, mat));
   const coil = new THREE.Group(); coil.position.z = 4.46;
   coil.add(ring(47.0, 60.6, 0, 93.6 - 4.46, mat));
-  [under, base, coil].forEach(g => g.traverse(ch => { if (ch.isMesh) { ch.userData.em0 = 0; ch.name = 'fabric'; } }));
-  return { under, base, coil, color: FAB };
+  const lid = new THREE.Group(); lid.position.z = 129.8;
+  lid.add(ring(0.5, 59.4, 100.75 - 129.8, 129.8 - 100.75, mat), ring(47.6, 59.4, 95.8 - 129.8, 100.75 - 95.8, mat), ring(0.5, 38.5, 99.95 - 129.8, 100.75 - 99.95, mat));
+  [under, base, coil, lid].forEach(g => g.traverse(ch => { if (ch.isMesh) { ch.userData.em0 = 0; ch.name = 'fabric'; } }));
+  return { under, base, coil, lid, color: FAB };
 }
 // the packing tool: a flat blade on a round handle, pushed down into the gap at angle a (deg), radius r
 export function makeTool(a = 30, r = 54) {

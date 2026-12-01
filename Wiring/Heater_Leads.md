@@ -85,7 +85,7 @@ Two strands share the current, so the lead runs far cooler than the coil.
 heater's wattage is not recorded yet; check it before the first full-power run.
 
 **Build order:** follows the oven build in the 3D: the Skutt insulators (3: two for the leads, one for the thermocouple) go into 04 with the 3 feet before
-01 + 02 + 03 are set into it, the MG wires and thermocouple are fed up at step 9, then steps 13-18 are the
+01 + 02 + 03 are set into it, the 2 MG wires are fed up at step 9 (the thermocouple goes in from the core at step 15), then steps 13-18 are the
 lead assembly above (feed up with ~150 mm spare, crimp up top, thermocouple fed down, core lowered while the
 wires are pulled from underneath, check beads + slack loop, thermocouple trimmed + forks), and the
 insulation is packed around the leads from step 19.
