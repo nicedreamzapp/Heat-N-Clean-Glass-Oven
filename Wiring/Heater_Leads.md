@@ -79,7 +79,7 @@ first, then makes the joint. None of them clamp kanthal under a brass screw agai
 6. **Strain relief:** a stainless P-clip on the MG wire past the joint, so the crimp never carries load.
 
 **Lead holes (changed 2026-11-20 for the Skutt insulator):** 145 and 173 deg. 03: Ø10 at r 53.5 (Ø8 until 2026-11-21; widened so the 8 mm beads pass, 1.25 mm of metal left to the riser and 1.35 mm to the bolt wall).
-04: Ø11.5 at r 49, so the 22.1 mm lip clears the 01 tube that runs down to the floor. The two lips are
+04: Ø12 at r 49, so the 22.1 mm lip clears the 01 tube that runs down to the floor. The two lips are
 1.6 mm apart, and a clash check against 01, 02, 03, 04, the tray, feet, leg screws, spacers and every
 bolt came back clean. The insulator length isn't published; with the body pointing down out of the
 oven, the length doesn't matter.
