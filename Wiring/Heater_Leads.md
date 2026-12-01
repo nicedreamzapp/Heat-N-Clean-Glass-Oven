@@ -71,8 +71,8 @@ first, then makes the joint. None of them clamp kanthal under a brass screw agai
    connector (or a 12-10 AWG high-temp butt splice) onto it, with 12 AWG MG wire in the other end.
    No screw. Use an uninsulated-terminal crimper. Then feed the crimp and MG wire down through the Ø10
    hole in 03 (the crimp passes), so the joint sits in the 25 mm chamber between 03 and 04.
-4. **Out through 04:** a Skutt porcelain kiln insulator (body Ø11.2, lip Ø22.1, $1.50) sits in each
-   Ø11.5 lead hole in the 04 bottom cap, lip on the floor and body pointing down out of the oven. The
+4. **Out through 04:** a Skutt porcelain kiln insulator (body Ø11.3 measured, bore Ø5.0, lip Ø22.1, $1.50) sits in each
+   Ø12 lead hole in the 04 bottom cap, lip on the floor and body pointing down out of the oven. The
    MG wire runs down through it.
 5. **To the controller:** in the controller box, the MG wire lands on a steatite terminal block with
    stainless hardware, then regular wire runs to the SSR.

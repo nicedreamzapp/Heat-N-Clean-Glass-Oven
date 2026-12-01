@@ -48,7 +48,7 @@ import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 
 // Oven frame, mm, z up. Real parts = viewer-full/*.glb (FAB_PACKAGE_2026-11-28), embedded below.
-// Lead holes (Scripts/hnc_params.py, 2026-11-20): 145° and 173°. 03: Ø10 at r 53.5 (2026-11-21, was Ø8: the Ø8 porcelain beads pass). 04: Ø11.5 at r 49 for the
+// Lead holes (Scripts/hnc_params.py, 2026-11-20): 145° and 173°. 03: Ø10 at r 53.5 (2026-11-21, was Ø8: the Ø8 porcelain beads pass). 04: Ø12 at r 49 for the
 // Skutt porcelain insulator (body Ø11.2, lip Ø22.1 on the floor, body down out of the oven).
 // 03 outer plate top z -5.5, 04 floor top z -31.7 (25.4 mm open space between). Slots 23.5 deep.
 const MODELS=__MODELS__;
@@ -149,7 +149,7 @@ L(g5,'Nickel crimp in the chamber under 03 (kanthal in, MG wire out)',P(WIRE_R+5
 L(g5,'MG wire out through the 04 insulator to the controller box',P(R04+66,LEADS[0]-6,UNDER-5));
 
 const STEPS=[
- ['04 + insulators','Bottom Cap 04 on the bench, rim up. The two Skutt porcelain insulators drop into the Ø11.5 lead holes, lip on the floor, body down.'],
+ ['04 + insulators','Bottom Cap 04 on the bench, rim up. The two Skutt porcelain insulators drop into the Ø12 lead holes, lip on the floor, body down.'],
  ['Legs','The 3 ceramic feet screw on now, early. The leg screws stand on the 04 floor, so 03 has no leg holes.'],
  ['01 inner tube + 03','Inner Wall Tube 01 (7 orange weld nuts, bottom row bare) stands inside the cap with Support Ring 03 (5 weld nuts) in it: 03 slides UP into 01 from the open bottom, because it cannot come from the top past the top weld nuts. The heater lead holes in 03 sit 2.1 mm from the nearest seat weld nut.'],
  ['Bottom spacer','Bottom ceramic spacer slides down over the inner tube; holes lined up.'],
@@ -182,7 +182,7 @@ const PARTS_CU=[
  ['Beads through 03',[mBead],()=>P(WIRE_R,159,PLATE_TOP-1),'The beaded lead passes straight through the Ø10 hole in the 03 support ring (1 mm clear around the 8 mm beads). The ceramic beads keep the kanthal off the steel edge, the way kilns pass beaded leads through brick.'],
  ['Nickel crimp',[mCrimp],()=>P(WIRE_R,159,-17),'A bare nickel-plated barrel: kanthal in one end, MG wire in the other, squeezed with a crimper on the bench. No screw to oxidize or loosen, good to about 650°C. It sits in the chamber under 03.'],
  ['MG high-temp wire',[mMG],()=>P(R04,159,CAP_BOT-10),'Mica and fiberglass insulated power wire, rated 450°C. It carries the power from the crimp out of the oven to the controller box.'],
- ['Skutt insulator in 04',[mPorc],()=>P(R04,159,CAP_BOT-4),'Skutt porcelain kiln insulator ($1.50): body Ø11.2 in the Ø11.5 hole in 04, lip Ø22.1 on the floor, body down out of the oven. Checked clear of 01, the bolts, leg screws and feet. In the controller box the MG wire can land on a steatite block with stainless screws, then normal wire runs to the SSR.'],
+ ['Skutt insulator in 04',[mPorc],()=>P(R04,159,CAP_BOT-4),'Skutt porcelain kiln insulator ($1.50): body Ø11.3 in the Ø12 hole in 04, lip Ø22.1 on the floor, body down out of the oven. Checked clear of 01, the bolts, leg screws and feet. In the controller box the MG wire can land on a steatite block with stainless screws, then normal wire runs to the SSR.'],
  ['Thermocouple',[mTC],()=>P(48,314.6,CZ+8),'The temperature probe goes into the core temp hole (Ø6.4, near the bottom), then down through its own holes in 03 and 04 to the REX-C100.'],
 ];
 const partsEl=document.getElementById('parts'); let fly=null, glow=null;

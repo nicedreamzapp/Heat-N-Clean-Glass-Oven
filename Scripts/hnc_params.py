@@ -90,7 +90,7 @@ lead_hole_angles = (145.0, 173.0)                       # heater lead holes (202
                                                         # 160 / 170 before; 185 / 195 clashed with the 185.5 bolt; 180 / 190 before 2026-11-12
 lead_hole_r04 = 49.0
 lead_hole_d03 = 10.0                                    # 03 lead holes (2026-11-21, Ø8 -> Ø10: the Ø8 tapered porcelain beads pass with 1 mm clear)
-lead_hole_d = 11.5                                      # 04 only (Skutt insulator body Ø11.2, 0.15 clear)
+lead_hole_d = 12.0                                      # 04 only (2026-12-01 Matt: real Skutt insulator body measured 11.3 OD / 5.0 bore; 11.5 -> 12.0 so it drops in, lip Ø22.1 still covers)
 seat_step_r = 47.25                                     # 03 riser = the centering wall line (52 before 2026-11-12)
 leg_r = housing_inner_r - 6.85                          # 54.0 leg circle (Ø108; r 60 on 2026-11-08, r 64 before)
 
