@@ -17,9 +17,9 @@ Customer can ONLY change the target temperature. All other settings are locked.
 | On/Off switch | Master power | ~$2 |
 | Inline fuse | Surge protection | ~$0.50 |
 | Thermal fuse (~930°F) | Failsafe on oven body | ~$1 |
-| Steatite terminal block, stainless hardware (Tempco EHD-108-101) | Where the 2 MG heater wires land (see [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md)) | $10-15 |
+| Steatite terminal block, stainless hardware (Tempco EHD-108-101), not bought yet | Where the 2 MG heater wires land in the box (see [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md)) | $10-15 |
 
-**Total controller cost: ~$28-30 per unit** (before the steatite block above and the heater lead parts, about $110 for both leads with spares, listed in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md))
+**Total controller cost: ~$28-30 per unit** (before the steatite block above and the heater lead parts: beads, Skutt insulators, butt splices and MG wire, about $43 for both leads with spares, listed in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md))
 
 ---
 
@@ -33,16 +33,16 @@ Wall Power (120V AC) → On/Off Switch → DH48S Timer → REX-C100 Power
                                               K-Type Thermocouple ← Oven Chamber
 ```
 
-### Heater lead connection (changed 2026-11-20)
+### Heater lead connection
 
 Each kanthal coil lead connects like this (full build, parts and sources: [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md); 3D: [viewer-heater-leads.html](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-heater-leads.html), and wired into the whole oven: [viewer-oven.html#build](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)):
 
-1. **Doubled cold lead:** the last ~70 mm of the lead is the same kanthal folded in half and twisted, with 10-12 porcelain beads over it, through the Ø10 lead hole in 03.
-2. **High-temp butt splice:** a Crimp Supply 12-10 AWG high-temp butt splice (about Ø6 mm), crimped on the bench, joins the kanthal to 12 AWG MG wire (450 °C). No screw. The splice sits in the 25 mm chamber between 03 and 04.
-3. **Out through 04:** the MG wire runs down through a Skutt porcelain insulator in each Ø12 lead hole in 04 (r 40, at 143 and 182.5 deg), with a stainless P-clip as strain relief past the joint.
+1. **Doubled cold lead:** the last ~70 mm of the lead is the same kanthal folded in half and twisted, with 10-12 porcelain beads (7.4 mm wide, 3.2 mm bore) over it, through the Ø10 lead hole in 03.
+2. **High-temp butt splice:** a Crimp Supply 12-10 AWG high-temp butt splice (about Ø6 mm), crimped on the bench, joins the kanthal to 14 AWG MG wire (KToyeang, 450 °C; fine under about 1500 W at 120 V, the heater wattage is not recorded yet). No screw. The splice sits in the 25 mm chamber between 03 and 04.
+3. **Out through 04:** the MG wire runs down through a Skutt porcelain insulator (body Ø11.3, lip Ø22.3) in each Ø12 lead hole in 04 (r 40, at 143 and 182.5 deg), with a stainless P-clip as strain relief past the joint.
 4. **Controller box:** the MG wire lands on a steatite terminal block with stainless hardware (Tempco EHD-108-101); regular wire runs on to the SSR.
 
-**Replaced:** the 1-way porcelain terminal blocks this guide used to name. On the 2026-11-20 prototype the block went black, its brass screw oxidized, the porcelain cracked and the single-strand kanthal lead melted into a ball: the lead ran as hot as the coil all the way to the screw, the oxide raised the contact resistance and the joint heated itself. Photos: [burnt block, screw side](Wiring/burnt_block_2026-11-20_a.jpg), [burnt block in the oven](Wiring/burnt_block_2026-11-20_b.jpg); the full write-up is in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md).
+**No terminal block inside the oven.** On the 2026-11-20 prototype a porcelain terminal block in the oven went black, its brass screw oxidized, the porcelain cracked and the single-strand kanthal lead melted into a ball: the lead ran as hot as the coil all the way to the screw, the oxide raised the contact resistance and the joint heated itself. Photos: [burnt block, screw side](Wiring/burnt_block_2026-11-20_a.jpg), [burnt block in the oven](Wiring/burnt_block_2026-11-20_b.jpg); the full write-up is in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md).
 
 ---
 
@@ -126,7 +126,7 @@ That's it. No menus. No confusion. No manual needed.
 | Set temp below 100°F | Blocked by SLL |
 | Access PID settings | Blocked by LCK |
 | Access initial settings menu | Blocked by LCK |
-| Factory reset | No such feature exists |
+| Reset to defaults | No such feature exists |
 | Accidentally change settings | Impossible |
 
 Settings survive power outages (stored in EEPROM / non-volatile memory).

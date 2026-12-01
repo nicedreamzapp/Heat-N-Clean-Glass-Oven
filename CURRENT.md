@@ -1,10 +1,10 @@
-# CURRENT: the only files to build from (2026-11-29)
+# CURRENT: the only files to build from (2026-12-01)
 
 Everything older was moved OFF GitHub to the local folder `Desktop/PROJECTS/Heat-N-Clean-ARCHIVE (old, do not build from)`. Never render, measure or build from it.
 
 | Page | What it is |
 |---|---|
-| viewer-oven.html | ONE page for everything (2026-11-28: orange weld nuts in their parts, hinge at 292.5°, "Old vs new" build plan button): tabs Build animation / Whole oven / Base / Lid in one scene, "Cut in half" works on every tab, also while the build plays (play / pause / restart); hash `#build,cut` `#whole,separated` `#base,assembled,cut` `#lid` |
+| viewer-oven.html | ONE page for everything (orange weld nuts in their parts, hinge at 292.5°, the whole build with wiring, insulation packing and pain points at #build): tabs Build animation / Whole oven / Base / Lid in one scene, "Cut in half" works on every tab, also while the build plays (play / pause / restart); hash `#build,cut` `#whole,separated` `#base,assembled,cut` `#lid` |
 | viewer-base-full.html | Base, every part, cut in half, measurements |
 | viewer-base-assembly.html | Base, step-by-step build |
 | viewer-lid-full.html | Lid, every part, cut in half |
@@ -15,7 +15,7 @@ Everything older was moved OFF GitHub to the local folder `Desktop/PROJECTS/Heat
 | Oven_All_Parts_2026-11-28.png | Letter-size sheet, every part laid out, EN + 中文, orange weld nuts, H1/H2/H3 (made by viewer-parts-sheet.html, headless), 2026-11-28 |
 | Renders/product_2026-11-29/ | Photoreal stills from the 2026-11-28 CAD (weld nuts, 5 loose bottom nuts, hinge H1/H2/H3 at 292.5°, no insulation) `oven_lid_open/closed_2026-11-29.png` (`Scripts/render_product_2026-11-29.py`, LID=100 / LID=0, AZ=78.1, 512 samples) and hero on the tray `hero_tray_lid_open/closed_2026-11-29.png` (`Scripts/render_hero_tray_2026-11-29.py`, AZ=84, MARGIN 0.03 / 0.05, 384 samples; the controller box there is still a concept, no CAD) |
 | Renders/top_down_simple_2026-11-29.png | Top-down wall layers, each measurement inside its ring (`Scripts/draw_top_down_simple.py`) |
-| FAB_PACKAGE_2026-11-28/ | Machining files (14 parts, weld nuts part of 01/03/06/09, hinge H1/H2/H3), bilingual README, **BUILD_PLAN.md** (old way vs new way + measured tight spots), fit_check.txt |
+| FAB_PACKAGE_2026-11-28/ | Machining files (14 parts, weld nuts part of 01/03/06/09, hinge H1/H2/H3), bilingual README, **BUILD_PLAN.md** (build steps + measured tight spots), fit_check.txt |
 | PRINT_SET_2026-11-28/ | Plastic fit/display print set, `Scripts/build_print_set.py` (README + zip) |
 
 Meshes: `viewer-full/` (base) and `viewer-lid-full/` (lid). Those are the approved shapes, all written by `Scripts/build_current_package.py` from the package (parts, tray, spacer rings) or moved by it (bolts), or drawn by it at true size (feet, M5 leg screws, since 2026-11-12 5:19 AM); the ceramic core and base disk are drawn at the real measured size (R2: core 90.4 on a 4.9 base disk = 95.3), the lid disk does not change size.
@@ -84,3 +84,6 @@ Viewers rebuilt at the same links: viewer-oven.html (+ #build, step texts EN + �
 
 ## 2026-12-01: butt splice labels everywhere
 Nickel crimp / Skutt element connector labels replaced by the 11-21 Crimp Supply 12-10 AWG high-temp butt splice (Amazon B00NV6QXII, 50-pack, $13.81, about Ø6 mm) in Controller_Setup_Guide, Wiring/Heater_Leads.md, viewer-oven.html, wiring-diagram.html and the heater-leads viewer template (drawn splice now Ø6). Matt: update everything. Nothing physical changed.
+
+## 2026-12-01 (Matt 3:03 AM "go over everything and update all things now"): FULL AUDIT, every page matches the parts we actually have
+No metal geometry changed. Fixed: porcelain beads drawn and written at the measured 7.4 OD / 3.2 bore (were 8 / 3, "steatite") in viewer-oven, wiring-diagram, the heater-leads template; Skutt insulator drawn at the measured lip Ø22.3 / body Ø11.3 / bore Ø5.0; MG wire is the bought KToyeang 14 AWG (B0D8BB2XW6) everywhere (was 12 AWG / Supco), with "fine under ~1500 W at 120 V, heater wattage not recorded"; leftover "crimp" step text and labels now say high-temp butt splice. Wiring/Heater_Leads.md rewritten as the current build only (no terminal block inside the oven, bought parts with real prices, ~$43 for both leads). Controller_Setup_Guide: 14 AWG, steatite block marked not bought, lead cost. PARTS_LIST (via make_parts_list.py): heater wiring table added (beads, splices, MG, insulators, P-clips, thermocouple, ~930 °F thermal fuse), feet marked not bought, no history wording. BUILD_PLAN (Scripts + FAB copy): steps 13-14 in the real order (core, then pack around it), 3 wires fed at step 9, tight spot #2 as a plain measurement. Package README: 04 lead holes listed. Pain point p2: 4.6 mm to the loose nuts, no "solved/now". viewer-base-assembly: packing under and around, splices. Wiring diagram: build-step texts re-synced from viewer-oven (core step 14 -> 13), insulation gap note, feet sizes. Parts sheet: bolt label EN = 中文, feet sizes. TARGET_PRICE: 24 weld nuts / 5 loose nuts, the resolved "01 ships with 03" note removed, heater lead and feet costs, current viewer links. print-list.html rebuilt for PRINT_SET_2026-11-28 (no ceramic feet, real hinge, 4 spacer types; no pictures until new ones are made). PRINT_SET 04 STL re-copied from the package (it still had the old holes). Removed: the unused pre-cut pad mesh (viewer-full/pad.glb, its export in build_current_package.py and its check), the build MP4 render, the README video link. heater-leads viewer rebuilt.

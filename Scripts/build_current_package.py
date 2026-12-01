@@ -493,13 +493,7 @@ for i_, ang in enumerate(BOLT):
     m_.apply_transform(trimesh.transformations.rotation_matrix(math.radians(ang), [0, 0, 1]))
     nm = "n%d_%s" % (i_, ("%.1f" % ang).rstrip("0").rstrip(".")); NB.add_geometry(m_, node_name=nm, geom_name=nm)
 NB.export(os.path.join(ROOT, "viewer-full", "nuts_bot.glb"))
-# bottom insulation pad: 12.7 (1/2") ceramic fibre blanket on the 04 floor, Ø96 (inside the M5 leg screw heads at r 49.75
-# and the bottom bolt tips at r 53), notched Ø23.5 round the 2 Skutt insulator lips (Ø22.3 at r 40, 143 / 182.5 deg), cut in
-# 2 halves along 69 / 249 deg (between the leads and clear of every bolt) so each half rolls up and passes 03's Ø72.5 hole.
-_pad = Pos(0, 0, -31.5) * Cylinder(48.0, 12.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
-_pad = cut_all(_pad, [vhole(a, HP.lead_hole_r04_new, 11.75, -40, -10) for a in HP.lead_hole_angles04])
-_cutter = Rot(0, 0, 69.0) * Box(200.0, 1.0, 100.0)
-_tmp = os.path.join(OUT, "_pad.stl"); export_stl(solid(_pad - _cutter), _tmp); trimesh.load(_tmp).export(os.path.join(ROOT, "viewer-full", "pad.glb")); os.remove(_tmp)
+# (no bottom insulation pad: the insulation is ceramic fabric packed by hand at 3 build steps, see viewer-packing.js)
 # ceramic spacer rings between the tubes (we supply them; not in the machining package): rebuilt at the new size,
 # 6 Ø6.6 bolt holes on their bolt ring. 2026-11-10 (Matt): all five rings 10 mm, centred on their bolts (body rings were 14)
 SPACERS = {"viewer-full/spacer_bot": (-31.7, -19.0, -24.0),   # 2026-11-28 (Matt 10:28 AM "Yes, 12.7 mm"): bottom ring 12.7 tall from the 04 floor so its holes sit on the -24 line (10 mm at -29 rested on the floor 2.7 low)
