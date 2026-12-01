@@ -235,7 +235,7 @@ function box(cx,cy,cz,sx,sy,sz,mat){ const m=new THREE.Mesh(new THREE.BoxGeometr
 const blabels=[]; function L(parent,text,pos,steps){ const sp=makeLabel(text); sp.userData.w=sp.scale.x; sp.userData.h=sp.scale.y; sp.position.copy(pos); sp.userData.steps=steps; sp.visible=false; parent.add(sp); blabels.push(sp); return sp; }
 // Skutt porcelain insulators: part of 04 from step 7
 const buildOnly=[], coreOrig=[];   // wiring parts on 04 and the core: shown on the build tab only, so Whole/Base/Lid stay as they were
-if(byF['04']){ const g=new THREE.Group(); buildOnly.push(g); for(const a of [...LOW,TC04]){ const p=P(R04,a,0); g.add(zcyl(11.15,CAP_TOP,CAP_TOP+3,p,mPorc)); g.add(zcyl(5.65,CAP_TOP-8,CAP_TOP,p,mPorc)); } byF['04'].m.add(xray(em0(g))); }
+if(byF['04']){ const g=new THREE.Group(); buildOnly.push(g); for(const a of [...LOW,TC04]){ const p=P(R04,a,0); g.add(zcyl(11.15,CAP_TOP,CAP_TOP+3,p,mPorc)); g.add(zcyl(5.65,CAP_TOP-19,CAP_TOP,p,mPorc)); } byF['04'].m.add(xray(em0(g))); }
 // the C1 core (PRINT_SET STL) with its kanthal coil, doubled leads, beads and butt splices, plus the MG wire down out of the oven: all part of the core from its step
 const c1g=await new Promise(res=>new STLLoader().load('PRINT_SET_2026-11-28/STL/C1_Ceramic_Heater_Core.stl',res,undefined,()=>res(null)));
 let CZ=4.46;

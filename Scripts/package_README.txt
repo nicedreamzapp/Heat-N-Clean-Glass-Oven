@@ -9,7 +9,7 @@ PARTS
   01 Inner Wall Tube            0.8 mm 304/430 SS   7 weld nuts inside (top ring 5 + hinge 2); bottom ring holes bare
   02 Outer Perforated Tube      1.2 mm 304 SS
   03 Support Ring               0.8 mm 304/430 SS   5 weld nuts inside the bolt wall (seat ring)
-  04 Bottom Cap                 1.2 mm 304 SS       2 heater lead holes Ø12 at r 40 (143 / 182.5 deg), TC hole at 315 deg
+  04 Bottom Cap                 1.2 mm 304 SS       3 Skutt insulator holes Ø12 at r 40 (143 / 182.5 deg leads, 314.6 deg thermocouple)
   05 One-Piece Top Cap          1.2 mm 304 SS       5 bolt tabs + hinge pad at 292.5 deg
   06 Lid Inner Tube             0.8 mm 304/430 SS   5 weld nuts inside (upper lid ring)
   07 Lid Outer Perforated Tube  1.2 mm 304 SS
@@ -31,7 +31,7 @@ WELD NUTS (your shop welds them in)
 BOLTS AND LEGS
   Every bolt ring (top, bottom, seat, lower lid, upper lid) has 5 M6 bolts at 41.5 / 113.5 / 185.5 / 257.5 / 329.5 deg.
   01's bottom row takes 5 loose ISO 4032 M6 nuts (we hold them during assembly). Legs: 3 ceramic feet at 5.5 / 125.5 /
-  245.5 deg on Ø108, M5 x 40 leg screws. Hinge centred at 292.5 deg, opposite the handle.
+  245.5 deg on Ø108, each 38.1 mm (1.5 in) tall (Ø28 x 5 base + Ø20 post, Ø5.5 hole), M5 x 50 leg screws. Hinge centred at 292.5 deg, opposite the handle.
 
 ASSEMBLY
   Every part ships separate; all assembly happens here in the US. Weld the nuts into each part, nothing needs a special
@@ -50,7 +50,7 @@ ASSEMBLY
   01 内壁管          0.8 mm 304/430 不锈钢   内侧 7 颗焊接螺母（顶圈 5 + 合页 2）；底圈孔不焊螺母
   02 外冲孔管        1.2 mm 304 不锈钢
   03 支撑环          0.8 mm 304/430 不锈钢   螺栓墙内侧 5 颗焊接螺母（座圈）
-  04 底盖            1.2 mm 304 不锈钢       2 个加热引线孔 Ø12，r 40（143 / 182.5 度），热电偶孔 315 度
+  04 底盖            1.2 mm 304 不锈钢       3 个 Skutt 绝缘子孔 Ø12，r 40（143 / 182.5 度加热引线，314.6 度热电偶）
   05 一体顶盖        1.2 mm 304 不锈钢       5 个螺栓耳 + 292.5 度合页座
   06 盖子内管        0.8 mm 304/430 不锈钢   内侧 5 颗焊接螺母（盖子上圈）
   07 盖子外冲孔管    1.2 mm 304 不锈钢
@@ -70,7 +70,7 @@ ASSEMBLY
 
 螺栓和脚
   每圈螺栓（顶圈、底圈、座圈、盖子下圈、盖子上圈）5 颗 M6，在 41.5 / 113.5 / 185.5 / 257.5 / 329.5 度。
-  01 底圈用 5 颗散装 ISO 4032 M6 螺母（组装时我们扶住）。3 个陶瓷脚在 Ø108 圆上 5.5 / 125.5 / 245.5 度，M5 x 40 脚螺丝。
+  01 底圈用 5 颗散装 ISO 4032 M6 螺母（组装时我们扶住）。3 个陶瓷脚在 Ø108 圆上 5.5 / 125.5 / 245.5 度，每个高 38.1 mm（1.5 英寸）（Ø28 x 5 底座 + Ø20 立柱，Ø5.5 孔），M5 x 50 脚螺丝。
   合页中心在 292.5 度，正对提手。
 
 组装

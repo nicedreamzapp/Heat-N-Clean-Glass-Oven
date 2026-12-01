@@ -21,7 +21,7 @@ The top cap ring (ceramic OD to the 05 cap edge) is 20.0 mm so the smallest glas
 | H1 | Hinge Body Leaf | 合页本体页 | 304 SS | at 292.5° on the 05 hinge pad, 28 wide, 2 radial M6 (286.5/298.5°) with Ø13 spot faces, 2 outer knuckles Ø12 | 31.1 × 23.3 × 46.2 | 5.40 |
 | H2 | Hinge Lid Leaf | 合页盖子页 | 304 SS | middle knuckle Ø12 + 2 side wings, 2 radial M6 (274.1/310.9°) into the 09 weld nuts | 53.7 × 30.3 × 20.0 | 4.14 |
 | H3 | Hinge Pin | 合页销 | Ø6 304 SS rod | 29 long + Ø10 x 1.5 head; H1 holes Ø6.1, H2 Ø6.4 | 31.2 × 19.1 × 10.0 | 0.94 |
-| 14 | Steel Tray | 钢托盘 | 3 mm steel | 3 leg holes Ø5.5 (M5) on Ø108 at 5.5/125.5/245.5° (even 120°), the 25 mm feet meet the 04 floor exactly | 394.5 × 204.5 × 27.0 | 298.93 |
+| 14 | Steel Tray | 钢托盘 | 3 mm steel | 3 leg holes Ø5.5 (M5) on Ø108 at 5.5/125.5/245.5° (even 120°), the 38.1 mm (1.5 in) feet meet the 04 floor exactly; tray is 13.1 mm lower than before | 394.5 × 204.5 × 27.0 | 298.93 |
 
 We supply (not in the machining package):
 
@@ -31,13 +31,13 @@ We supply (not in the machining package):
 | Ceramic base disk | 1 | Ø92.5, 4.9 thick (core + base = 95.3, measured) |
 | Ceramic lid disk | 1 | Ø92.5 with raised centre |
 | Ceramic spacer rings | 5 | ID 124.1 / OD 129.3 (wall 2.6); 10 mm tall except the bottom ring, 12.7 mm (z -31.7..-19.0, stands on the 04 floor with its holes on the -24 bolt line); 5 Ø6.6 holes each, the top and the lower lid ring +2 hinge holes |
-| Ceramic feet (not bought yet) | 3 | Ø28 base / Ø20 post, 25 tall, Ø5.5 hole; on Ø108 leg circle at 5.5/125.5/245.5° (120° apart), M5 leg screws |
+| Ceramic feet (not bought yet) | 3 | Ø28 base / Ø20 post, 38.1 (1.5 in) tall, Ø5.5 hole; on Ø108 leg circle at 5.5/125.5/245.5° (120° apart), M5 leg screws |
 | M6 bolts, A2 stainless | 29 | 25 ring bolts (5 per ring × 5 rings, 41.5° + n × 72°) + hinge: 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 24 thread into weld nuts, the 5 bottom bolts of 01 take loose nuts (next row) |
 | M6 projection weld nuts, DIN 929, A2 stainless | 24 | welded by Alice's shop inside 01 (7), 03 (5), 06 (5), 09 (7); part of those parts in the files |
 | Loose M6 hex nuts, ISO 4032, A2 stainless (10 AF x 5.2), no washers | 5 | on 01's bottom bolt row (z -24); held from above through 03's Ø72.5 hole |
 | Ceramic insulation fabric | as needed (packed) | white ceramic fibre, packed tight with a tool in 3 places, in this order: under the ceramic base disk before it goes on (through 03's Ø72.5 centre hole down to the 04 floor); then, after the base disk AND the wound core are in, the ring around the base disk and the bottom of the coil (base disk to the 01 wall, 14.6 mm); then all around the coil and kanthal up under the cap ring right before the top cap goes on (14.6 mm gap, 9.6 mm at each top weld nut); no pre-cut pad |
 | M4 screws | 2 | handle |
-| Leg screws M5 x 40 | 3 | socket head ISO 4762, A2 stainless, + M5 washer + nut under the tray |
+| Leg screws M5 x 50 | 3 | socket head ISO 4762, A2 stainless, + M5 washer + nut under the tray |
 
 Heater wiring (details and sources: [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md), [Controller_Setup_Guide.md](Controller_Setup_Guide.md)):
 

@@ -183,7 +183,7 @@ C5 (4 rings 10 mm tall: seat, top, 2 lid; the bottom ring C5B is 12.7 tall, hole
 C6: post 20 x 20 on a base 28 x 5 (25 tall), leg screw hole 5.5 through (M5). 立柱 20 x 20，底座 28 x 5（高 25），通孔 5.5 用于 M5 脚螺丝。
 
 FASTENERS NOT INCLUDED, BUY THEM: {5*len(BOLT)} M6 bolts for the rings + 2 M6 x 16 + 2 M6 x 18 for the hinge + 5 loose M6 nuts for 01's bottom row (every other nut is
-part of its part), 2 M4 screws (handle), 3 leg screws M5 x 40 socket head + washers + nuts.
+part of its part), 2 M4 screws (handle), 3 leg screws M5 x 50 socket head + washers + nuts.
 紧固件不包含，请购买：圈螺栓 {5*len(BOLT)} 颗 M6，合页 2 颗 M6 x 16 + 2 颗 M6 x 18 + 01 底圈 5 颗散装 M6 螺母（其余螺母是零件的一部分），2 个 M4 螺丝（提手），3 个 M5 x 40 内六角脚螺丝 + 垫片 + 螺母。
 
 Part 14 Steel Tray is NOT in this round (it stays in the design).
