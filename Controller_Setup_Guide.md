@@ -28,7 +28,7 @@ Customer can ONLY change the target temperature. All other settings are locked.
 ```
 Wall Power (120V AC) → On/Off Switch → DH48S Timer → REX-C100 Power
                                                         ↓
-                                              REX-C100 SSR Output → SSR → steatite terminal block → MG wire → nickel crimp → doubled kanthal lead → Kanthal Coil
+                                              REX-C100 SSR Output → SSR → steatite terminal block → MG wire → high-temp butt splice → doubled kanthal lead → Kanthal Coil
                                                         ↓
                                               K-Type Thermocouple ← Oven Chamber
 ```
@@ -38,7 +38,7 @@ Wall Power (120V AC) → On/Off Switch → DH48S Timer → REX-C100 Power
 Each kanthal coil lead connects like this (full build, parts and sources: [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md); 3D: [viewer-heater-leads.html](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-heater-leads.html), and wired into the whole oven: [viewer-oven.html#build](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)):
 
 1. **Doubled cold lead:** the last ~70 mm of the lead is the same kanthal folded in half and twisted, with 10-12 porcelain beads over it, through the Ø10 lead hole in 03.
-2. **Nickel crimp:** a nickel-plated crimp (Skutt element connector or a 12-10 AWG high-temp butt splice) joins the kanthal to 12 AWG MG wire (450 °C). No screw. The crimp sits in the 25 mm chamber between 03 and 04.
+2. **High-temp butt splice:** a Crimp Supply 12-10 AWG high-temp butt splice (about Ø6 mm), crimped on the bench, joins the kanthal to 12 AWG MG wire (450 °C). No screw. The splice sits in the 25 mm chamber between 03 and 04.
 3. **Out through 04:** the MG wire runs down through a Skutt porcelain insulator in each Ø12 lead hole in 04 (r 40, at 143 and 182.5 deg), with a stainless P-clip as strain relief past the joint.
 4. **Controller box:** the MG wire lands on a steatite terminal block with stainless hardware (Tempco EHD-108-101); regular wire runs on to the SSR.
 

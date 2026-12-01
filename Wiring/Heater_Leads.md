@@ -57,7 +57,7 @@ first, then makes the joint. None of them clamp kanthal under a brass screw agai
 | Brass-screw porcelain block (what burned) | ~200-240 C at the screw |
 | Steatite block with stainless hardware | ~450 C |
 | MG (mica/fiberglass) high-temp wire | 450 C |
-| Nickel-plated crimp splice | ~650 C |
+| High-temp butt splice | ~650 C |
 | Steatite / porcelain beads | ~1200 C |
 
 **Recommended build, per lead:**
@@ -67,16 +67,16 @@ first, then makes the joint. None of them clamp kanthal under a brass screw agai
    over the twist. Beads keep the wire spaced and don't fray or hold moisture like fiber sleeve.
 2. **Through 03:** the beaded lead passes straight through the Ø10 lead hole in the 03 support ring (1 mm clear around the 8 mm beads).
    The beads keep the kanthal off the steel edge, the way kilns pass beaded leads through brick.
-3. **The joint:** on the bench, before the core goes in, crimp a nickel-plated kiln element
-   connector (or a 12-10 AWG high-temp butt splice) onto it, with 12 AWG MG wire in the other end.
-   No screw. Use an uninsulated-terminal crimper. Then feed the crimp and MG wire down through the Ø10
-   hole in 03 (the crimp passes), so the joint sits in the 25 mm chamber between 03 and 04.
+3. **The joint:** on the bench, before the core goes in, crimp a 12-10 AWG high-temp butt splice
+   (Crimp Supply, about Ø6 mm) onto it, with 12 AWG MG wire in the other end.
+   No screw. Use an uninsulated-terminal crimper. Then feed the splice and MG wire down through the Ø10
+   hole in 03 (the splice passes), so the joint sits in the 25 mm chamber between 03 and 04.
 4. **Out through 04:** a Skutt porcelain kiln insulator (body Ø11.3 measured, bore Ø5.0, lip Ø22.3, $1.50) sits in each
    Ø12 lead hole in the 04 bottom cap, lip on the floor and body pointing down out of the oven. The
    MG wire runs down through it.
 5. **To the controller:** in the controller box, the MG wire lands on a steatite terminal block with
    stainless hardware, then regular wire runs to the SSR.
-6. **Strain relief:** a stainless P-clip on the MG wire past the joint, so the crimp never carries load.
+6. **Strain relief:** a stainless P-clip on the MG wire past the joint, so the splice never carries load.
 
 **Lead holes (changed 2026-11-20 for the Skutt insulator):** 145 and 173 deg. 03: Ø10 at r 53.5 (Ø8 until 2026-11-21; widened so the 8 mm beads pass, 1.25 mm of metal left to the riser and 1.35 mm to the bolt wall).
 04: Ø12 at r 40, at 143 and 182.5 deg (moved 2026-12-01 so the insulators have room from each other and from the nuts; each lead bends from its 03 hole down to its 04 insulator in the 25 mm chamber). The 22.3 mm lips are
@@ -96,13 +96,12 @@ Avoid: brass or zinc-plated screws on kanthal, porcelain wire nuts (they loosen 
 |---|---|---|
 | Porcelain beads, 3 mm bore, 8 mm wide, 1000 C | uxcell 200-pc tapered beads, Amazon B07WLWXHWS | ~$10 |
 | Skutt porcelain insulator (ELPINS) | The Ceramic Shop, theceramicshop.com/product/7877/porcelain-insulator | $1.50 ea |
-| Element crimp connectors | Skutt element connectors (6 pack), or Crimp Supply 12-10 high-temp butt splices | $8-22 |
+| High-temp butt splice, 12-10 AWG, about Ø6 mm | Crimp Supply 50-pack, Amazon B00NV6QXII | $13.81 |
 | 12 AWG MG wire, 450 C | Supco 25 ft, or Nassau by the foot | ~$2.70/ft |
 | Steatite terminal block, stainless hardware | Tempco EHD-108-101 (Zoro) | $10-15 |
 | Stainless P-clips | any hardware supplier | a few $ |
 
 Sources: Skutt element replacement guide (cdn.shopify.com/s/files/1/0272/1968/9606/files/elements.pdf),
-L&L terminal hardware (theceramicshop.com/product/24201), Skutt element connectors
-(theceramicshop.com/product/2497/skutt-element-connectors), Tempco ceramic accessories catalog (tempco.com), Bev Howard kiln
+L&L terminal hardware (theceramicshop.com/product/24201), Tempco ceramic accessories catalog (tempco.com), Bev Howard kiln
 rewiring (bevhoward.com/kiln/KilnWire.htm), Nassau MG wire (nassaunationalcable.com), Crimp Supply
-high-temp butt splices (crimpsupply.com). Prices are from the research date and may change.
+high-temp butt splices (crimpsupply.com, Amazon B00NV6QXII). Prices are from the research date and may change.

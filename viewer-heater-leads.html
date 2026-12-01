@@ -33,7 +33,7 @@ canvas{display:block}
  <span><i style="background:#e0782a"></i>kanthal (coil and its doubled lead, one wire)</span>
  <span><i style="background:#ffffff;border:1px solid #999"></i>steatite beads</span>
  <span><i style="background:#f5f0e0;border:1px solid #999"></i>Skutt porcelain insulators</span>
- <span><i style="background:#9fb3c8"></i>nickel crimp</span>
+ <span><i style="background:#9fb3c8"></i>high-temp butt splice</span>
  <span><i style="background:#f4f4f4;border:1px solid #bbb"></i>MG high-temp wire</span>
  <span><i style="background:#9aa4ae"></i>steel parts</span>
  <span><i style="background:#8a6d4a"></i>thermocouple</span>
@@ -130,7 +130,7 @@ function lead(center){
     const b=new THREE.Mesh(new THREE.CylinderGeometry(4,3,7,20),mBead);b.position.copy(p);b.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),c.getTangentAt(t));beadG.add(b)}
 }
 // leads: down the insulation space and through 03 (Ø10, r 53.5); the crimp sits in the chamber under 03 (Matt 11/20).
-// It is crimped on the bench first, then crimp + MG wire feed down through the Ø10 hole in 03 (crimp Ø4.8 passes).
+// It is crimped on the bench first, then crimp + MG wire feed down through the Ø10 hole in 03 (butt splice Ø6 passes).
 function leadPath(a,top){return [...top,P(WIRE_R,a,PLATE_TOP),P(WIRE_R,a,-11)]}
 lead(leadPath(LEADS[0],[P(R,LEADS[0],Z0),P(49,LEADS[0],Z0-2),P(WIRE_R,LEADS[0],Z0-5)]));
 lead(leadPath(LEADS[1],[P(R,LEADS[1],Z1),P(50,LEADS[1],Z1-3),P(50.5,LEADS[1],(Z0+Z1)/2),P(51.5,LEADS[1],Z0+2),P(WIRE_R,LEADS[1],Z0-5)]));
@@ -143,9 +143,9 @@ L(beadG,'Steatite beads over the twisted lead',P(WIRE_R+3,LEADS[0],Z0-3));
 // joint in the chamber under 03: crimp standing in the 25 mm space, MG wire down through the 04 insulator and out
 const g5=G(); const UNDER=CAP_BOT-10;
 for(let i=0;i<2;i++){const a=LEADS[i],b=LOW[i];
-  g5.add(zcyl(2.4,-23,-12,P(WIRE_R,a,0),mCrimp));
+  g5.add(zcyl(3,-23,-12,P(WIRE_R,a,0),mCrimp));
   g5.add(tube([P(WIRE_R,a,-23),P((WIRE_R+R04)/2+3,(a+b)/2,-26),P(R04,b,CAP_TOP+1),P(R04,b,UNDER+2),P(R04+3,b,UNDER),P(R04+40,b-4,UNDER),P(R04+70,b-6,UNDER)],1.6,mMG,140))}
-L(g5,'Nickel crimp in the chamber under 03 (kanthal in, MG wire out)',P(WIRE_R+5,LEADS[1],-17));
+L(g5,'High-temp butt splice in the chamber under 03 (kanthal in, MG wire out)',P(WIRE_R+5,LEADS[1],-17));
 L(g5,'MG wire out through the 04 insulator to the controller box',P(R04+66,LOW[0]-6,UNDER-5));
 
 const STEPS=[
@@ -159,7 +159,7 @@ const STEPS=[
  ['Seat bolts','5 seat bolts from outside through outer tube, spacer and inner tube, into the weld nuts on the 03 wall.'],
  ['Base disk','Ceramic base disk onto the raised seat of 03.'],
  ['Core, coil, leads','The C1 core with the kanthal coil in its grooves. Each lead is the same wire, folded in half and twisted. The thermocouple goes in the core temp hole.'],
- ['Beads + crimp on the bench','Steatite beads over each twisted lead, then on the bench each lead is crimped to MG high-temp wire with a nickel crimp. No screw.'],
+ ['Beads + crimp on the bench','Steatite beads over each twisted lead, then on the bench each lead is crimped to MG high-temp wire with a high-temp butt splice. No screw.'],
  ['Feed down','The MG wire and crimp feed down through the Ø10 hole in 03 (the crimp passes), so the crimp sits in the chamber under 03; each lead bends from its 03 hole across to its 04 insulator, and the MG wire goes out through the Skutt insulator in 04 to the controller box. Pack the side insulation and go on with the top cap.'],
 ];
 let cur=STEPS.length-1;
@@ -180,7 +180,7 @@ const PARTS_CU=[
  ['Doubled + twisted lead',[mKan],()=>P(50,173,CZ+34),'The same kanthal as the coil, folded in half and twisted on itself from where the coil stops. Two strands share the current, so the lead runs cool and stops cooking the joint.'],
  ['Porcelain beads',[mBead],()=>P(WIRE_R,159,CZ+4),'Tapered porcelain beads (3 mm hole, 8 mm wide, 7 mm long) strung over the twisted lead through the insulation. Good to about 1000°C, they never fray like fiber sleeve and keep the wire off everything.'],
  ['Beads through 03',[mBead],()=>P(WIRE_R,159,PLATE_TOP-1),'The beaded lead passes straight through the Ø10 hole in the 03 support ring (1 mm clear around the 8 mm beads). The ceramic beads keep the kanthal off the steel edge, the way kilns pass beaded leads through brick.'],
- ['Nickel crimp',[mCrimp],()=>P(WIRE_R,159,-17),'A bare nickel-plated barrel: kanthal in one end, MG wire in the other, squeezed with a crimper on the bench. No screw to oxidize or loosen, good to about 650°C. It sits in the chamber under 03.'],
+ ['High-temp butt splice',[mCrimp],()=>P(WIRE_R,159,-17),'A 12-10 AWG high-temp butt splice (about Ø6 mm): kanthal in one end, MG wire in the other, squeezed with a crimper on the bench. No screw to oxidize or loosen, good to about 650°C. It sits in the chamber under 03.'],
  ['MG high-temp wire',[mMG],()=>P(R04,159,CAP_BOT-10),'Mica and fiberglass insulated power wire, rated 450°C. It carries the power from the crimp out of the oven to the controller box.'],
  ['Skutt insulator in 04',[mPorc],()=>P(R04,159,CAP_BOT-4),'Skutt porcelain kiln insulator ($1.50): body Ø11.3 in the Ø12 hole in 04 (r 40, 143 and 182.5 deg), lip Ø22.3 on the floor, body down out of the oven. Checked clear of 01, the bolts, leg screws and feet. In the controller box the MG wire can land on a steatite block with stainless screws, then normal wire runs to the SSR.'],
  ['Thermocouple',[mTC],()=>P(48,314.6,CZ+8),'The temperature probe goes into the core temp hole (Ø6.4, near the bottom), then down through its own holes in 03 and 04 to the REX-C100.'],
