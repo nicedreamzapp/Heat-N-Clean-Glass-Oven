@@ -94,6 +94,10 @@ lead_hole_r04 = 49.0                                    # through 2026-11-28 (ke
 # lip to the leg screw heads 4.5 (each ~0.35 less if the insulator sits off-centre in its hole). Lead bends from 03 (r 53.5) to 04 in the 25 mm chamber.
 lead_hole_r04_new = 40.0
 lead_hole_angles04 = (143.0, 182.5)
+# 2026-12-01 (Matt: thermocouple exit must look clean, a rubber grommet could get hot): the K-type TC cable leaves 04 through a 3rd Skutt
+# porcelain insulator (spare from the 4 bought), same Ø12 hole, r 40 at 314.6 (right under the core temp hole); forks cut, fed through, spare forks re-crimped.
+# Gaps: 6.9 to the nearest loose bottom nut, 26.9 to a leg screw head, 50.8 to the lead insulators. 03 keeps its Ø6.4 TC hole at r 53.5 / 315.
+tc_hole_04 = (314.6, 40.0)
 lead_hole_d03 = 10.0                                    # 03 lead holes (2026-11-21, Ø8 -> Ø10: the Ø8 tapered porcelain beads pass with 1 mm clear)
 lead_hole_d = 12.0                                      # 04 only (2026-12-01 Matt: real Skutt insulator body measured 11.3 OD / 5.0 bore; 11.5 -> 12.0 so it drops in, measured lip Ø22.3 covers)
 seat_step_r = 47.25                                     # 03 riser = the centering wall line (52 before 2026-11-12)

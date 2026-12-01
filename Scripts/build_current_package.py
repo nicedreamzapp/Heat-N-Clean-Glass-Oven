@@ -95,7 +95,7 @@ R_WIRE = G["wire_r"]                      # inside 03's bolt wall (r 58 until 20
 # 2026-11-20: in 04 the two lead holes were Ø11.5 at r 49 (now Ø12 at r 40, 143/182.5 deg since 2026-12-01) for Skutt porcelain kiln insulators (lip on the floor, body down)
 WIRE04 = [(a, R_WIRE, r) for a, r in WIRE] if GEN == "R2" else [(a, HP.lead_hole_r04, HP.lead_hole_d / 2) if r == LEAD_R03 else (a, R_WIRE, r) for a, r in WIRE]
 if GEN == "2026-11-28":   # 2026-12-01: 04 insulator holes on their own angles/radius for lip room (see hnc_params)
-    WIRE04 = [(a4, HP.lead_hole_r04_new, HP.lead_hole_d / 2) for a4 in HP.lead_hole_angles04] + [w for w in WIRE04 if w[2] != HP.lead_hole_d / 2]
+    WIRE04 = [(a4, HP.lead_hole_r04_new, HP.lead_hole_d / 2) for a4 in HP.lead_hole_angles04] + [(HP.tc_hole_04[0], HP.tc_hole_04[1], HP.lead_hole_d / 2)]   # + TC insulator (replaces the bare Ø6.4 TC hole in 04)
 # 2026-09-30 audit: leg screws at r 65.85 put the M6 head's flats right on 01's inside face (70.85) and its corners
 # 0.8 mm into the wall; moved in to r 64.0 (corners at 69.8, 1 mm clear) in 03, 04 and the tray.
 # 2026-11-08: moved in with the tube, r 60.0 (corners 65.8, same clearance to 03's bolt wall).

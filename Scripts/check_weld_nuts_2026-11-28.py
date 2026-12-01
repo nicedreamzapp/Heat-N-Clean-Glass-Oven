@@ -79,7 +79,7 @@ for k, ns in allnuts.items():
 def vcyl(a, r, rad, z0, z1):
     return Pos(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), z0) * Cylinder(rad, z1 - z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
 leads03 = Compound(children=[vcyl(a, 53.5, 5.0, -6.3, 4.46) for a in HP.lead_hole_angles])
-lips = Compound(children=[vcyl(a, HP.lead_hole_r04_new, 11.15, -31.7, -28.7) for a in HP.lead_hole_angles04])
+lips = Compound(children=[vcyl(a, HP.lead_hole_r04_new, 11.15, -31.7, -28.7) for a in HP.lead_hole_angles04] + [vcyl(HP.tc_hole_04[0], HP.tc_hole_04[1], 11.15, -31.7, -28.7)])   # 2 leads + TC
 lead_col = Compound(children=[vcyl(a, 53.5, 4.0, -28.7, -6.3) for a in HP.lead_hole_angles] + [vcyl(a, HP.lead_hole_r04_new, 4.0, -28.7, -6.3) for a in HP.lead_hole_angles04])   # Ø8 envelope round the butt splice (about Ø6) at both path ends (03 hole, 04 insulator)
 _l = [vcyl(a, HP.lead_hole_r04_new, 11.15, -31.7, -28.7) for a in HP.lead_hole_angles04]
 say_lip_lip = _l[0].distance_to(_l[1])
