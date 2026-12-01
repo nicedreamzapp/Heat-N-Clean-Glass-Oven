@@ -450,7 +450,7 @@ def _tube_mesh(ri, ro, z0, z1, x, y):
 feet, screws = [], []
 for a in LEGS:
     x, y = LEG_R * math.cos(math.radians(a)), LEG_R * math.sin(math.radians(a))
-    feet += [_tube_mesh(LEG_HR, 14.0, TRAY_TOP, TRAY_TOP + 5.0, x, y), _tube_mesh(LEG_HR, 10.0, TRAY_TOP + 5.0, Z04_BOT, x, y)]
+    feet += [_tube_mesh(LEG_HR, 14.0, TRAY_TOP, TRAY_TOP + 6.0, x, y), _tube_mesh(LEG_HR, 10.0, TRAY_TOP + 6.0, Z04_BOT, x, y)]   # C6 2026-12-01: base 6
     zt = TRAY_TOP - 3.0                                         # tray underside
     nut = _cyl_mesh(8.0 / math.sqrt(3), zt - 1.0 - 4.7, zt - 1.0, x, y, sections=6)
     nut.apply_transform(trimesh.transformations.rotation_matrix(math.radians(a), [0, 0, 1], [x, y, 0]))

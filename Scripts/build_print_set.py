@@ -57,9 +57,20 @@ def spacer(h, extra=(), zh=None):   # 5 radial Ø6.6 holes at mid height (zh: ho
     s = ring(ri, ro, 0, h)
     for a in list(BOLT) + list(extra): s -= radial(a, (ri + ro) / 2, h / 2 if zh is None else zh, 3.3, 8)
     return solid(s)
-def foot():      # Ø20 x 20 post on a Ø28 x 5 base, Ø5.5 leg-screw hole through (M5 since 2026-11-12 5:19 AM, Ø6.6 before)
-    f = cyl(14, 5) + cyl(10, 20, 5)
-    return solid(f - cyl(P.leg_hole_d / 2, 30, -1))
+FOOT_H = 38.1     # 2026-12-01 Matt: legs 1.5 in, so the 22 mm Skutt insulators leave ~20 mm above the tray for the wires
+def foot():      # C6, 2026-12-01 "make the perfect ceramic shape": Ø28 x 6 base, Ø20 post, 38.1 tall, Ø5.5 through hole (M5).
+    # Ceramic-friendly: 0.8 chamfers on every outer edge and a 1.0 x 45 deg step where the post meets the base (no sharp
+    # inside corner to crack from), 0.5 chamfer at both hole ends so the screw and washer don't chip the edge.
+    r_h, H, Hb = P.leg_hole_d / 2, FOOT_H, 6.0
+    pts = [(r_h + 0.5, 0), (13.2, 0), (14, 0.8), (14, Hb - 0.8), (13.2, Hb), (11.0, Hb), (10.0, Hb + 1.0),
+           (10.0, H - 0.8), (9.2, H), (r_h + 0.5, H), (r_h, H - 0.5), (r_h, 0.5)]
+    with BuildPart() as bp:
+        with BuildSketch(Plane.XZ):
+            with BuildLine():
+                Polyline(*pts, close=True)
+            make_face()
+        revolve(axis=Axis.Z)
+    return solid(bp.part)
 CER = {"C1_Ceramic_Heater_Core": core, "C2_Ceramic_Base_Disk": disk(P.base_disk_t_real), "C3_Ceramic_Lid_Disk": disk(),
        "C5_Spacer_Ring_10mm": spacer(10), "C5B_Spacer_Ring_Bottom_12_7mm": spacer(12.7, zh=7.7), "C5T_Spacer_Ring_Top_Hinge": spacer(10, [P.HINGE_ANGLE_DEG - 6.0, P.HINGE_ANGLE_DEG + 6.0]),
        "C5L_Spacer_Ring_Lower_Lid_Hinge": spacer(10, [P.HINGE_ANGLE_DEG - 18.4, P.HINGE_ANGLE_DEG + 18.4]), "C6_Ceramic_Foot": foot()}
@@ -180,7 +191,7 @@ C1: OD 92.5 / ID 81.5, h {H}; 4 glass slots 10.5 wide x {P.slot_depth} deep, R5.
 C2: OD 92.5, {bd} overall: {bd - 1.5:.1f} body + raised centre 77.0 x 1.0 with a 0.5 taper. 外径 92.5，总厚 {bd}（{bd - 1.5:.1f} 主体 + 中间凸台 77.0 x 1.0，0.5 斜边）。
 C3: OD 92.5, 6.0 overall: 4.5 body + raised centre 77.0 x 1.0 with a 0.5 taper. 外径 92.5，总厚 6.0（4.5 主体 + 中间凸台 77.0 x 1.0，0.5 斜边）。
 C5 (4 rings 10 mm tall: seat, top, 2 lid; the bottom ring C5B is 12.7 tall, holes 7.7 up, so it stands on the 04 floor with its holes on the bolt line): ID {2*SP_RI:.1f} / OD {2*SP_RO:.1f}, {len(BOLT)} radial holes 6.6 at mid height (C5T / C5L: + 2 hinge holes), at {BOLT[0]:g} + n x {BOLT[1]-BOLT[0]:g} deg. C5（4 个垫圈高 10 mm：座、顶、盖子 2 个；底部垫圈 C5B 高 12.7，孔离底 7.7，立在 04 底盖上，孔正对螺栓线）：内径 {2*SP_RI:.1f} / 外径 {2*SP_RO:.1f}，{len(BOLT)} 个径向孔 6.6，位于中间高度，角度 {BOLT[0]:g} + n x {BOLT[1]-BOLT[0]:g} 度。
-C6: post 20 x 20 on a base 28 x 5 (25 tall), leg screw hole 5.5 through (M5). 立柱 20 x 20，底座 28 x 5（高 25），通孔 5.5 用于 M5 脚螺丝。
+C6: Ø28 x 6 base, Ø20 post, 38.1 (1.5 in) tall, Ø5.5 hole through (M5 x 50); 0.8 chamfers on outer edges, 1 mm 45° step at the post, 0.5 chamfer at the hole ends. 底座 Ø28 x 6，立柱 Ø20，总高 38.1（1.5 英寸），通孔 Ø5.5（M5 x 50）；外边倒角 0.8，立柱根部 1 mm 45° 过渡，孔两端倒角 0.5。
 
 FASTENERS NOT INCLUDED, BUY THEM: {5*len(BOLT)} M6 bolts for the rings + 2 M6 x 16 + 2 M6 x 18 for the hinge + 5 loose M6 nuts for 01's bottom row (every other nut is
 part of its part), 2 M4 screws (handle), 3 leg screws M5 x 50 socket head + washers + nuts.

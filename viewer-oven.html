@@ -156,7 +156,7 @@ const STEPS=[
  {add:[],wire:1,d:5,v:'all',t:'40. Thermal fuse (~930°F) on the oven body: it cuts power for good if the controller or SSR fails. The docs don\'t say where on the body or where in the circuit (see the wiring diagram).',z:'炉体上的温度保险丝（约 930°F）：控制器或固态继电器坏了时永久断电。文件没写装在炉体哪里、接在电路哪里（见接线图）。'},
  {add:[],wire:1,d:6,v:'all',on:true,t:'41. Wired. Switch on: the coil heats, the REX-C100 holds the set temperature (100-870°F, locked with LCK 0110), alarm AL1 kills the output at 900°F, and the timer cuts power at 6 hours.',z:'接线完成。打开开关：线圈加热，REX-C100 保持设定温度（100-870°F，LCK 0110 锁定），900°F 时 AL1 报警切断输出，定时器 6 小时断电。'},
 ];
-const DUR=3.6, ANIM=1.5, LIFT=150, OPEN=110, GAP=40, RADIAL=70;
+const DUR=3.6, ANIM=1.5, LIFT=60, OPEN=110, GAP=40, RADIAL=70;
 // per-step start times: normal steps DUR, a step with s.d (the hard part, the loose bottom nuts) longer
 const SD=STEPS.map(s=>s.d||DUR), ST=[]; { let a=0; SD.forEach(d=>{ ST.push(a); a+=d; }); }
 const TOTAL=ST[ST.length-1]+SD[SD.length-1]+2.5, NREAL=STEPS.length;
