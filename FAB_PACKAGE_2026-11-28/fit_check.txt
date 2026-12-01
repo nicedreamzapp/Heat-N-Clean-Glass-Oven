@@ -9,7 +9,7 @@ package: FAB_PACKAGE_2026-11-28
   06 upper lid  core 24.23  base disk 113.04  lid disk 18.88  spacers 0.95
   01 bottom LOOSE core 24.56  base disk 20.12  lid disk 113.48  spacers 0.99
   heater leads: seat nuts to the 03 lead-hole column (Ø10 up to the base disk) 2.10; bottom nuts to the Skutt lips 4.56, to the Ø8 butt-splice envelope in the 03-04 chamber 3.41
-  Skutt insulators (lip Ø22.3 measured 2026-12-01, 04 holes Ø12 at r 40.0 / (143.0, 182.5)): lip to lip 4.73, lips to leg screw heads 4.50
+  Skutt insulators (lip Ø22.3 measured 2026-12-01, 04 holes Ø12 at r 40.0 / (143.0, 182.5) for the leads, plus the thermocouple one at (314.6, 40.0)): lip to lip 4.73, lips to leg screw heads 4.50
   bottom nuts to the M5 leg screw heads 2.59
 4. slide-in checks:
   03 support ring OD r 60.65 vs 01's top + hinge weld nuts (inner face r 55.90, z 55.9..67.4): from the top BLOCKED, 4.75 mm radial overlap; UP from 01's open bottom (bottom row bare) it passes, its top (z 8.50) stops at the seat 47.39 below the top nuts, radial clear to 01 0.20

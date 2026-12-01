@@ -173,9 +173,9 @@ bolt_hole_size = 6.6                  # Ø6.6 (M6 clearance; the bolt rings)
 # Two legs are 12 deg from a bolt (5.5: 36 from both), which at r 54 needs the smaller M5 head (Ø8.5) next to an M6 nut.
 # Was 77.5 / 221.5 / 293.5 (uneven, M6) earlier on 2026-11-12, 40 / 160 / 280 before.
 leg_angles = [5.5, 125.5, 245.5]
-leg_screw = "M5 x 40 socket head cap screw ISO 4762, A2 stainless, + M5 washer + M5 nut"
+leg_screw = "M5 x 50 socket head cap screw ISO 4762, A2 stainless, + M5 washer + M5 nut"
 leg_hole_d = 5.5                      # M5 clearance (ISO 273 medium) in 03, 04, 14 and the feet (Ø6.6 for M6 before)
-tray_drop = 1.2                       # 14 tray 1.2 lower than the Sept 9 solid, so the 25.0 feet fit exactly between the
+tray_drop = 14.3                      # 2026-12-01 Matt: legs 1.5 in (38.1) so the 22 mm Skutt insulators (17.8 below 04) leave ~20 mm for the wires to turn; was 1.2 (25.0 feet). 14 tray 1.2 lower than the Sept 9 solid, so the 25.0 feet fit exactly between the
                                       # tray top (-57.9) and the 04 floor underside (-32.9); they were 1.2 into the 04 floor
 
 # ── Bottom cap (02) ────────────────────────────────────────────────

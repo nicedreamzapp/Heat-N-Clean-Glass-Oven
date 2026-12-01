@@ -455,7 +455,7 @@ for a in LEGS:
     nut = _cyl_mesh(8.0 / math.sqrt(3), zt - 1.0 - 4.7, zt - 1.0, x, y, sections=6)
     nut.apply_transform(trimesh.transformations.rotation_matrix(math.radians(a), [0, 0, 1], [x, y, 0]))
     screws += [_cyl_mesh(4.25, Z04_TOP, Z04_TOP + 5.0, x, y),          # head
-               _cyl_mesh(2.5, Z04_TOP - 40.0, Z04_TOP, x, y),         # shank M5 x 40
+               _cyl_mesh(2.5, Z04_TOP - 50.0, Z04_TOP, x, y),         # shank M5 x 50 (2026-12-01: 38.1 legs)
                _tube_mesh(2.7, 5.0, zt - 1.0, zt, x, y), nut]          # washer, nut
 trimesh.util.concatenate(feet).export(os.path.join(ROOT, "viewer-full", "feet.glb"))
 trimesh.util.concatenate(screws).export(os.path.join(ROOT, "viewer-full", "legscrews.glb"))
