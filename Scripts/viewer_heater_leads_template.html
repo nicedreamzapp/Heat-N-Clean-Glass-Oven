@@ -12,18 +12,18 @@ canvas{display:block}
 #ctl button.on{background:#1f5fb3;color:#fff;border-color:#1f5fb3}
 #key{position:absolute;bottom:12px;left:12px;background:rgba(255,255,255,.92);padding:8px 12px;border-radius:10px;font-size:13px;z-index:10;display:flex;gap:6px 14px;flex-wrap:wrap;max-width:calc(100% - 24px)}
 #key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-#bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.08);z-index:10}#bar i{display:block;height:100%;width:0;background:#1f5fb3}
 .lbl{background:rgba(255,255,255,.94);border:1px solid #c8ccd2;border-radius:6px;padding:2px 7px;font-size:12px;white-space:nowrap;pointer-events:none}
 #parts{position:absolute;top:132px;left:12px;background:rgba(255,255,255,.94);padding:8px 10px;border-radius:10px;display:flex;flex-direction:column;gap:5px;z-index:10;font-size:13px}
 #parts b{font-size:13px;margin-bottom:2px}#parts button{font-size:13px;padding:5px 10px;border-radius:7px;border:1px solid #c8ccd2;background:#fff;cursor:pointer;text-align:left}
 #parts button.on{background:#d08a00;color:#fff;border-color:#d08a00}
+#buildov{position:fixed;inset:0;z-index:50;background:#e8e8ec;display:none}#buildov.on{display:block}#buildov iframe{border:0;width:100%;height:100%;display:block}
+#buildx{position:absolute;right:10px;bottom:12px;z-index:51;font-size:14px;padding:7px 13px;border-radius:9px;border:1px solid #d08a00;background:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
 </head><body>
 <div id="step"><small>Heater coil and lead connection — on the 11-28 oven parts (orange = weld nuts)</small><span id="stxt">Loading the oven parts…</span></div>
 <div id="ctl">
  <button id="play">▶ Play build</button>
- <button id="prev">◀</button><button id="next">▶</button>
  <button id="cut">Cut in half</button>
  <button id="zoom">Zoom to connection</button>
  <button id="labels" class="on">Labels</button>
@@ -39,7 +39,9 @@ canvas{display:block}
  <span><i style="background:#8a6d4a"></i>thermocouple</span>
 </div>
 <div id="parts"><b>Connection parts, close up</b></div>
-<div id="bar"><i></i></div>
+<!-- 2026-12-01 (Matt: "the animation on this is out of order and missing things"): Play build runs the approved build itself,
+     viewer-oven.html#build (41 steps: insulation packing, weld nuts, legs + tray, leads, thermocouple, pain points), so this page can never drift from it. -->
+<div id="buildov"><iframe id="buildf" title="Approved oven build animation"></iframe><button id="buildx">✕ Back to the heater leads</button></div>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -86,8 +88,7 @@ const load=k=>new Promise(res=>loader.load(MODELS[k],g=>{g.scene.traverse(c=>{if
 const mWN=M(0xff7a00,{rough:.45,metal:.45,em:0x7a2c00});   // 2026-11-28: weld nuts, part of their part's glb (mesh "weldnuts")
 const part=async(k,mat,g)=>{const m=await load(k);if(!m)return null;m.traverse(c=>{if(c.isMesh)c.material=c.name.startsWith('weldnuts')?mWN:mat});g.add(m);return m};
 
-// Build order = the approved oven build animation (viewer-oven.html), with the legs moved up to right after 04 (Matt 11/20:
-// legs go on early, so 03 has no leg holes) and the Skutt insulators dropped into 04 before 03 closes the floor off.
+// The parts below are the finished base for the close ups; the build order itself lives only in viewer-oven.html (Play build opens it).
 const g04=G(); await part('04',mSteel,g04); L(g04,'04 Bottom Cap',P(68,125,CAP_TOP-4));
 const R04=40, TC04=314.6;   // 3rd Skutt insulator (2026-12-01) for the thermocouple, hnc_params.tc_hole_04
 for(const a of [...LOW,TC04]){const p=P(R04,a,0);
@@ -150,28 +151,19 @@ for(let i=0;i<2;i++){const a=LEADS[i],b=LOW[i];
 L(g5,'High-temp butt splice in the chamber under 03 (kanthal in, MG wire out)',P(WIRE_R+5,LEADS[1],-17));
 L(g5,'MG wire out through the 04 insulator to the controller box',P(R04+66,LOW[0]-6,UNDER-5));
 
-const STEPS=[
- ['04 + insulators','Bottom Cap 04 on the bench, rim up. The three Skutt porcelain insulators drop into the three Ø12 holes (r 40, at 143 and 182.5 deg for the two heater leads, 314.6 deg for the thermocouple), lip on the floor, body down.'],
- ['Legs','The 3 ceramic feet screw on now, early. The leg screws stand on the 04 floor, so 03 has no leg holes.'],
- ['01 inner tube + 03','Inner Wall Tube 01 (7 orange weld nuts, bottom row bare) stands inside the cap with Support Ring 03 (5 weld nuts) in it: 03 slides UP into 01 from the open bottom, because it cannot come from the top past the top weld nuts. The heater lead holes in 03 sit 2.1 mm from the nearest seat weld nut.'],
- ['Bottom spacer','Bottom ceramic spacer slides down over the inner tube; holes lined up.'],
- ['02 outer tube','Outer Perforated Tube 02 slides down over everything.'],
- ['Bottom bolts','5 bottom M6 bolts from outside: cap rim, outer tube, spacer, inner tube, each into a loose M6 nut (no washer) held from above through 03\'s Ø72.5 hole; the Skutt lips sit 4.6 mm clear of the loose nuts, 4.5 mm from the leg screw heads and 4.7 mm from each other.'],
- ['Seat spacer','Seat ceramic spacer into the gap between the tubes.'],
- ['Seat bolts','5 seat bolts from outside through outer tube, spacer and inner tube, into the weld nuts on the 03 wall.'],
- ['Base disk','Ceramic base disk onto the raised seat of 03.'],
- ['Core, coil, leads','The C1 core with the kanthal coil in its grooves. Each lead is the same wire, folded in half and twisted. The thermocouple (threaded M6 tip) screws into the core temp hole.'],
- ['Beads + splice on the bench','Porcelain beads over each twisted lead, then on the bench each lead is crimped to 14 AWG MG high-temp wire with a high-temp butt splice. No screw.'],
- ['Feed down','The MG wire and splice feed down through the Ø10 hole in 03 (the Ø6 splice passes), so the splice sits in the chamber under 03; each lead bends from its 03 hole across to its 04 insulator, and the MG wire goes out through the Skutt insulator in 04 to the controller box. The thermocouple cable feeds down through 03\'s Ø6.4 hole and out through the third Skutt insulator in 04. Thermocouple: snip off both fork terminals (red + blue), feed the thin braided cable down through 03 and the 04 insulator, then crimp the spare forks from the TC kit back on, same colour on the same wire. Pack the side insulation and go on with the top cap.'],
-];
-let cur=STEPS.length-1;
-const stxt=document.getElementById('stxt'), bar=document.querySelector('#bar i');
-function show(n,anim){cur=n;groups.forEach((g,i)=>{g.visible=i<=n;if(anim&&i===n)g.userData.t0=performance.now()});
-  stxt.innerHTML=`<b>${n+1}/${STEPS.length} ${STEPS[n][0]}.</b> ${STEPS[n][1]}`;bar.style.width=((n+1)/STEPS.length*100)+'%'}
-let timer=null;
-document.getElementById('play').onclick=()=>{clearInterval(timer);show(0,true);let i=0;timer=setInterval(()=>{i++;if(i>=STEPS.length){clearInterval(timer);return}show(i,true)},3600)};
-document.getElementById('prev').onclick=()=>{clearInterval(timer);show(Math.max(0,cur-1),true)};
-document.getElementById('next').onclick=()=>{clearInterval(timer);show(Math.min(STEPS.length-1,cur+1),true)};
+const stxt=document.getElementById('stxt');
+const INTRO='The heater coil and lead connection on the finished base. Tap a part on the left for a close up, or ▶ Play build for the approved build, step for step.';
+function show(){groups.forEach(g=>g.visible=true);stxt.innerHTML=INTRO}
+// Play build = the approved build animation (viewer-oven.html#build), shown full screen over this page
+const ov=document.getElementById('buildov'), bf=document.getElementById('buildf');
+// Matt 12/1 4:03 AM: "the cap in the build animation is way too high it should be closer to the lower build". viewer-oven.html builds the lid
+// LIFT=150 mm above the base; here the same file plays with only that number lowered (LID_LIFT), so every step, word and look stays the approved one.
+const LID_LIFT=60;
+document.getElementById('play').onclick=async()=>{ov.classList.add('on');
+  try{const h=await (await fetch('viewer-oven.html',{cache:'no-cache'})).text(); if(!h.includes('LIFT=150,')) throw 0;
+    bf.srcdoc=h.replace('LIFT=150,','LIFT='+LID_LIFT+',').replace('<head>','<head><base href="'+new URL('viewer-oven.html',location.href).href+'">');}
+  catch(e){bf.removeAttribute('srcdoc');bf.src='viewer-oven.html#build'}};
+document.getElementById('buildx').onclick=()=>{ov.classList.remove('on');bf.removeAttribute('srcdoc');bf.src='about:blank'};
 let zoomed=false;
 const bc=document.getElementById('cut');function setCut(on){clipOn=on;bc.classList.toggle('on',clipOn);mats.forEach(m=>{m.clippingPlanes=clipOn?[clip]:[];m.needsUpdate=true})}
 bc.onclick=()=>{setCut(!clipOn);if(clipOn&&!zoomed){ctl.target.copy(home.t);cam.position.copy(P(330,69,140))}};
@@ -190,7 +182,7 @@ const PARTS_CU=[
 ];
 const partsEl=document.getElementById('parts'); let fly=null, glow=null;
 PARTS_CU.forEach(([name,ms,tf,txt],i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+name;partsEl.appendChild(b);
- b.onclick=()=>{clearInterval(timer);show(STEPS.length-1);setCut(true);
+ b.onclick=()=>{show();setCut(true);
   partsEl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   const t=tf(); fly={t0:performance.now(),ft:ctl.target.clone(),fp:cam.position.clone(),tt:t,tp:t.clone().add(name==='Thermocouple'?P(75,335,18):P(70,69,16))};
   glow=ms; stxt.innerHTML=`<b>${name}.</b> ${txt}`;}});
@@ -198,7 +190,7 @@ const home={t:new THREE.Vector3(0,0,25),p:P(330,159,140)};
 document.getElementById('zoom').onclick=e=>{zoomed=!zoomed;e.target.classList.toggle('on',zoomed);
   if(zoomed){setCut(true);const t=P(WIRE_R,159,-14);ctl.target.copy(t);cam.position.copy(t.clone().add(P(120,69,25)))}else{ctl.target.copy(home.t);cam.position.copy(home.p)}};
 ctl.target.copy(home.t);cam.position.copy(home.p);
-show(STEPS.length-1);
+show();
 const h=location.hash;
 if(h.includes('cut'))bc.click(); if(h.includes('zoom'))document.getElementById('zoom').click(); if(h.includes('play'))document.getElementById('play').click();
 const pm=h.match(/part(\d)/); if(pm) partsEl.querySelectorAll('button')[+pm[1]-1].click();
