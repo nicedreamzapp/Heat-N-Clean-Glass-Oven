@@ -91,7 +91,7 @@ Two strands share the current, so the lead runs far cooler than the coil.
    stainless hardware, then regular wire runs to the SSR.
 
 **MG wire size:** 14 AWG MG wire is fine for a heater under about 1500 W at 120 V (about 12.5 A). The
-heater's wattage is not recorded yet; check it before the first full-power run.
+heater draws about 590 W (about 4.9 A): Kanthal A1, 0.81 mm (20 AWG), 0.86 ohm/ft (2.81 ohm/m); 30 turns on C1 = about 28.5 ft of wire, about 24.5 ohms, about 590 W / 4.9 A at 120 V.
 
 **Build order:** follows the oven build in the 3D: the Skutt insulators (3: two for the leads, one for the thermocouple) go into 04 with the 3 feet before
 01 + 02 + 03 are set into it, then steps 10-18 are the lead assembly above (10 MG wires fed up with ~150 mm spare,

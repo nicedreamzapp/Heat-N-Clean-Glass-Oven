@@ -75,7 +75,7 @@ The 90 mm tall ceramic chamber heats the whole barrel, top to bottom, all the wa
 | Outside | 134.7 mm (5.3 in) across |
 | Temperature | 100 - 870 °F |
 | Power | 120 V AC |
-| Heater | Kanthal coil on a high-alumina ceramic core |
+| Heater | Kanthal A1 0.81 mm (20 AWG) coil, 30 turns (about 28.5 ft, about 24.5 ohms, about 590 W at 120 V) on a high-alumina ceramic core |
 | Body | 304 stainless, brushed |
 
 **Works with:** tower terp slurpers (up to 80 mm barrel), bangers, ball vape heaters, anything that fits the 81.5 mm chamber.
