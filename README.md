@@ -4,7 +4,9 @@
 
 ## ▶ [Watch the oven build itself in 3D](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)
 
-[![Click to watch the oven build itself, part by part, in 3D](Renders/product_2026-11-29/hero_tray_lid_open_2026-11-29.png)](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)
+[![The oven on tray option D, plugged into the single eNail controller. Click to watch the oven build itself in 3D](Renders/tray_controller_2026-12-03/box_hero.jpg)](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)
+
+*Tray option D (concept, not final), single eNail controller via the standard 5-pin plug.*
 
 | 🎬 [**Build animation**](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build) | 🔍 [**Whole oven in 3D**](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#whole) | ⚡ [**Wiring diagram**](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/wiring-diagram.html) |
 |:---:|:---:|:---:|

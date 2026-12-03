@@ -196,3 +196,41 @@ At 100+ units, consider sourcing a custom OEM controller from Alibaba:
 - Send spec: K-type input, SSR output, 100–870°F, 6hr timer, custom logo
 - Expected cost: $12-22/unit at 100 pcs, $6-12/unit at 1000 pcs
 - Ask for UL/ETL certification if selling retail in US
+
+## Single eNail controller option (12/3)
+
+![Oven on tray D plugged into the single eNail controller](Renders/tray_controller_2026-12-03/box_hero.jpg)
+
+The plan being looked at: run the oven from our own single eNail controller box (the rectangular black one) through the same 5-pin plug every Divine Tribe eNail coil uses. Concept only, nothing here is final.
+
+**The controller**
+- Manual: https://ineedhemp.com/wp-content/uploads/2026/08/pid-controller-manual.pdf
+- 48 x 24 PID, K-type thermocouple input by default, 85 to 260 V supply.
+- Relay output on terminals 4 and 5, load capacity 250 W.
+- Box size in the renders (about 88 x 38 x 120 mm) is estimated from the product photos, not measured.
+
+**Why it needs a change before it can run the oven**
+- The oven heater is about 590 W, 4.9 A at 120 V (Kanthal A1 0.81 mm, about 28.5 ft, about 24.5 ohm). The eNail coils are 150 W.
+- So the PID's relay output must switch an SSR (25 A or bigger) that carries the heater, not the heater directly.
+- The fuse and the 5-pin plug and jack contacts must be good for about 5 A.
+- Matt will open a box to see whether an SSR is already inside.
+- Run the PID self-tune once on the oven: long-press the > key until the AT light flashes (hold > for 3 seconds to stop it early).
+
+**5-pin connector, by wire colour** (the pin layout page gives colours, not pin numbers)
+
+| Wire | Goes to |
+|---|---|
+| Blue | Heater lead 1 (power, not polarized) |
+| Blue | Heater lead 2 (power) |
+| Red | Thermocouple + |
+| Black | Thermocouple - |
+| Green | Ground |
+
+The oven has no ground wire yet: add one with a ring terminal on a leg screw.
+
+**Tray option D (with this controller)**
+- 0.8 mm 304 stainless, 270 x 170 mm, R35 corners, oven 85 mm from one end so there is a 100 mm shelf.
+- 7 mm lip turned up with a rolled edge, about 14 mm skirt turned down, silicone U-channel edge trim on the bottom ridge (black or green).
+- Wires go down through a Ø16 hole with a silicone grommet for about 1 mm panel, then out a 20 x 10 mm notch in the back of the skirt, in one braided fiberglass sleeve about 370 mm long to the plug.
+- M5 x 25 penny washers under the tray at each foot to spread the clamp on the thin sheet.
+- CAD and renders: `Tray_Options_2026-12-03/`, scripts `Scripts/*_2026-12-03.py`. The fab package and print set still have the old tray 14.
