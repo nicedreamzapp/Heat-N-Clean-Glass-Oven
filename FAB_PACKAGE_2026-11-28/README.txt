@@ -1,6 +1,6 @@
 Heat & Clean Glass Oven: machining files
 14 metal parts: 01-10, 14, and the hinge H1 / H2 / H3.
-Ceramics to quote too (CERAMICS/ folder, alumina, per oven): 5 spacer rings (1 x C5B bottom 12.7 mm, 2 x C5 10 mm, 1 x C5T top + hinge holes, 1 x C5L lower lid + hinge holes) and 3 x C6 feet. For 100 ovens: 500 rings + 300 feet. The heater core, base disk and lid disk come from our own supplier.
+Ceramics to quote too (CERAMICS/ folder, alumina, per oven): 5 spacer rings (1 x C5B bottom 12.7 mm, 2 x C5 10 mm, 1 x C5T top + hinge holes, 1 x C5L lower lid + hinge holes) 3 x C6 feet, and 1 each of C1 heater core (same as the cores you made before, 90.4 tall), C2 base disk and C3 lid disk. For 100 ovens: 500 rings, 300 feet, 100 cores, 100 base disks, 100 lid disks.
 Full parts list with sizes: PARTS_LIST.md in the repo. Build steps and measured tight spots: BUILD_PLAN.md in this folder.
 
 Look at the 3D first (every part, every bolt, the whole build step by step):
@@ -42,7 +42,7 @@ ASSEMBLY
 
 加热清洁玻璃炉：加工文件
 14 个金属件：01-10、14，以及合页 H1 / H2 / H3。
-陶瓷件也请报价（CERAMICS 文件夹，氧化铝，每台）：5 个垫圈（1 个 C5B 底部 12.7 mm，2 个 C5 10 mm，1 个 C5T 顶部带合页孔，1 个 C5L 盖子下圈带合页孔）和 3 个 C6 脚。100 台：500 个垫圈 + 300 个脚。加热芯、底盘和盖盘由我方供应商提供。
+陶瓷件也请报价（CERAMICS 文件夹，氧化铝，每台）：5 个垫圈（1 个 C5B 底部 12.7 mm，2 个 C5 10 mm，1 个 C5T 顶部带合页孔，1 个 C5L 盖子下圈带合页孔）3 个 C6 脚，以及 C1 加热芯（和你之前做的一样，高 90.4）、C2 底盘、C3 盖盘各 1 个。100 台：500 个垫圈、300 个脚、100 个加热芯、100 个底盘、100 个盖盘。
 零件尺寸见仓库里的 PARTS_LIST.md。装配步骤和实测的紧位置：本文件夹里的 BUILD_PLAN.md。
 
 请先看3D（每个零件、每颗螺栓、整个装配过程）：
