@@ -116,11 +116,14 @@ def measure(pkg):
     # vertical: leg screws, wires through 03/04/14
     vb=[]
     # legs read from 03's vertical holes: Ø5.5 (M5) since 2026-11-12 5:19 AM, Ø6.6 (M6) before; rod = hole - 0.2 on the radius
-    leg_hr=2.75 if vholes(P["03_Support_Ring"],2.75) else 3.3
-    legs=vholes(P["03_Support_Ring"],leg_hr); M["leg_holes_03(ang,r)"]=legs; M["leg_hole_dia"]=2*leg_hr
+    # 2026-12-03: read from 04 (03 has had no leg holes since 2026-11-28, so this crashed on an empty list)
+    LP="03_Support_Ring" if vholes(P["03_Support_Ring"],2.75) or vholes(P["03_Support_Ring"],3.3) else "04_Bottom_Cap"
+    leg_hr=2.75 if vholes(P[LP],2.75) else 3.3
+    legs=vholes(P[LP],leg_hr); M["leg_holes_"+LP[:2]+"(ang,r)"]=legs; M["leg_hole_dia"]=2*leg_hr
     legr=[r for a,r in legs]
     for a,r in legs:
-        rod=Pos(r*math.cos(math.radians(a)),r*math.sin(math.radians(a)),-80)*Cylinder(leg_hr-0.2,80,align=(Align.CENTER,Align.CENTER,Align.MIN))
+        lt=80 if LP.startswith("03") else 48.3   # 2026-12-03: the M5 screw head sits on the 04 floor (z -31.7); nothing above it
+        rod=Pos(r*math.cos(math.radians(a)),r*math.sin(math.radians(a)),-80)*Cylinder(leg_hr-0.2,lt,align=(Align.CENTER,Align.CENTER,Align.MIN))
         for n,s in P.items():
             v=(s&rod).volume
             if v>0.01: vb.append(("leg",a,n,round(v,2)))
@@ -152,7 +155,8 @@ def measure(pkg):
     M["05_groove_inside_bottom_z"]=round(min(zs),3) if zs else None
     M["tube_tops_01/02"]=(round(P["01_Inner_Wall_Tube"].bounding_box().max.Z,3),round(P["02_Outer_Perforated_Tube"].bounding_box().max.Z,3))
     M["tube_heights_01/02"]=tuple(round(P[n].bounding_box().size.Z,3) for n in ("01_Inner_Wall_Tube","02_Outer_Perforated_Tube"))
-    for n in ("11_Lid_Hinge_Strap","13_Hinge_Pin"):
+    for n in ("11_Lid_Hinge_Strap","13_Hinge_Pin","H1_Hinge_Body_Leaf","H2_Hinge_Lid_Leaf","H3_Hinge_Pin"):   # 11/13 placeholder hinge until 2026-11-28, H1-H3 since
+        if n not in P: continue
         c=P[n].center(); M[n+"_center_r_ang"]=(round(math.hypot(c.X,c.Y),2),round(math.degrees(math.atan2(c.Y,c.X))%360,2))
     return M
 res={p:measure(p) for p in sys.argv[1:]}

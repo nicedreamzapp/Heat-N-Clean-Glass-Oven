@@ -1,7 +1,7 @@
 """TRAY OPTIONS render (2026-12-03, concept only): the oven closed on tray option A / B / C from
 Scripts/build_tray_options_2026-12-03.py (Tray_Options_2026-12-03/), silicone trim + grommet in orange silicone,
 MG leads + thermocouple drawn down to the centre grommet and out the back notch. No controller box (separate box now).
-Env: OPT=A|B|C|D|D2  BOX=1 (single eNail controller + 5-pin cable)  SILCOL=orange|black|green  UNDER=1 (view from below, no backdrop)  plus everything below.
+Env: TRAYFIN=mill  OPT=A|B|C|D|D2  BOX=1 (single eNail controller + 5-pin cable)  SILCOL=orange|black|green  UNDER=1 (view from below, no backdrop)  plus everything below.
 Copied from: Hero render: CURRENT Heat-N-Clean oven (FAB_PACKAGE_2026-11-28, weld nuts in 01/03/06/09, 5 loose bottom nuts, real hinge H1/H2/H3) on its steel tray (part 14) with a
 CONCEPT controller box (no CAD exists for the box; sized around the parts in Controller_Setup_Guide.md:
 REX-C100 PID 48x48 DIN face (PV red over SV green), DH48S-2Z 48x48 timer, rocker on/off; box 150 x 110 x 78 mm,
@@ -183,7 +183,9 @@ def _sil():
     return m
 SIL = _sil()
 OD = os.path.join(ROOT, "Tray_Options_2026-12-03")
-import_part(os.path.join(OD, f"tray_{OPT}.glb"), STEEL, zb)
+# TRAYFIN=mill: tray 14 as ordered (2026-12-03): 430 stainless, plain mill finish (2B-like, barely brushed)
+TRAY_MAT = steel("steel_430_mill", (0.60, 0.60, 0.61), 0.30, 0.12, rough_var=0.03) if os.environ.get("TRAYFIN") == "mill" else STEEL
+import_part(os.path.join(OD, f"tray_{OPT}.glb"), TRAY_MAT, zb)
 import_part(os.path.join(OD, f"tray_sil_{OPT}.glb"), SIL, zb)
 import_part(os.path.join(OD, "tray_grommet.glb"), SIL, zb)
 if OPT == "D2":   # thin deck: true-size leg hardware with the Ø25 penny washer replaces legscrews.glb

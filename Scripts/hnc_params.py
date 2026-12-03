@@ -173,10 +173,32 @@ bolt_hole_size = 6.6                  # Ø6.6 (M6 clearance; the bolt rings)
 # Two legs are 12 deg from a bolt (5.5: 36 from both), which at r 54 needs the smaller M5 head (Ø8.5) next to an M6 nut.
 # Was 77.5 / 221.5 / 293.5 (uneven, M6) earlier on 2026-11-12, 40 / 160 / 280 before.
 leg_angles = [5.5, 125.5, 245.5]
-leg_screw = "M5 x 50 socket head cap screw ISO 4762, A2 stainless, + M5 washer + M5 nut"
+leg_screw = "M5 x 50 socket head cap screw ISO 4762, A2 stainless, + M5 x 25 x 1.5 A2 penny washer + M5 nut under the tray"   # penny washer since 2026-12-03 (0.8 mm tray)
 leg_hole_d = 5.5                      # M5 clearance (ISO 273 medium) in 03, 04, 14 and the feet (Ø6.6 for M6 before)
 tray_drop = 14.3                      # 2026-12-01 Matt: legs 1.5 in (38.1) so the 22 mm Skutt insulators (17.8 below 04) leave ~20 mm for the wires to turn; was 1.2 (25.0 feet). 14 tray 1.2 lower than the Sept 9 solid, so the 25.0 feet fit exactly between the
                                       # tray top (-57.9) and the 04 floor underside (-32.9); they were 1.2 into the 04 floor
+
+# ── Tray 14 (2026-12-03, Matt "Yes, do it": thin lipped tray D is the real part 14) ──────────────────────────────────
+# Pressed tray, 0.8 mm 430 stainless, plain mill finish (cheapest that won't rust; it doesn't need to match the oven).
+# Rounded rectangle 270 x 170, R35 corners, oven axis 85 from the +x end (= the old square option B margin), so a
+# 100 mm shelf runs out to -x, away from the hinge (292.5) and the cable notch (270). 7 mm lip turned UP with a rolled
+# edge (Ø2.4 bead rolled outward), skirt turned DOWN to z -86 set in 5 mm from the outline; black silicone U-channel
+# edge trim on the skirt edge (stands on z -90). Deck top stays at -71.0 (= -56.7 - tray_drop), so the 38.1 feet,
+# M5 x 50 screws and the 3 leg holes don't move. Wires: Ø16 hole in the deck centre for a silicone grommet sized for
+# ~1 mm panel, then under the deck and out a 20 x 10 notch (arched) in the back of the skirt at 270 deg.
+# Leg screws clamp through an M5 x 25 x 1.5 A2 penny washer under the 0.8 sheet. Was: 3 mm steel plate 394.5 x 204.5.
+tray_t = 0.8
+tray_material = "0.8 mm 430 SS, plain mill finish"
+tray_lx, tray_ly, tray_rc = 270.0, 170.0, 35.0
+tray_cx = -50.0                       # outline centre x; the oven axis is at x 0 (85 from the +x end, 185 from the -x end)
+tray_lip_h = 7.0                      # deck top to the top of the rolled edge
+tray_bead = 2.4                       # rolled edge Ø
+tray_skirt_inset = 5.0
+tray_skirt_bottom_z = -86.0           # steel edge; skirt 14.2 below the deck underside
+tray_trim = (5.0, 3.0, 4.0)           # silicone U-channel: width, grip up the edge, below the edge (stands on z -90)
+tray_grommet_d = 16.0
+tray_notch = (270.0, 20.0, 10.0)      # angle, width, height (arched top)
+tray_washer = (25.0, 1.5)             # penny washer OD, thickness
 
 # ── Bottom cap (02) ────────────────────────────────────────────────
 bottom_cap_lip_height = 16

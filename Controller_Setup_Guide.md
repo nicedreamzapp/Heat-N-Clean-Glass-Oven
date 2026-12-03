@@ -199,9 +199,9 @@ At 100+ units, consider sourcing a custom OEM controller from Alibaba:
 
 ## Single eNail controller option (12/3)
 
-![Oven on tray D plugged into the single eNail controller](Renders/tray_controller_2026-12-03/box_hero.jpg)
+![Oven on tray 14 plugged into the single eNail controller](Renders/tray_controller_2026-12-03/hero_tray14_controller.jpg)
 
-The plan being looked at: run the oven from our own single eNail controller box (the rectangular black one) through the same 5-pin plug every Divine Tribe eNail coil uses. Concept only, nothing here is final.
+The plan being looked at: run the oven from our own single eNail controller box (the rectangular black one) through the same 5-pin plug every Divine Tribe eNail coil uses. The controller box is still a concept; tray D became the real tray 14 on 12/3.
 
 **The controller**
 - Manual: https://ineedhemp.com/wp-content/uploads/2026/08/pid-controller-manual.pdf
@@ -228,9 +228,9 @@ The plan being looked at: run the oven from our own single eNail controller box 
 
 The oven has no ground wire yet: add one with a ring terminal on a leg screw.
 
-**Tray option D (with this controller)**
-- 0.8 mm 304 stainless, 270 x 170 mm, R35 corners, oven 85 mm from one end so there is a 100 mm shelf.
-- 7 mm lip turned up with a rolled edge, about 14 mm skirt turned down, silicone U-channel edge trim on the bottom ridge (black or green).
+**Tray 14 (tray D, made real 12/3)**
+- 0.8 mm 430 stainless, plain mill finish, 270 x 170 mm, R35 corners, oven 85 mm from one end so there is a 100 mm shelf.
+- 7 mm lip turned up with a rolled edge, about 14 mm skirt turned down, black silicone U-channel edge trim (stock colour) on the bottom ridge.
 - Wires go down through a Ø16 hole with a silicone grommet for about 1 mm panel, then out a 20 x 10 mm notch in the back of the skirt, in one braided fiberglass sleeve about 370 mm long to the plug.
 - M5 x 25 penny washers under the tray at each foot to spread the clamp on the thin sheet.
-- CAD and renders: `Tray_Options_2026-12-03/`, scripts `Scripts/*_2026-12-03.py`. The fab package and print set still have the old tray 14.
+- Part 14 in `FAB_PACKAGE_2026-11-28/` (built by `Scripts/build_current_package.py`, sizes in `Scripts/hnc_params.py` tray_*). The options it was picked from: `Tray_Options_2026-12-03/`.

@@ -40,7 +40,7 @@ canvas{display:block}
 </div>
 <div id="parts"><b>Connection parts, close up</b></div>
 <!-- 2026-12-01 (Matt: "the animation on this is out of order and missing things"): Play build runs the approved build itself,
-     viewer-oven.html#build (47 steps: insulation packing, lead assembly (feed up, crimp up top, pull down), weld nuts, legs + tray, leads, thermocouple, pain points), so this page can never drift from it. -->
+     viewer-oven.html#build (48 steps: insulation packing, lead assembly (feed up, crimp up top, pull down), weld nuts, legs + tray, leads, thermocouple, pain points), so this page can never drift from it. -->
 <div id="buildov"><iframe id="buildf" title="Approved oven build animation"></iframe><button id="buildx">✕ Back to the heater leads</button></div>
 <script type="module">
 import * as THREE from 'three';
@@ -86,7 +86,7 @@ function annulus(ri,ro,z0,z1,pos,mat){const s=new THREE.Shape();s.absarc(0,0,ro,
 const loader=new GLTFLoader();
 const load=k=>new Promise(res=>loader.load(MODELS[k],g=>{g.scene.traverse(c=>{if(c.isMesh){c.geometry.deleteAttribute('color');c.geometry.computeVertexNormals()}});res(g.scene)},undefined,()=>res(null)));
 const mWN=M(0xff7a00,{rough:.45,metal:.45,em:0x7a2c00});   // 2026-11-28: weld nuts, part of their part's glb (mesh "weldnuts")
-const part=async(k,mat,g)=>{const m=await load(k);if(!m)return null;m.traverse(c=>{if(c.isMesh)c.material=c.name.startsWith('weldnuts')?mWN:mat});g.add(m);return m};
+const part=async(k,mat,g)=>{const m=await load(k);if(!m)return null;m.traverse(c=>{if(c.isMesh)c.material=c.name.startsWith('weldnuts')?mWN:c.name.startsWith('trim')?mTrim:mat});g.add(m);return m};   // tray.glb 'trim' = black silicone trim + grommet
 
 // The parts below are the finished base for the close ups; the build order itself lives only in viewer-oven.html (Play build opens it).
 const g04=G(); await part('04',mSteel,g04); L(g04,'04 Bottom Cap',P(68,125,CAP_TOP-4));
@@ -96,8 +96,8 @@ for(const a of [...LOW,TC04]){const p=P(R04,a,0);
   const hole=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,11.2,24),M(0x555555));hole.geometry.rotateX(Math.PI/2);hole.position.set(p.x,p.y,CAP_TOP-2.4);g04.add(hole)}
 L(g04,'Skutt porcelain insulators in 04 (lip on the floor)',P(R04+4,LOW[0]-8,CAP_TOP+4));
 L(g04,'Skutt insulator for the thermocouple',P(R04+4,TC04+8,CAP_TOP+4));
-const mFoot=M(0xe8e2d4,{rough:.85}), mLeg=M(0x707880,{rough:.4,metal:.5}), mTray=M(0x8a939c,{rough:.5,metal:.4});
-const gLeg=G(); await part('feet',mFoot,gLeg); await part('legscrews',mLeg,gLeg); await part('tray',mTray,gLeg); L(gLeg,'3 ceramic feet + M5 leg screws, nut under the steel tray',P(60,245,CAP_BOT-14));
+const mFoot=M(0xe8e2d4,{rough:.85}), mLeg=M(0x707880,{rough:.4,metal:.5}), mTray=M(0x8a939c,{rough:.5,metal:.4}), mTrim=M(0x161616,{rough:.85});
+const gLeg=G(); await part('feet',mFoot,gLeg); await part('legscrews',mLeg,gLeg); await part('tray',mTray,gLeg); L(gLeg,'3 ceramic feet + M5 leg screws, penny washer + nut under the tray',P(60,245,CAP_BOT-14));
 const g01=G(); await part('01',mSteelT,g01); L(g01,'01 Inner Wall Tube',P(61,40,60));
 const gSb=G(); await part('spacer_bot',mCer,gSb);
 const g02=G(); await part('02',M(0x9aa4ae,{rough:.4,metal:.45,op:.18}),g02); L(g02,'02 Outer Perforated Tube',P(66,20,40));
@@ -177,7 +177,7 @@ const PARTS_CU=[
  ['High-temp butt splice',[mCrimp],()=>P(WIRE_R,159,-17),'A 12-10 AWG high-temp butt splice (about Ø6 mm): kanthal in one end, MG wire in the other, squeezed with a crimper on the bench. No screw to oxidize or loosen, good to about 650°C. It sits in the chamber under 03.'],
  ['MG high-temp wire',[mMG],()=>P(R04,159,CAP_BOT-10),'KToyeang 14 AWG mica and fiberglass insulated power wire, rated 450°C. It carries the power from the splice out of the oven to the controller box. 14 AWG is fine under about 1500 W at 120 V; the heater draws about 590 W (about 4.9 A).'],
  ['Skutt insulator in 04',[mPorc],()=>P(R04,159,CAP_BOT-4),'Skutt porcelain kiln insulator (ELPINS, $1.50), measured body Ø11.3, bore Ø5.0, lip Ø22.3: body in the Ø12 hole in 04 (r 40, 143 and 182.5 deg for the leads, a third at 314.6 deg for the thermocouple), lip on the floor, body down out of the oven (total length about 22 mm: lip 3 + body 19, so about 17.8 mm hangs below 04, leaving about 20 mm above the tray for the wires to turn sideways). Checked clear of 01, the bolts, leg screws and feet. In the controller box the MG wire can land on a steatite block with stainless screws, then normal wire runs to the SSR.'],
- ['Feet, screws + tray',[mFoot,mLeg,mTray],()=>P(54,125.5,CAP_BOT-14),'Each of the 3 feet: an M5 x 50 screw stands with its head on the 04 floor inside the oven, goes down through the 04 floor, through the ceramic foot (38.1 mm / 1.5 in tall), through the 3 mm steel tray, and a washer + nut under the tray clamps it all together. Stack is about 42 mm (1.2 floor + 38.1 foot + 3 tray), leaving about 8 mm of screw for the washer and nut.'],
+ ['Feet, screws + tray',[mFoot,mLeg,mTray],()=>P(54,125.5,CAP_BOT-14),'Each of the 3 feet: an M5 x 50 screw stands with its head on the 04 floor inside the oven, goes down through the 04 floor, through the ceramic foot (38.1 mm / 1.5 in tall), through the 0.8 mm 430 stainless tray, and an M5 x 25 penny washer + nut under the tray clamps it all together. Stack is about 40 mm (1.2 floor + 38.1 foot + 0.8 tray), leaving about 10 mm of screw for the 1.5 mm washer and the nut.'],
  ['Thermocouple',[mTC],()=>P(48,314.6,CZ+8),'The temperature probe goes into the core temp hole (Ø6.4, near the bottom), then down through 03\'s Ø6.4 hole (r 53.5, 315 deg) and out through the third Skutt insulator in 04 (r 40, 314.6 deg) to the REX-C100. Assembly: snip off both fork terminals (red + blue), feed the thin braided cable down through 03 and the 04 insulator, then crimp the spare forks from the TC kit back on, same colour on the same wire.'],
 ];
 const partsEl=document.getElementById('parts'); let fly=null, glow=null;

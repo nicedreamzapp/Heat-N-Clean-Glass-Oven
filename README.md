@@ -4,9 +4,9 @@
 
 ## ▶ [Watch the oven build itself in 3D](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)
 
-[![The oven on tray option D, plugged into the single eNail controller. Click to watch the oven build itself in 3D](Renders/tray_controller_2026-12-03/box_hero.jpg)](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)
+[![The oven on tray 14, plugged into the single eNail controller. Click to watch the oven build itself in 3D](Renders/tray_controller_2026-12-03/hero_tray14_controller.jpg)](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)
 
-*Tray option D (concept, not final), single eNail controller via the standard 5-pin plug.*
+*Tray D is now the real tray 14: 0.8 mm 430 stainless, black silicone trim. Single eNail controller via the standard 5-pin plug (the box is a concept drawing).*
 
 | 🎬 [**Build animation**](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build) | 🔍 [**Whole oven in 3D**](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#whole) | ⚡ [**Wiring diagram**](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/wiring-diagram.html) |
 |:---:|:---:|:---:|
@@ -20,7 +20,7 @@ No CAD software needed, it all runs in your browser and on your phone.
 
 An open-hardware, bolt-together stainless and ceramic oven. A PID controller heats your glass to a set temperature, then runs hotter to burn it clean.
 
-![Heat & Clean Glass Oven, lid closed, on its tray with the controller box](Renders/product_2026-11-29/hero_tray_lid_closed_2026-11-29.png)
+![Heat & Clean Glass Oven, lid closed, on tray 14 (0.8 mm 430 stainless, black silicone trim)](Renders/tray_controller_2026-12-03/tray14_lid_closed.jpg)
 
 ### Plastic test print on the real ceramic
 
@@ -101,9 +101,9 @@ The oven bolts together: **M6 bolts** thread into **stainless weld nuts** welded
 
 | | Parts | Sheet | Material |
 |---|---|---|---|
-| **Outside** | 02 outer tube · 04 bottom cap · 05 top cap · 07 lid outer tube · 08 lid top disk | 1.2 mm | 304SS, #4 brushed |
-| **Inside** | 01 inner wall · 03 support ring · 06 lid inner tube · 09 lid ceramic holder | 0.8 mm | 304 or 430 SS / aluminized steel, rated 870 °F |
-| Tray | 14 steel tray | 3 mm | 304 or mild steel |
+| **Outside** | 02 outer tube · 04 bottom cap · 05 top cap · 07 lid outer tube · 08 lid top disk | 1.2 mm | 304SS (quoting plain 2B and #4 brushed) |
+| **Inside** | 01 inner wall · 03 support ring · 06 lid inner tube · 09 lid ceramic holder | 0.8 mm | 430 SS or aluminized steel, whichever is cheaper, rated 870 °F |
+| Tray | 14 tray: pressed 270 × 170, 7 mm rolled lip, skirt with black silicone U-channel trim | 0.8 mm | 430 SS, plain mill finish |
 | Rod | 10 handle (Ø8) · H3 hinge pin (Ø6) | | 304SS rod |
 | Hinge | H1 body leaf · H2 lid leaf | 4 / 5.4 mm | 304SS |
 | Weld nuts | 24 × M6 DIN 929 (01 ×7, 03 ×5, 06 ×5, 09 ×7) | | A2 stainless |

@@ -31,3 +31,9 @@ package: FAB_PACKAGE_2026-11-28
   257.5 / 329.5 top bolt heads to H1: 22.01 / 24.33 mm
   09 weld nut top 107.86 vs 09 wall top 108.86; nearest 09 nut pair gap 4.42
   01 hinge weld nut pair gap 1.74
+6. tray 14: 273.2 x 173.2 x 22.0 (z -86.0..-64.0), 0.8 mm 430 SS, plain mill finish; deck top -71.0
+  feet x tray 0.00 mm3, leg screw shanks x tray 0.00 mm3, penny washers x tray 0.00 mm3
+  penny washer (Ø25) to the skirt 12.95; foot base to the lip 16.45
+  under the tray: nut bottom z -78.0, screw tip -81.7, table (silicone trim bottom) -90.0: screw tip 8.3 above the table
+  Skutt insulator bottoms (z -50.7) to the deck top: 20.3; centre grommet hole Ø16 edge to the nearest foot base 32.0
+  Ø8 cable sleeve on the table, centre -> 270° notch (20 x 10): x tray 0.00 mm3, to the nearest penny washer 12.10, to the nearest leg nut 15.49

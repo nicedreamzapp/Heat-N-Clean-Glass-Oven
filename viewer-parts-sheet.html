@@ -28,7 +28,7 @@ const ROWS=[
   {src:'viewer-full/01',col:'in',n:'01',en:'Inner Tube (7 weld nuts)',zh:'内壁管（7颗焊接螺母）'},
   {src:'viewer-full/02',col:'out',n:'02',en:'Outer Perforated Tube',zh:'外层带孔管'},
   {src:'viewer-full/cap',col:'top',n:'05',en:'Top Cap (tabs + hinge pad)',zh:'一体顶盖（折边片+合页垫片）'},
-  {src:'viewer-full/tray',col:'out',n:'14',en:'Steel Tray 3 mm',zh:'钢托盘 3mm'},
+  {src:'viewer-full/tray',col:'out',n:'14',en:'Tray 0.8 mm 430, black trim',zh:'托盘 0.8mm 430，黑色包边'},
  ]},
  {name:'LID METAL · 盖子金属件', color:'#9b59b6', parts:[
   {src:'viewer-lid-full/09',col:'sup',n:'09',en:'Lid Holder (7 weld nuts)',zh:'盖子陶瓷托架（7颗焊接螺母）'},
@@ -57,8 +57,8 @@ renderer.setPixelRatio(devicePixelRatio); renderer.setSize(W,H,false); renderer.
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
 THREE.Object3D.DEFAULT_UP.set(0,0,1);
 const loader=new GLTFLoader(); const load=p=>new Promise((res,rej)=>loader.load(p,g=>res(g.scene),undefined,rej));
-function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
-  const cer=!wn&&(color===COL.cer||color===COL.disk); ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:color,emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:cer?0.05:0.45,roughness:cer?0.8:0.45}); } }); }
+function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'), tr=ch.name.startsWith('trim'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
+  const cer=!wn&&(color===COL.cer||color===COL.disk); ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:tr?0x161616:color,emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:tr?0:cer?0.05:0.45,roughness:tr?0.85:cer?0.8:0.45}); } }); }   // tray.glb "trim" = black silicone trim + grommet
 const cells=[];
 for(const [ri,row] of ROWS.entries()){
   const y0=TOP+ri*ROWH, n=row.parts.length, cw=(W-LEFT-RIGHT)/n;

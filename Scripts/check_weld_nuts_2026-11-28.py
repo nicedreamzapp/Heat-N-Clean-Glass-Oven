@@ -135,4 +135,23 @@ say(f"  257.5 / 329.5 top bolt heads to H1: {hexr(257.5, 67.3, 71.3, ZT).distanc
 n09 = [nut(a, R01I - 1.0, ZLL) for a in B + HL]
 say(f"  09 weld nut top {max(x.bounding_box().max.Z for x in n09):.2f} vs 09 wall top 108.86; nearest 09 nut pair gap {min(n09[i].distance_to(n09[j]) for i in range(len(n09)) for j in range(i + 1, len(n09))):.2f}")
 h01 = allnuts["01 hinge"]; say(f"  01 hinge weld nut pair gap {h01[0].distance_to(h01[1]):.2f}")
+# 6. tray 14 (2026-12-03: 0.8 mm 430 pressed tray, hnc_params tray_*): feet, leg screws, penny washers, wires
+if "14_Steel_Tray" in P:
+    TR = P["14_Steel_Tray"]; top = -56.7 - HP.tray_drop; bot = top - HP.tray_t; floor = HP.tray_skirt_bottom_z - HP.tray_trim[2]
+    L = [(54.0 * math.cos(math.radians(a)), 54.0 * math.sin(math.radians(a))) for a in HP.leg_angles]
+    feet = Compound(children=[Pos(x, y, 0) * (ring(2.75, 14.0, top, top + 6.0) + ring(2.75, 10.0, top + 6.0, -32.9)) for x, y in L])
+    shanks = Compound(children=[Pos(x, y, -81.7) * Cylinder(2.5, 50.0, align=(Align.CENTER, Align.CENTER, Align.MIN)) for x, y in L])
+    wo, wt = HP.tray_washer
+    washers = Compound(children=[Pos(x, y, bot - wt) * Cylinder(wo / 2, wt, align=(Align.CENTER, Align.CENTER, Align.MIN)) for x, y in L])
+    skirt = TR & (Pos(0, 0, HP.tray_skirt_bottom_z) * Box(600, 400, bot - 0.05 - HP.tray_skirt_bottom_z, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+    bb = TR.bounding_box()
+    say(f"6. tray 14: {bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f} (z {bb.min.Z:.1f}..{bb.max.Z:.1f}), {HP.tray_material}; deck top {top:.1f}")
+    say(f"  feet x tray {vol(feet & TR):.2f} mm3, leg screw shanks x tray {vol(shanks & TR):.2f} mm3, penny washers x tray {vol(washers & TR):.2f} mm3")
+    say(f"  penny washer (Ø{wo:.0f}) to the skirt {washers.distance_to(skirt):.2f}; foot base to the lip {Compound(children=[Pos(x, y, top) * Cylinder(14.0, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN)) for x, y in L]).distance_to(TR & (Pos(0, 0, top + 0.05) * Box(600, 400, 20, align=(Align.CENTER, Align.CENTER, Align.MIN)))):.2f}")
+    nut_bot = bot - wt - 4.7
+    say(f"  under the tray: nut bottom z {nut_bot:.1f}, screw tip -81.7, table (silicone trim bottom) {floor:.1f}: screw tip {-81.7 - floor:.1f} above the table")
+    say(f"  Skutt insulator bottoms (z -50.7) to the deck top: {-50.7 - top:.1f}; centre grommet hole Ø{HP.tray_grommet_d:.0f} edge to the nearest foot base {54.0 - 14.0 - HP.tray_grommet_d / 2:.1f}")
+    na, nw, nh = HP.tray_notch
+    sleeve = Pos(0, 0, floor + 4.0) * Rot(0, 0, na) * Pos(60, 0, 0) * Rot(0, 90, 0) * Cylinder(4.0, 120)
+    say(f"  Ø8 cable sleeve on the table, centre -> {na:.0f}° notch ({nw:.0f} x {nh:.0f}): x tray {vol(sleeve & TR):.2f} mm3, to the nearest penny washer {sleeve.distance_to(washers):.2f}, to the nearest leg nut {sleeve.distance_to(Compound(children=[Pos(x, y, nut_bot) * Cylinder(4.62, 4.7, align=(Align.CENTER, Align.CENTER, Align.MIN)) for x, y in L])):.2f}")
 open(os.path.join(PKG, "fit_check.txt"), "w").write("\n".join(out) + "\n")

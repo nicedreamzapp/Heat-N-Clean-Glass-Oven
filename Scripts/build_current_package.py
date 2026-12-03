@@ -301,10 +301,42 @@ HMOVE = Pos(-DO * math.cos(HA), -DO * math.sin(HA), 0)   # the strap sits on the
 HROT = Rot(0, 0, G["hinge"] - 292.4)
 parts["11_Lid_Hinge_Strap"] = solid(HROT * UP * HMOVE * LIFT * src("11_Lid_Hinge_Strap"))
 parts["13_Hinge_Pin"] = solid(HROT * UP * HMOVE * LIFT * src("13_Hinge_Pin"))
-tr = src("14_Steel_Tray")   # floor z -59.7 to -56.7 (outline 204.5 wide, well clear of the cap: not resized)
-for a in LEGS_SRC: tr += vhole(a, LEG_SRC, 3.5, -59.7, -56.7)   # plug the source tray's holes
-for a in LEGS: tr -= vhole(a, LEG_R, LEG_HR, -62, -54)
-parts["14_Steel_Tray"] = solid(Pos(0, 0, TRAY_Z) * tr if TRAY_Z else tr)
+def pressed_tray():
+    """2026-12-03 tray 14 (Matt "Yes, do it"): 0.8 mm 430 pressed tray, see hnc_params (tray_*). Returns the steel part
+    and, for the viewers only, the black silicone U-channel trim + the panel grommet (bought parts, not machined)."""
+    t, top = HP.tray_t, -56.7 + TRAY_Z
+    bot, ez = top - t, HP.tray_skirt_bottom_z
+    lx, ly, rc, cx, ins, bead = HP.tray_lx, HP.tray_ly, HP.tray_rc, HP.tray_cx, HP.tray_skirt_inset, HP.tray_bead
+    RR = lambda dx, r: Pos(cx, 0, 0) * RectangleRounded(lx + 2 * dx, ly + 2 * dx, r + dx)
+    slab = lambda sk, z0, z1: Pos(0, 0, z0) * extrude(sk, z1 - z0)
+    deck = slab(RR(0, rc), bot, top)
+    lip = slab(RR(0, rc) - RR(-t, rc), top, top + HP.tray_lip_h - bead / 2)
+    bd = slab(RR(bead - t, rc) - RR(-t, rc), top + HP.tray_lip_h - bead, top + HP.tray_lip_h)
+    bd = fillet(bd.edges().filter_by(Axis.Z, reverse=True), bead / 2 - 0.05)     # rolled edge
+    sk = slab(RR(-ins, rc - ins) - RR(-ins - t, rc - ins), ez, bot)
+    tr = deck + lip + bd + sk
+    for a in LEGS: tr -= vhole(a, LEG_R, LEG_HR, bot - 2, top + 2)
+    tr -= Pos(0, 0, top - 1) * Cylinder(HP.tray_grommet_d / 2, 10)
+    na, nw, nh = HP.tray_notch
+    zc = ez + nh - nw / 2
+    cut = Pos(0, 0, (zc + ez - 10) / 2) * Box(nw, 40, zc - (ez - 10)) + Pos(0, 0, zc) * Rot(90, 0, 0) * Cylinder(nw / 2, 40)
+    cut = Rot(0, 0, na - 90) * Pos(0, ly / 2 - ins, 0) * cut
+    tr -= cut
+    tw, tu, td = HP.tray_trim
+    o, i = tw / 2 - t / 2 - ins, tw / 2 + t / 2 + ins
+    trim = slab(RR(o, rc - ins) - RR(-i, rc - ins), ez - td, ez + tu) - cut
+    gr = Pos(0, 0, top + 0.75) * Cylinder(11, 1.5) + Pos(0, 0, bot - 0.75) * Cylinder(11, 1.5) + Pos(0, 0, top - t / 2) * Cylinder(HP.tray_grommet_d / 2, t)
+    gr -= Pos(0, 0, top - t / 2) * Cylinder(4.5, 20)
+    return tr, trim, gr
+
+if NEW:   # 2026-12-03: the pressed 0.8 mm tray replaces the 3 mm plate
+    _tray, TRAY_TRIM, TRAY_GROMMET = pressed_tray()
+    parts["14_Steel_Tray"] = solid(_tray)
+else:
+    tr = src("14_Steel_Tray")   # floor z -59.7 to -56.7 (outline 204.5 wide, well clear of the cap: not resized)
+    for a in LEGS_SRC: tr += vhole(a, LEG_SRC, 3.5, -59.7, -56.7)   # plug the source tray's holes
+    for a in LEGS: tr -= vhole(a, LEG_R, LEG_HR, -62, -54)
+    parts["14_Steel_Tray"] = solid(Pos(0, 0, TRAY_Z) * tr if TRAY_Z else tr)
 
 # ── 2026-11-28 (Matt 1:46 AM "Yes, make it real"): WELD NUTS + HINGE AT 292.5 ──────────────────────────────────────
 # Every M6 bolt threads into a stainless M6 projection weld nut (DIN 929, A2) that Alice's shop welds to the inside face
@@ -396,7 +428,9 @@ if NEW:
         for n_ in nuts: w_ = w_ + n_
         parts[k] = solid(w_)
 
-if os.path.isdir(OUT): shutil.rmtree(OUT)
+# 2026-12-03: clear only STEP/ + STL/ (a full rmtree also wiped CERAMICS/, written by build_print_set.py, and fit_check.txt)
+for _d in ("STEP", "STL"):
+    if os.path.isdir(os.path.join(OUT, _d)): shutil.rmtree(os.path.join(OUT, _d))
 os.makedirs(os.path.join(OUT, "STEP")); os.makedirs(os.path.join(OUT, "STL"))
 shutil.copy(os.path.join(ROOT, "Scripts", "package_README.txt"), os.path.join(OUT, "README.txt"))
 if NEW: shutil.copy(os.path.join(ROOT, "Scripts", "BUILD_PLAN_2026-11-28.md"), os.path.join(OUT, "BUILD_PLAN.md"))
@@ -451,15 +485,22 @@ feet, screws = [], []
 for a in LEGS:
     x, y = LEG_R * math.cos(math.radians(a)), LEG_R * math.sin(math.radians(a))
     feet += [_tube_mesh(LEG_HR, 14.0, TRAY_TOP, TRAY_TOP + 6.0, x, y), _tube_mesh(LEG_HR, 10.0, TRAY_TOP + 6.0, Z04_BOT, x, y)]   # C6 2026-12-01: base 6
-    zt = TRAY_TOP - 3.0                                         # tray underside
-    nut = _cyl_mesh(8.0 / math.sqrt(3), zt - 1.0 - 4.7, zt - 1.0, x, y, sections=6)
+    zt = TRAY_TOP - (HP.tray_t if NEW else 3.0)                 # tray underside (0.8 mm pressed tray since 2026-12-03)
+    WO, WT = (HP.tray_washer[0] / 2, HP.tray_washer[1]) if NEW else (5.0, 1.0)   # M5 x 25 x 1.5 penny washer (Ø10 x 1 before)
+    nut = _cyl_mesh(8.0 / math.sqrt(3), zt - WT - 4.7, zt - WT, x, y, sections=6)
     nut.apply_transform(trimesh.transformations.rotation_matrix(math.radians(a), [0, 0, 1], [x, y, 0]))
     screws += [_cyl_mesh(4.25, Z04_TOP, Z04_TOP + 5.0, x, y),          # head
                _cyl_mesh(2.5, Z04_TOP - 50.0, Z04_TOP, x, y),         # shank M5 x 50 (2026-12-01: 38.1 legs)
-               _tube_mesh(2.7, 5.0, zt - 1.0, zt, x, y), nut]          # washer, nut
+               _tube_mesh(2.7, WO, zt - WT, zt, x, y), nut]            # washer, nut
 trimesh.util.concatenate(feet).export(os.path.join(ROOT, "viewer-full", "feet.glb"))
 trimesh.util.concatenate(screws).export(os.path.join(ROOT, "viewer-full", "legscrews.glb"))
-trimesh.load(os.path.join(OUT, "STL", "14_Steel_Tray.stl")).export(os.path.join(ROOT, "viewer-full", "tray.glb"))
+if NEW:   # 2026-12-03: tray.glb = "body" (the steel part) + "trim" (black silicone U-channel trim + the panel grommet)
+    _sc = trimesh.Scene()
+    _sc.add_geometry(trimesh.load(os.path.join(OUT, "STL", "14_Steel_Tray.stl")), node_name="body", geom_name="body")
+    _sc.add_geometry(_shape_mesh(Compound(children=[TRAY_TRIM, TRAY_GROMMET])), node_name="trim", geom_name="trim")
+    _sc.export(os.path.join(ROOT, "viewer-full", "tray.glb"))
+else:
+    trimesh.load(os.path.join(OUT, "STL", "14_Steel_Tray.stl")).export(os.path.join(ROOT, "viewer-full", "tray.glb"))
 # bolts (2026-11-28): shank + hex head only; the nut is a weld nut that belongs to its part (above). Every bolt is drawn
 # at true size: head 10 AF x 4 on its seat, shank Ø6 to the same tip as the 11-12 bolts (past the weld nut).
 # key: (angles, head seat r, tip r, axis z)

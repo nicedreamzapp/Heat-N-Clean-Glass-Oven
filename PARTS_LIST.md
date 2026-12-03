@@ -8,20 +8,20 @@ The top cap ring (ceramic OD to the 05 cap edge) is 20.0 mm so the smallest glas
 
 | # | Part | 零件 | Material | Key sizes | Overall (x × y × z) | Volume cm³ |
 |---|---|---|---|---|---|---|
-| 01 | Inner Wall Tube | 内壁管 | 0.8 mm 304/430 SS | ID 121.7 / OD 123.3, h 125.36, 4 glass slots 13.3, 17 M6 holes (5 per ring at 41.5 + n × 72° + 2 hinge at 286.5/298.5°); WELDMENT: 7 M6 weld nuts welded inside (top 5, hinge 2); the bottom 5 holes are bare (loose nuts) | 123.3 × 123.3 × 125.4 | 39.41 |
+| 01 | Inner Wall Tube | 内壁管 | 0.8 mm 430 SS or aluminized steel (whichever is cheaper) | ID 121.7 / OD 123.3, h 125.36, 4 glass slots 13.3, 17 M6 holes (5 per ring at 41.5 + n × 72° + 2 hinge at 286.5/298.5°); WELDMENT: 7 M6 weld nuts welded inside (top 5, hinge 2); the bottom 5 holes are bare (loose nuts) | 123.3 × 123.3 × 125.4 | 39.41 |
 | 02 | Outer Perforated Tube | 外冲孔管 | 1.2 mm 304 SS | ID 129.3 / OD 131.7 (air gap 3.0), h 125.36, Ø4 @ 6 mm perforation (68 per row), 4 slots 10.5, 17 M6 holes (15 + 2 hinge) | 131.7 × 131.7 × 125.4 | 47.78 |
-| 03 | Support Ring | 支撑环 | 0.8 mm 304/430 SS | OD 121.3, raised ceramic seat r 36.25-47.25, 5 M6 in the bolt wall; WELDMENT: 5 M6 weld nuts welded inside the bolt wall; no leg holes; heater lead holes Ø10 at 145/173°, TC hole Ø6.4 at 315°, all r 53.5 | 121.3 × 121.3 × 14.8 | 14.72 |
+| 03 | Support Ring | 支撑环 | 0.8 mm 430 SS or aluminized steel (whichever is cheaper) | OD 121.3, raised ceramic seat r 36.25-47.25, 5 M6 in the bolt wall; WELDMENT: 5 M6 weld nuts welded inside the bolt wall; no leg holes; heater lead holes Ø10 at 145/173°, TC hole Ø6.4 at 315°, all r 53.5 | 121.3 × 121.3 × 14.8 | 14.72 |
 | 04 | Bottom Cap | 底盖 | 1.2 mm 304 SS | OD 134.7, skirt 17.2, 5 M6, 3 leg holes Ø5.5 on Ø108, 3 Skutt insulator holes Ø12 at r 40: 143/182.5° heater leads, 314.6° thermocouple | 134.7 × 134.7 × 17.2 | 24.45 |
 | 05 | One-Piece Top Cap | 一体顶盖 | 1.2 mm 304 SS | ring OD 134.5, outer skirt (lip), 5 bolt tabs + hinge pad (28 wide at 292.5°, 2 M6), 4 grooves, 48 vents Ø3.0 on Ø126.3 | 134.9 × 134.5 × 41.2 | 24.20 |
-| 06 | Lid Inner Tube | 盖子内管 | 0.8 mm 304/430 SS | ID 121.7 / OD 123.3, h 34.2, 12 M6 holes (10 + 2 hinge); WELDMENT: 5 M6 weld nuts welded inside (upper lid ring) | 123.3 × 123.3 × 34.2 | 11.84 |
+| 06 | Lid Inner Tube | 盖子内管 | 0.8 mm 430 SS or aluminized steel (whichever is cheaper) | ID 121.7 / OD 123.3, h 34.2, 12 M6 holes (10 + 2 hinge); WELDMENT: 5 M6 weld nuts welded inside (upper lid ring) | 123.3 × 123.3 × 34.2 | 11.84 |
 | 07 | Lid Outer Perforated Tube | 盖子外冲孔管 | 1.2 mm 304 SS | ID 129.3 / OD 131.7, h 34.2, Ø4 @ 6 mm perforation, 12 M6 holes (10 + 2 hinge) | 131.7 × 131.7 × 34.2 | 12.69 |
 | 08 | Lid Top Disk | 盖子顶盘 | 1.2 mm 304 SS | OD 134.7, skirt 14.2, 5 M6, 2 handle holes Ø4.5 | 134.7 × 134.7 × 14.2 | 23.40 |
-| 09 | Lid Ceramic Holder | 盖子陶瓷托架 | 0.8 mm 304/430 SS | plate OD 131.6, bolt wall Ø121.3 (7 M6: 5 + 2 hinge at 274.1/310.9°), lip Ø128.9, 48 vents Ø3.0 on Ø126.3 (= 05), ceramic lid disk pocket; WELDMENT: 7 M6 weld nuts welded inside the bolt wall | 131.6 × 131.6 × 14.0 | 14.62 |
+| 09 | Lid Ceramic Holder | 盖子陶瓷托架 | 0.8 mm 430 SS or aluminized steel (whichever is cheaper) | plate OD 131.6, bolt wall Ø121.3 (7 M6: 5 + 2 hinge at 274.1/310.9°), lip Ø128.9, 48 vents Ø3.0 on Ø126.3 (= 05), ceramic lid disk pocket; WELDMENT: 7 M6 weld nuts welded inside the bolt wall | 131.6 × 131.6 × 14.0 | 14.62 |
 | 10 | Lid Handle | 提手 | Ø8 304 SS rod | 2 posts, M4 tapped 10 deep | 54.2 × 27.0 × 29.0 | 4.68 |
 | H1 | Hinge Body Leaf | 合页本体页 | 304 SS | at 292.5° on the 05 hinge pad, 28 wide, 2 radial M6 (286.5/298.5°) with Ø13 spot faces, 2 outer knuckles Ø12 | 31.1 × 23.3 × 46.2 | 5.40 |
 | H2 | Hinge Lid Leaf | 合页盖子页 | 304 SS | middle knuckle Ø12 + 2 side wings, 2 radial M6 (274.1/310.9°) into the 09 weld nuts | 53.7 × 30.3 × 20.0 | 4.14 |
 | H3 | Hinge Pin | 合页销 | Ø6 304 SS rod | 29 long + Ø10 x 1.5 head; H1 holes Ø6.1, H2 Ø6.4 | 31.2 × 19.1 × 10.0 | 0.94 |
-| 14 | Steel Tray | 钢托盘 | 3 mm steel | 3 leg holes Ø5.5 (M5) on Ø108 at 5.5/125.5/245.5° (even 120°), the 38.1 mm (1.5 in) feet meet the 04 floor exactly; tray is 13.1 mm lower than before | 394.5 × 204.5 × 27.0 | 298.93 |
+| 14 | Tray | 托盘 | 0.8 mm 430 SS, plain mill finish | pressed tray 270 × 170, R35 corners, 7 mm lip turned up with a Ø2.4 rolled edge, 14.2 mm skirt turned down (set in 5 mm, edge at z -86), oven axis 85 from one end (100 mm shelf); 3 leg holes Ø5.5 (M5) on Ø108 at 5.5/125.5/245.5°; Ø16 centre hole for the grommet; 20 × 10 arched cable notch in the back of the skirt (270°); deck top z -71.0 so the 38.1 mm (1.5 in) feet meet the 04 floor exactly | 273.2 × 173.2 × 22.0 | 51.60 |
 
 We supply (not in the machining package):
 
@@ -35,9 +35,12 @@ We supply (not in the machining package):
 | M6 bolts, A2 stainless | 29 | 25 ring bolts (5 per ring × 5 rings, 41.5° + n × 72°) + hinge: 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 24 thread into weld nuts, the 5 bottom bolts of 01 take loose nuts (next row) |
 | M6 projection weld nuts, DIN 929, A2 stainless | 24 | welded by Alice's shop inside 01 (7), 03 (5), 06 (5), 09 (7); part of those parts in the files |
 | Loose M6 hex nuts, ISO 4032, A2 stainless (10 AF x 5.2), no washers | 5 | on 01's bottom bolt row (z -24); held from above through 03's Ø72.5 hole |
-| Ceramic insulation fabric | as needed (packed) | white ceramic fibre, packed tight with a tool in 4 places, in this order: under the ceramic base disk before it goes on (through 03's Ø72.5 centre hole down to the 04 floor); then, after the base disk AND the wound core are in, the ring around the base disk and the bottom of the coil (base disk to the 01 wall, 14.6 mm); then all around the coil and kanthal up under the cap ring right before the top cap goes on (14.6 mm gap, 9.6 mm at each top weld nut); and the whole lid cavity right before the ceramic lid disk goes in (lid turned over, packed through 09's Ø77.6 centre opening, 08 underside down to the 09 pocket); no pre-cut pad |
+| Ceramic insulation fabric | as needed (packed) | white ceramic fibre, packed tight with a tool in 3 places, in this order: under the ceramic base disk before it goes on (through 03's Ø72.5 centre hole down to the 04 floor); then, after the base disk AND the wound core are in, the ring around the base disk and the bottom of the coil (base disk to the 01 wall, 14.6 mm); then all around the coil and kanthal up under the cap ring right before the top cap goes on (14.6 mm gap, 9.6 mm at each top weld nut); no pre-cut pad |
 | M4 screws | 2 | handle |
-| Leg screws M5 x 50 | 3 | socket head ISO 4762, A2 stainless, + M5 washer + nut under the tray |
+| Leg screws M5 x 50 | 3 | socket head ISO 4762, A2 stainless, + M5 x 25 x 1.5 penny washer + M5 nut under the tray |
+| M5 x 25 x 1.5 penny (repair) washers, A2 stainless | 3 | under the 0.8 mm tray at each leg screw, spread the clamp |
+| Silicone U-channel edge trim, black (stock colour), high-temp, for 1-2 mm panel | about 0.8 m (2.6 ft) per tray (skirt edge 789 mm around) | pushed onto the tray skirt's bottom edge, the tray stands on it; gap at the cable notch |
+| Silicone panel grommet for a Ø16 hole, ~1 mm panel | 1 | in the tray's centre hole; the heater leads + thermocouple go down through it |
 
 Heater wiring (details and sources: [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md), [Controller_Setup_Guide.md](Controller_Setup_Guide.md)):
 
