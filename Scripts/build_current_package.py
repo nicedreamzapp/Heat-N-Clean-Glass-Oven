@@ -537,13 +537,13 @@ NB.export(os.path.join(ROOT, "viewer-full", "nuts_bot.glb"))
 # (no bottom insulation pad: the insulation is ceramic fabric packed by hand at 3 build steps, see viewer-packing.js)
 # ceramic spacer rings between the tubes (we supply them; not in the machining package): rebuilt at the new size,
 # 6 Ø6.6 bolt holes on their bolt ring. 2026-11-10 (Matt): all five rings 10 mm, centred on their bolts (body rings were 14)
-SPACERS = {"viewer-full/spacer_bot": (-31.7, -19.0, -24.0),   # 2026-11-28 (Matt 10:28 AM "Yes, 12.7 mm"): bottom ring 12.7 tall from the 04 floor so its holes sit on the -24 line (10 mm at -29 rested on the floor 2.7 low)
+SPACERS = {"viewer-full/spacer_bot": (-29.0, -19.0, -24.0),   # 2026-12-03 (Matt "Yes, go"): ONE ring for all 5 spots, 10 mm, 9 holes; the bottom ring hangs on its 5 bolts 2.7 above the 04 floor (moving the bolt line down would put the loose nuts into the floor). Was:   # 2026-11-28 (Matt 10:28 AM "Yes, 12.7 mm"): bottom ring 12.7 tall from the 04 floor so its holes sit on the -24 line (10 mm at -29 rested on the floor 2.7 low)
            "viewer-full/spacer_seat": (-2.85, 7.15, 2.15),
            "viewer-full/spacer_top": (54.0 + U, 64.0 + U, 59.0 + U), "viewer-lid-full/spacer_low": (95.2 + U, 105.2 + U, 100.2 + U),
            "viewer-lid-full/spacer_high": (115.2 + U, 125.2 + U, 120.2 + U)}   # R2: top + lid rings up U
 _tmp = os.path.join(OUT, "_spacer.stl")
 for key, (z0, z1, zb) in SPACERS.items():
-    extra = HB if key.endswith("spacer_top") else HL if key.endswith("spacer_low") else []   # 2026-11-28: hinge bolts pass the top + lower lid rings
+    extra = HB + HL   # 2026-12-03: one ring, all 9 holes (5 bolts + 2 body hinge + 2 lid hinge) in every spot
     sp = cut_all(ring(R_SP_I, R_SP_O, z0, z1), [rhole(a, (R_SP_I + R_SP_O) / 2, zb, length=6) for a in BOLT + extra])
     export_stl(solid(sp), _tmp); trimesh.load(_tmp).export(os.path.join(ROOT, key + ".glb"))
 os.remove(_tmp)

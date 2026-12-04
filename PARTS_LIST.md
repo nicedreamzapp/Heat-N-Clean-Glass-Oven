@@ -30,7 +30,7 @@ We supply (not in the machining package):
 | Ceramic heater core | 1 | Ø92.5 / Ø81.5, 90.4 tall (measured), 4 glass slots 10.5 |
 | Ceramic base disk | 1 | Ø92.5, 4.9 thick (core + base = 95.3, measured) |
 | Ceramic lid disk | 1 | Ø92.5 with raised centre |
-| Ceramic spacer rings | 5 | ID 124.1 / OD 129.3 (wall 2.6); 10 mm tall except the bottom ring, 12.7 mm (z -31.7..-19.0, stands on the 04 floor with its holes on the -24 bolt line); 5 Ø6.6 holes each, the top and the lower lid ring +2 hinge holes |
+| Ceramic spacer rings | 5 | ID 124.1 / OD 129.3 (wall 2.6); one ring for all 5 spots, 10 mm tall, 9 Ø6.6 holes (5 bolts at 41.5 + n x 72 deg, 4 hinge at 274.1 / 286.5 / 298.5 / 310.9 deg); the bottom ring hangs on its 5 bolts 2.7 mm above the 04 floor |
 | Ceramic feet (not bought yet) | 3 | Ø28 base / Ø20 post, 38.1 (1.5 in) tall, Ø5.5 hole; on Ø108 leg circle at 5.5/125.5/245.5° (120° apart), M5 leg screws |
 | M6 bolts, A2 stainless | 29 | 25 ring bolts (5 per ring × 5 rings, 41.5° + n × 72°) + hinge: 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 24 thread into weld nuts, the 5 bottom bolts of 01 take loose nuts (next row) |
 | M6 projection weld nuts, DIN 929, A2 stainless | 24 | welded by Alice's shop inside 01 (7), 03 (5), 06 (5), 09 (7); part of those parts in the files |

@@ -1,6 +1,6 @@
 Heat & Clean Glass Oven: machining files
 14 metal parts: 01-10, 14, and the hinge H1 / H2 / H3.
-Ceramics to quote too (CERAMICS/ folder, alumina, per oven): 5 spacer rings (1 x C5B bottom 12.7 mm, 2 x C5 10 mm, 1 x C5T top + hinge holes, 1 x C5L lower lid + hinge holes) 3 x C6 feet. For 100 ovens: 500 rings + 300 feet. The 100 heater cores, base disks and lid disks you already made, none needed.
+Ceramics to quote too (CERAMICS/ folder, alumina, per oven): 5 spacer rings, all the SAME ring: C5, 10 mm tall, 9 holes (5 bolt + 4 hinge), 5 per oven 3 x C6 feet. For 100 ovens: 500 rings + 300 feet. The 100 heater cores, base disks and lid disks you already made, none needed.
 Full parts list with sizes: PARTS_LIST.md in the repo. Build steps and measured tight spots: BUILD_PLAN.md in this folder.
 
 Look at the 3D first (every part, every bolt, the whole build step by step):
@@ -31,8 +31,7 @@ MATERIAL (please quote these)
 
 ORDER FOR 100 OVENS
   Metal, new: 100 each of 01-10, 14, H1, H2, H3 = 1,400 parts, with 2,400 M6 weld nuts welded in (24 per oven).
-  Ceramics, new: 100 C5B bottom rings 12.7 mm, 200 C5 plain rings 10 mm, 100 C5T top rings with hinge holes,
-  100 C5L lower lid rings with hinge holes (500 rings), 300 C6 feet.
+  Ceramics, new: 500 C5 spacer rings (one ring type, 10 mm, 9 holes), 300 C6 feet.
   Already made and in stock with Tianrun: 100 C1 heater cores, 100 C2 base disks, 100 C3 lid disks.
 
 WELD NUTS (your shop welds them in)
@@ -56,7 +55,7 @@ ASSEMBLY
 
 加热清洁玻璃炉：加工文件
 14 个金属件：01-10、14，以及合页 H1 / H2 / H3。
-陶瓷件也请报价（CERAMICS 文件夹，氧化铝，每台）：5 个垫圈（1 个 C5B 底部 12.7 mm，2 个 C5 10 mm，1 个 C5T 顶部带合页孔，1 个 C5L 盖子下圈带合页孔）3 个 C6 脚。100 台：500 个垫圈 + 300 个脚。你已经做好的 100 套加热芯、底盘和盖盘不需要再做。
+陶瓷件也请报价（CERAMICS 文件夹，氧化铝，每台）：5 个垫圈，全部是同一种：C5，高 10 mm，9 个孔（5 个螺栓孔 + 4 个合页孔），每台 5 个3 个 C6 脚。100 台：500 个垫圈 + 300 个脚。你已经做好的 100 套加热芯、底盘和盖盘不需要再做。
 零件尺寸见仓库里的 PARTS_LIST.md。装配步骤和实测的紧位置：本文件夹里的 BUILD_PLAN.md。
 
 请先看3D（每个零件、每颗螺栓、整个装配过程）：
@@ -86,8 +85,7 @@ ASSEMBLY
 
 100 台炉子的订单
   金属件（新做）：01-10、14、H1、H2、H3 各 100 件 = 1,400 件，焊好 2,400 颗 M6 焊接螺母（每台 24 颗）。
-  陶瓷件（新做）：100 个 C5B 底圈 12.7 mm，200 个 C5 普通圈 10 mm，100 个 C5T 顶圈（带合页孔），
-  100 个 C5L 盖子下圈（带合页孔）（共 500 个圈），300 个 C6 脚。
+  陶瓷件（新做）：500 个 C5 垫圈（同一种，10 mm，9 个孔），300 个 C6 脚。
   天润已做好有库存：100 个 C1 加热芯，100 个 C2 底盘，100 个 C3 盖盘。
 
 焊接螺母（贵厂焊接）
