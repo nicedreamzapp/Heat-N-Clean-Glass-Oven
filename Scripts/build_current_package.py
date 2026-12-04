@@ -282,7 +282,7 @@ PLATE_RO = R02O - 0.05                          # 77.2 before 2026-11-08
 # is level with the underside of 09's plate (flush with the metal), only its raised centre goes into the ceramic.
 SHELF = 96.05 + CAP_T                           # 97.25
 h = (ring(38.8, wall_ri + T, SHELF, SHELF + T) + ring(wall_ri, wall_ri + T, Z0, SHELF + T)
-     + ring(wall_ri, PLATE_RO, Z0, Z0 + T) + ring(UP_RO - T, UP_RO, Z0 + T, 105.0 + CAP_T) + ring(LIP_RO - T, LIP_RO, Z0 + T, 94.0 + CAP_T))
+     + ring(wall_ri, PLATE_RO, Z0, Z0 + T) + ring(UP_RO - T, UP_RO, Z0 + T, 105.0 + CAP_T) + (ring(LIP_RO - T, LIP_RO, Z0 + T, 94.0 + CAP_T) if GEN != "2026-11-28" else Part()))   # 2026-12-04 (Matt "Yes, remove it", Alice: the vents notched it): 09 has NO thin outer rim now, the 48 vents are plain holes in the flat plate
 for a in BOLT: h -= rhole(a, UP_RO - T / 2, 99.0 + CAP_T, length=6)
 # 2026-11-08 (Matt, option C): 09's plate covered the 05 cap vents when the lid is closed. 48 Ø3.5 holes through the
 # plate at the SAME radius and angles as the 05 vents (the lid is drawn closed, in the body's frame), so air goes
