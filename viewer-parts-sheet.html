@@ -70,9 +70,9 @@ for(const [ri,row] of ROWS.entries()){
   for(const [ci,p] of row.parts.entries()){
     const x0=LEFT+ci*cw, box={x:x0+6,y:y0+38,w:cw-12,h:ROWH-44};
     const b=document.createElement('div'); b.className='box'; Object.assign(b.style,{left:box.x+'px',top:box.y+'px',width:box.w+'px',height:box.h+'px'}); document.body.appendChild(b);
-    const lab=document.createElement('div'); lab.className='cell'; Object.assign(lab.style,{left:box.x+'px',width:box.w+'px',top:(box.y+box.h-68)+'px'});
+    const lab=document.createElement('div'); lab.className='cell'; Object.assign(lab.style,{left:box.x+'px',width:box.w+'px',top:(box.y+box.h-96)+'px'});
     lab.innerHTML=`<b>${p.n?p.n+'  ':''}${p.en}</b>${p.zh}`; document.body.appendChild(lab);
-    cells.push({p,view:{x:box.x+4,y:box.y+4,w:box.w-8,h:box.h-70}});
+    cells.push({p,view:{x:box.x+4,y:box.y+4,w:box.w-8,h:box.h-98}});
   }
 }
 const loaded=await Promise.all(cells.map(c=>load(c.p.src+'.glb').catch(()=>null)));
