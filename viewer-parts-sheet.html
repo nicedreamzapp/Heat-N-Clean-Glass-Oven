@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="UTF-8"><title>Oven parts sheet</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1650px;height:1300px;background:#fff;font-family:-apple-system,"PingFang SC",sans-serif;color:#111;overflow:auto}
-#c{position:absolute;inset:0;width:1650px;height:1275px}
+html,body{width:1650px;height:1700px;background:#fff;font-family:-apple-system,"PingFang SC",sans-serif;color:#111;overflow:auto}
+#c{position:absolute;inset:0;width:1650px;height:1680px}
 #head{position:absolute;top:22px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:baseline}
 #head h1{font-size:30px} #head span{font-size:17px;color:#555}
 .row{position:absolute;left:40px;font-size:17px;font-weight:800;letter-spacing:.5px;color:#fff;padding:5px 12px;border-radius:6px}
@@ -13,7 +13,7 @@ html,body{width:1650px;height:1300px;background:#fff;font-family:-apple-system,"
 .box{position:absolute;border:1.5px solid #d8d8de;border-radius:10px}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="head"><h1>Heat &amp; Clean Glass Oven: every part · 所有零件</h1><span>2026-11-28 · orange = weld nuts, welded in the part · not to scale</span></div>
+<div id="head"><h1>Heat &amp; Clean Glass Oven: every part · 所有零件</h1><span>2026-12-03 · orange = weld nuts, welded in the part · not to scale</span></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -22,7 +22,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // viewport so small parts are as readable as big ones. Meshes are the approved ones from CURRENT.md.
 const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
 const ROWS=[
- {name:'BASE METAL · 底座金属件', color:'#2f6fd6', parts:[
+ {name:'BASE METAL (STEP folder in the zip) · 底座金属件（压缩包 STEP 文件夹）', color:'#2f6fd6', parts:[
   {src:'viewer-full/04',col:'cap',n:'04',en:'Bottom Cap',zh:'底盖'},
   {src:'viewer-full/03',col:'sup',n:'03',en:'Support Ring (5 weld nuts)',zh:'支撑环（5颗焊接螺母）'},
   {src:'viewer-full/01',col:'in',n:'01',en:'Inner Tube (7 weld nuts)',zh:'内壁管（7颗焊接螺母）'},
@@ -30,7 +30,7 @@ const ROWS=[
   {src:'viewer-full/cap',col:'top',n:'05',en:'Top Cap (tabs + hinge pad)',zh:'一体顶盖（折边片+合页垫片）'},
   {src:'viewer-full/tray',col:'out',n:'14',en:'Tray 0.8 mm 430, black trim',zh:'托盘 0.8mm 430，黑色包边'},
  ]},
- {name:'LID METAL · 盖子金属件', color:'#9b59b6', parts:[
+ {name:'LID METAL (STEP folder in the zip) · 盖子金属件（压缩包 STEP 文件夹）', color:'#9b59b6', parts:[
   {src:'viewer-lid-full/09',col:'sup',n:'09',en:'Lid Holder (7 weld nuts)',zh:'盖子陶瓷托架（7颗焊接螺母）'},
   {src:'viewer-lid-full/06',col:'in',n:'06',en:'Lid Inner Tube (5 weld nuts)',zh:'盖子内管（5颗焊接螺母）'},
   {src:'viewer-lid-full/07',col:'out',n:'07',en:'Lid Outer Perforated Tube',zh:'盖子外层带孔管'},
@@ -40,17 +40,21 @@ const ROWS=[
   {src:'viewer-lid-full/h2',col:'hin',n:'H2',en:'Hinge Lid Leaf',zh:'合页盖子页'},
   {src:'viewer-lid-full/h3',col:'bolt',n:'H3',en:'Hinge Pin Ø6',zh:'合页销 Ø6'},
  ]},
- {name:'CERAMIC + HARDWARE (we supply) · 陶瓷件和五金（我方提供）', color:'#8a7a55', parts:[
+ {name:'CERAMIC TO QUOTE (ceramic folder in the zip) · 陶瓷件报价（压缩包 ceramic 文件夹）', color:'#8a7a55', parts:[
+  {src:'viewer-full/spacer_bot',col:'cer',n:'C5B',en:'Base bottom ring, 12.7 mm, 5 holes ×1',zh:'底座最下面的垫环，12.7mm，5 孔 ×1'},
+  {src:'viewer-full/spacer_seat',col:'cer',n:'C5',en:'Base seat ring + lid top ring, 10 mm, 5 holes ×2',zh:'底座中间垫环 + 盖子上面垫环，10mm，5 孔 ×2'},
+  {src:'viewer-full/spacer_top',col:'cer',n:'C5T',en:'Base top ring, 10 mm, 5 + 2 hinge holes ×1',zh:'底座最上面垫环，10mm，5 孔 + 2 个合页孔 ×1'},
+  {src:'viewer-lid-full/spacer_low',col:'cer',n:'C5L',en:'Lid bottom ring, 10 mm, 5 + 2 hinge holes ×1',zh:'盖子下面垫环，10mm，5 孔 + 2 个合页孔 ×1'},
+  {src:'viewer-full/feet',col:'cer',n:'C6',en:'Ceramic Foot ×3',zh:'陶瓷脚 ×3'},
+ ]},
+ {name:'ALREADY MADE, IN STOCK WITH YOU + BOLTS · 已做好，在你那里的库存 + 螺栓', color:'#6b6f76', parts:[
   {src:'viewer-full/core',col:'cer',en:'Ceramic Heater Core',zh:'陶瓷加热芯'},
   {src:'viewer-full/basedisk',col:'disk',en:'Ceramic Base Disk',zh:'陶瓷底盘'},
   {src:'viewer-lid-full/liddisk',col:'disk',en:'Ceramic Lid Disk',zh:'陶瓷盖盘'},
-  {src:'viewer-full/spacer_bot',col:'cer',en:'Ceramic Spacer ×3 (2 × 10, bottom 12.7 mm)',zh:'陶瓷垫环 ×3（2 个 10mm，底部 12.7mm）'},
-  {src:'viewer-lid-full/spacer_low',col:'cer',en:'Lid Ceramic Spacer ×2 (10 mm)',zh:'盖子陶瓷垫环 ×2（10mm）'},
-  {src:'viewer-full/feet',col:'cer',en:'Ceramic Feet ×3 (Ø28 / Ø20 × 38.1, not bought yet)',zh:'陶瓷脚 ×3（Ø28 / Ø20 × 38.1，还没买）'},
   {src:'viewer-full/bolts_top',col:'bolt',one:true,en:'M6 Bolt ×29 (24 into weld nuts, 5 with loose nuts)',zh:'M6 螺栓 ×29（24 颗拧进焊接螺母，5 颗用散装螺母）'},
  ]},
 ];
-const W=1650,H=1275, TOP=86, ROWH=(H-TOP-20)/3, LEFT=40, RIGHT=40;
+const W=1650,H=1680, TOP=86, ROWH=(H-TOP-20)/ROWS.length, LEFT=40, RIGHT=40;
 const canvas=document.getElementById('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(devicePixelRatio); renderer.setSize(W,H,false); renderer.setClearColor(0xffffff); renderer.setScissorTest(true);
