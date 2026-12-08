@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heat &amp; Clean Glass Oven: one viewer (2026-11-28)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#e8e8ec;font-family:-apple-system,"PingFang SC",sans-serif;color:#16181d;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+#hdr{padding:10px 12px 0;display:flex;flex-direction:column;gap:8px;z-index:10}
+#tabs{display:flex;gap:4px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:4px;border-radius:12px;align-self:flex-start;max-width:100%}
+#tabs button{font-size:15px;padding:7px 14px;border-radius:9px;border:0;background:transparent;cursor:pointer;color:#16181d;white-space:nowrap}
+#tabs button.on{background:#1f5fb3;color:#fff}
+#ctl{background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:10px;display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap;align-self:flex-start;max-width:100%}
+#ctl b{font-size:16px} #ctl button{font-size:15px;padding:6px 14px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer;color:#16181d}
+#ctl button.on{background:#1f5fb3;color:#fff;border-color:#1f5fb3} #ctl input{width:180px}
+#ctl [data-tabs]{display:none} #ctl .show{display:inline-block}
+#stage{position:relative;flex:1;min-height:0}
+canvas{display:block;width:100%;height:100%}
+#loading{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font-size:18px;color:#666;z-index:20}
+#bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.08);z-index:10} #bar i{display:block;height:100%;width:0;background:#1f5fb3}
+#step{position:absolute;top:8px;left:12px;max-width:min(760px,calc(100% - 24px));background:#fff;border-left:5px solid #d08a00;padding:10px 14px;border-radius:8px;font-size:17px;line-height:1.4;z-index:10;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#step small{display:block;color:#666;font-size:13px;margin-bottom:3px}
+#key{position:absolute;bottom:14px;left:12px;background:rgba(255,255,255,.9);padding:8px 12px;border-radius:10px;font-size:13px;z-index:10;display:flex;gap:6px 14px;flex-wrap:wrap;max-width:calc(100% - 24px)}
+#key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hide{display:none!important}
+@media (max-width:700px){
+  #hdr{padding:8px 8px 0;gap:6px}
+  #tabs{align-self:stretch} #tabs button{flex:1;font-size:14px;padding:7px 4px}
+  #ctl{padding:6px 8px;gap:6px;align-self:stretch} #ctl b{display:none} #ctl button{font-size:14px;padding:6px 10px} #ctl input{width:110px}
+  #step{top:6px;left:8px;right:8px;max-width:none;font-size:14px;padding:8px 10px}
+  #step small{font-size:12px}
+  #key{font-size:11px;padding:6px 8px;left:8px;max-width:calc(100% - 16px);bottom:10px;gap:3px 10px}
+  #key i{width:10px;height:10px}
+}
+#chip{position:absolute;top:6px;left:8px;z-index:11;font-size:13px;padding:5px 11px;border-radius:14px;border:1px solid #d08a00;background:#fff;color:#16181d;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer;display:none}
+.zh{display:none} body.zhon .zh{display:inline}
+@media (max-width:700px){ #chip{display:block} #step{display:none;top:40px} body.stepopen #step{display:block} }
+</style></head><body>
+<div id="wrap">
+<div id="hdr">
+  <div id="tabs"><button data-t="build">Build animation</button><button data-t="whole">Whole oven</button><button data-t="base">Base</button><button data-t="lid">Lid</button></div>
+  <div id="ctl">
+    <b id="title"></b>
+    <button id="play" data-tabs="build">❚❚ Pause</button><button id="prev" data-tabs="build">◀ Back</button><button id="next" data-tabs="build">Next ▶</button><button id="again" data-tabs="build">↻ Restart</button><button id="zhb" data-tabs="build">中文</button><button id="ppb" class="on" data-tabs="build">⚠ Pain points</button><button id="ppn" data-tabs="build">Next ⚠</button>
+    <button id="lidb" data-tabs="whole">Close lid</button>
+    <button id="btn" data-tabs="whole base lid">Separate</button><input id="sl" data-tabs="whole base lid" type="range" min="0" max="1" step="0.01" value="0"><span id="mode" data-tabs="whole base lid">assembled</span>
+    <button id="cut" data-tabs="build whole base lid">Cut in half</button>
+    <button id="lbtn" data-tabs="whole base lid">Hide labels</button>
+    <button id="fbtn" data-tabs="build whole base lid">Fit</button>
+  </div>
+</div>
+<div id="stage">
+<div id="loading">Loading…</div>
+<div id="step" class="hide"></div><button id="chip" class="hide"></button>
+<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff6a00"></i>weld nuts (welded in their part)</span><span><i style="background:#6e737a"></i>loose nuts (bottom row, not welded)</span><span><i style="background:#c0c6cf;border:1px solid #888"></i>hinge 292.5°</span><span><i style="background:#d62828;border-radius:50%"></i>pain point (tap it)</span><span><i style="background:#f2a20c;border-radius:50%"></i>take care</span></div>
+<div id="bar" class="hide"><i></i></div>
+<canvas id="c"></canvas>
+</div>
+</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeLabeler } from './viewer-labels.js';
+import { makeHardPart } from './viewer-hardpart.js';
+import { makePainPoints } from './viewer-painpoints.js?v=20261201c';
+import { makePacking, makeTool } from './viewer-packing.js?v=20261201b';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+// One page, one three.js scene, four tabs, built from the same code as the single pages:
+//   Build animation = viewer-oven.html#build (the oven builds itself, lid closes at the end)
+//   Whole oven      = viewer-complete.html  (lid open on its hinge, separate / assemble)
+//   Base            = viewer-base-full.html (every base part + measurements when cut and assembled)
+//   Lid             = viewer-lid-full.html  (every lid part)
+// 2026-11-28: every nut except 01's bottom row (5 loose nuts, dark grey, nuts_bot.glb) is a weld nut, drawn orange as part of its part's own glb (mesh "weldnuts"), so it is there from
+// that part's first step and moves with it; the hinge H1/H2/H3 is at 292.5° on its own bolts.
+// The 2026-11-28 meshes (viewer-full/, viewer-lid-full/) are loaded once and shared by every tab.
+// "Cut in half" is one switch for all tabs and works live, also while the build animation plays.
+// Hash: #build | #whole | #base | #lid, plus ,cut ,separated ,assembled ,closed (e.g. #build,cut); #build,hard opens paused on the hard part (03 sliding up into 01 from the bottom), cut in half.
+// #build,pain: pain point icons (viewer-painpoints.js), Next ⚠ steps through them; the icons show on the build tab only.
+// Step text is English only unless the 中文 button is on; on a phone it is closed behind the step chip until tapped.
+const PARTS=[
+  {f:'tray',col:'tray'},{f:'feet',col:'cer'},{f:'legscrews',col:'bolt'},{f:'04',col:'cap'},{f:'sleeve_bot',col:'bolt'},{f:'bolts_bot',col:'bolt',radial:true},
+  {f:'03',col:'sup'},{f:'basedisk',col:'disk'},{f:'sleeve_seat',col:'bolt'},{f:'bolts_seat',col:'bolt',radial:true},{f:'01',col:'in'},
+  {f:'core',col:'cer'},{f:'sleeve_top',col:'bolt'},{f:'bolts_top',col:'bolt',radial:true},{f:'02',col:'out'},{f:'cap',col:'top'},
+  {f:'liddisk',col:'disk',lid:true},{f:'09',col:'sup',lid:true},{f:'06',col:'in',lid:true},{f:'sleeve_low',col:'bolt',lid:true},
+  {f:'bolts_low',col:'bolt',lid:true,radial:true},{f:'07',col:'out',lid:true},{f:'sleeve_high',col:'bolt',lid:true},{f:'08',col:'top',lid:true},
+  {f:'bolts_high',col:'bolt',lid:true,radial:true},{f:'10',col:'bolt',lid:true},
+  {f:'h1',col:'hin'},{f:'bolts_hinge',col:'bolt',radial:true},{f:'h2',col:'hin',lid:true},{f:'bolts_hinge_lid',col:'bolt',lid:true,radial:true},{f:'h3',col:'bolt',lid:true},
+  {f:'nuts_bot',col:'lnut',radial:true},
+];
+// labels and stacking order per tab, word for word from the single pages: [file, label, side-of]
+const VIEWS={
+ base:{title:'BASE — every part, one-piece top cap',size:1.7,k:1,list:[
+  ['tray','14 Tray (0.8 mm 430, black silicone trim)'],['feet','Ceramic Feet (3)'],['legscrews','Leg Screws','feet'],['04','04 Bottom Cap'],['sleeve_bot','Bottom Steel Sleeves (preview)'],
+  ['bolts_bot','Bottom Bolts ×5 (clamp the bottom cap)','sleeve_bot'],['nuts_bot','Loose Bottom Nuts ×5 (not welded)','sleeve_bot'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],
+  ['sleeve_seat','Seat Steel Sleeves (preview)'],['bolts_seat','Seat Bolts ×5 (through the 03 wall)','sleeve_seat'],['01','01 Inner Wall Tube (7 weld nuts)'],
+  ['core','Ceramic Heater Core'],['sleeve_top','Top Steel Sleeves (preview)'],['bolts_top','Top Bolts ×5 (hold the top cap)','sleeve_top'],
+  ['02','02 Outer Perforated Tube'],['cap','05 One-Piece Top Cap (hinge pad)'],['h1','H1 Hinge Body Leaf (292.5°)','cap'],['bolts_hinge','Hinge Body Bolts ×2','cap']]},
+ lid:{title:'LID — every part',size:1.7,k:1,list:[
+  ['liddisk','Ceramic Lid Disk'],['09','09 Lid Ceramic Holder (7 weld nuts, 48 vents)'],['06','06 Lid Inner Tube (5 weld nuts)'],['sleeve_low','Lower Lid Steel Sleeves (preview)'],
+  ['bolts_low','Lower Lid Bolts ×5','sleeve_low'],['07','07 Lid Outer Perforated Tube'],['sleeve_high','Upper Lid Steel Sleeves (preview)'],['08','08 Lid Top Disk'],
+  ['bolts_high','Upper Lid Bolts ×5 (hold the top disk)','sleeve_high'],['10','10 Lid Handle'],['h2','H2 Hinge Lid Leaf (292.5°)','07'],['bolts_hinge_lid','Hinge Lid Bolts ×2','07'],['h3','H3 Hinge Pin','07']]},
+ whole:{title:'COMPLETE OVEN — lid open',size:1.35,k:0,list:[
+  ['tray','14 Tray (0.8 mm 430, black silicone trim)'],['feet','Ceramic Feet (3)'],['legscrews','Leg Screws','feet'],['04','04 Bottom Cap'],['sleeve_bot','Bottom Steel Sleeves (preview)'],
+  ['bolts_bot','Bottom Bolts ×5','sleeve_bot'],['nuts_bot','Loose Bottom Nuts ×5','sleeve_bot'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],['sleeve_seat','Seat Steel Sleeves (preview)'],
+  ['bolts_seat','Seat Bolts ×5','sleeve_seat'],['01','01 Inner Wall Tube (7 weld nuts)'],['core','Ceramic Heater Core'],['sleeve_top','Top Steel Sleeves (preview)'],
+  ['bolts_top','Top Bolts ×5 (hold the top cap)','sleeve_top'],['02','02 Outer Perforated Tube'],['cap','05 One-Piece Top Cap'],
+  ['liddisk','Ceramic Lid Disk (glued in)'],['09','09 Lid Ceramic Holder (7 weld nuts, 48 vents)'],['06','06 Lid Inner Tube (5 weld nuts)'],['sleeve_low','Lower Lid Steel Sleeves (preview)'],
+  ['bolts_low','Lower Lid Bolts ×5','sleeve_low'],['07','07 Lid Outer Perforated Tube'],['sleeve_high','Upper Lid Steel Sleeves (preview)'],['08','08 Lid Top Disk'],
+  ['bolts_high','Upper Lid Bolts ×5 (hold the top disk)','sleeve_high'],['10','10 Lid Handle'],['h1','H1 Hinge Body Leaf','cap'],['bolts_hinge','Hinge Body Bolts ×2','cap'],['h2','H2 Hinge Lid Leaf','07'],['bolts_hinge_lid','Hinge Lid Bolts ×2','07'],['h3','H3 Hinge Pin','07']]},
+};
+// build animation steps, 
+const STEPS=[
+ {add:['01'],how:'down',t:'1. Inner Wall Tube 01 on the bench: 7 orange weld nuts welded inside (top row 5 + hinge 2). The bottom row holes are bare.',z:'内壁管 01 放在台面上：里面焊好 7 颗橙色焊接螺母（顶圈 5 颗 + 合页 2 颗）。底圈的孔没有螺母。'},
+ {add:['03'],how:'up',hard:'slide',d:6,t:'2. The hard part: Support Ring 03 (5 weld nuts on its wall) slides UP into 01 from the open bottom, past the bare bottom holes, to its seat holes. Stand it on a 25 mm block so it stays there.',z:'难点：支撑环 03（墙上 5 颗焊接螺母）从 01 敞开的底部往上推进去，经过底圈没有螺母的孔，到座圈孔的位置。下面垫一块 25 mm 的块，让它停在那里。'},
+ {add:['sleeve_seat'],how:'down',t:'3. Seat ceramic spacer over 01, at the seat holes.',z:'座圈陶瓷垫环套在 01 外面，对准座圈孔。'},
+ {add:['02'],how:'down',t:'4. Outer Perforated Tube 02 over everything (OD 131.7).',z:'外冲孔管 02 套在外面（外径 131.7）。'},
+ {add:['bolts_seat'],how:'in',t:'5. 5 seat bolts from outside through 02, the spacer and 01, into the weld nuts on the 03 wall. 03 is fixed now; take the block out.',z:'5 颗座圈螺栓从外面穿过 02、垫环、01，拧进 03 墙上的焊接螺母。03 固定好了，拿掉垫块。'},
+ {add:['sleeve_bot'],how:'up',t:'6. Bottom ceramic spacer (the same 10 mm ring as the other 4) slides up into the gap between 01 and 02 from below; lift it a little so its holes line up with the bolt line, it hangs on its 5 bolts 2.7 mm above the cap floor.',z:'底部陶瓷垫环（和其他 4 个同一种，10 mm）从下面推进 01 和 02 之间的空隙；稍微抬起让孔对准螺栓线，它挂在 5 颗螺栓上，离底盖 2.7 mm。'},
+ {add:['04','feet','legscrews'],how:'up',t:'7. Bottom Cap 04, with the 3 Skutt insulators in its Ø12 holes (2 for the heater leads, 1 for the thermocouple) and the 3 ceramic feet already screwed on: set 01 + 02 + 03 into it.',z:'底盖 04（3 个 Skutt 绝缘子已装进 Ø12 孔：2 个给加热引线，1 个给热电偶，3 个陶瓷脚已拧好）：把 01 + 02 + 03 放进去。'},
+ {add:['bolts_bot','nuts_bot'],how:'in',hw:{nuts_bot:'thru'},d:5,close:true,t:'8. 5 bottom bolts from outside through the cap rim, 02, the spacer and 01. Each takes a loose M6 nut (grey, not welded), held from above through 03\'s Ø72.5 centre hole: 19.4 mm out and 22.8 mm down from the hole edge, a fingertip or bent-nose pliers.',z:'5 颗底部螺栓从外面穿过底盖边、02、垫环、01。每颗配一颗散装 M6 螺母（灰色，不焊），从上面通过 03 的 Ø72.5 中心孔扶住：从孔边往外 19.4 mm、往下 22.8 mm，用手指或弯头钳。'},
+ {add:['sleeve_top'],how:'down',t:'9. Top ceramic spacer into the gap at the top holes.',z:'顶部陶瓷垫环放进空隙，对准上排孔。'},
+ {add:[],lf:'up',close:true,d:6,v:'feed',t:'10. Feed up from below: push each of the 2 MG high-temp wires (KToyeang 14 AWG) UP through its Skutt insulator in 04 (r 40, 143° and 182.5°) and through 03\'s Ø10 lead hole (r 53.5, 145° and 173°), until about 150 mm (6 in) of extra wire sticks up above 03. The chamber between 03 and 04 is still empty. The thermocouple goes in later, from the core down (step 12).',z:'从下往上穿：把 2 根 MG 高温线（KToyeang 14 AWG）分别从下面往上推，穿过 04 里各自的 Skutt 绝缘子（r 40，143° 和 182.5°），再穿过 03 的 Ø10 引线孔（r 53.5，145° 和 173°），直到 03 上面多出约 150 mm（6 英寸）的线。03 和 04 之间的空腔还是空的。热电偶以后再装，从加热芯往下穿（第 12 步）。'},
+ {add:['core'],how:'down',close:true,d:6,v:'hov',t:'11. Crimp up top: hold the heater core (kanthal coil wound on it) above the oven. Its doubled, twisted, beaded kanthal leads run straight from the ceramic thread down to the MG wire ends. Crimp a Crimp Supply high-temp butt splice joining each kanthal lead to its MG wire, out in the open where you can see it.',z:'在上面压接：把加热芯（康铝线圈已绕好）拿在炉子上方。对折拧紧、套好陶瓷珠的康铝引线从陶瓷螺纹处直直地垂到 MG 线的线头。在敞开的地方用 Crimp Supply 耐高温对接压接管，把每根康铝引线和它的 MG 线压接在一起，看得清清楚楚。'},
+ {add:[],close:true,d:7,v:'tcf',t:'12. Thermocouple, same idea: with the core still up top, screw the K-type thermocouple\'s threaded tip into the core\'s temp hole (314.6°), then feed its braided cable DOWN through 03\'s Ø6.4 hole (315°) and the third Skutt insulator in 04 (r 40, 314.6°). The cable is very long, so a lot of it comes out under the oven; it is trimmed to reach the controller box once the core is down (step 18).',z:'热电偶，同样的做法：加热芯还在上面时，把 K 型热电偶的螺纹头拧进加热芯的测温孔（314.6°），再把编织线向下穿过 03 的 Ø6.4 孔（315°）和 04 的第 3 个 Skutt 绝缘子（r 40，314.6°）。这根线很长，很多会从炉子下面出来；等加热芯放下以后再剪短到刚好够接到控制盒（第 18 步）。'},
+ {add:[],close:true,d:7,v:'pull',t:'13. Pull it down, core still hanging: gently pull each MG wire and the thermocouple cable from underneath while the core comes down to about 100 mm above 03; the splices come down with it to just above 03\'s lead holes. The core stays hanging up there.',z:'往下拉，加热芯还吊着：从下面轻轻拉每根 MG 线和热电偶线，同时加热芯降到 03 上方约 100 mm；压接管跟着降到 03 引线孔的正上方。加热芯继续吊在上面。'},
+ {add:[],close:true,d:6,v:'check',t:'14. Check: the porcelain beads cover the kanthal right down to the splice, with no bare kanthal showing.',z:'检查：陶瓷珠一直盖住康铝丝到压接管，没有裸露的康铝丝。'},
+ {add:['pack_under'],how:'fill',close:true,d:8,t:'15. Core still hanging above: stuff ceramic insulation fabric through 03\'s Ø72.5 centre hole and pack it tight with the packing tool in layers, filling the WHOLE bottom of the oven: the 04 floor out to the 01 wall, around the MG wires, the loose nuts, the Skutt insulators and the thermocouple cable, up under 03 and level with the 03 seat so the base disk sits flat.',z:'加热芯还吊在上面：把陶瓷保温布从 03 的 Ø72.5 中心孔塞进去，用填塞工具一层一层压紧，填满炉子整个底部：04 底板一直到 01 内壁，围住 MG 线、散装螺母、Skutt 绝缘子和热电偶线，塞到 03 下面并和 03 座面齐平，让底盘放平。'},
+ {add:['basedisk'],how:'side',close:true,d:5,v:'disk',t:'16. Slide the ceramic base disk in under the hanging core and down onto the raised seat of 03; it closes the centre hole. The beaded leads at r 53.5 clear the disk edge by 3.55 mm.',z:'把陶瓷底盘从吊着的加热芯下面滑进去，放到 03 抬高的座面上，盖住中心孔。r 53.5 处带珠的引线离底盘边 3.55 mm。'},
+ {add:[],close:true,d:7,v:'lower',t:'17. Lower the core onto the base disk, glass slots lined up. Pull the MG wires from underneath as it comes down: the splices drop through 03\'s lead holes into the 03-04 chamber, the beaded leads run straight with no extra, and a small slack loop of MG wire stays in the chamber; the thermocouple cable is pulled down from underneath as the core comes down.',z:'把加热芯放到底盘上，玻璃槽对齐。一边放一边从下面拉 MG 线：压接管穿过 03 的引线孔落进 03 和 04 之间的空腔，带珠引线是直的，没有多余，空腔里给 MG 线留一个小余量弯；加热芯往下放时，从下面把热电偶线拉下去。'},
+ {add:[],close:true,d:6,v:'trim',t:'18. Thermocouple underneath: trim the extra braided cable so it just reaches the controller box, then crimp the spare forks from the TC kit on: red on red, blue on blue. The leads are ready for the insulation packing around the core.',z:'炉子下面的热电偶：把多余的编织线剪短，刚好够接到控制盒，再压上热电偶套装里的备用叉形端子：红对红，蓝对蓝。引线好了，可以在加热芯周围塞保温了。'},
+ {add:['pack_base'],how:'fill',close:true,d:5.5,t:'19. Now the core is in: pack ceramic insulation fabric tight with the packing tool into the ring around the base disk and the bottom of the coil, base disk to the 01 wall (14.6 mm), from the 03 floor up to the top of the base disk, around the 2 beaded leads.',z:'加热芯装好后：用填塞工具把陶瓷保温布塞紧在底盘和线圈底部周围的环里：底盘到 01 内壁（14.6 mm），从 03 底面到底盘顶面，围住 2 根带珠引线。'},
+ {add:['pack_coil'],how:'fill',close:true,d:6.5,t:'20. Right before the top cap: pack ceramic insulation fabric tight with the packing tool all around the coil and kanthal, from the base disk up under the cap ring. The gap is 14.6 mm, only 9.6 mm at each top weld nut, so pack around the nuts.',z:'装顶盖之前：用填塞工具把陶瓷保温布塞紧在线圈和康铝丝周围，从底盘一直到顶盖环下面。间隙 14.6 mm，每颗顶部焊接螺母处只有 9.6 mm，要塞在螺母周围。'},
+ {add:['cap'],how:'down',t:'21. One-piece Top Cap 05: tabs and the hinge pad down the outside, grooves into the glass slots. Ring is 20.0 mm wide.',z:'一体顶盖 05：折边片和合页垫片沿外侧向下，金属槽落进玻璃槽。圆环宽 20.0 mm。'},
+ {add:['bolts_top'],how:'in',t:'22. 5 top bolts go in LAST, from outside: cap tabs, 02, spacer, 01, into the weld nuts inside the top of 01.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、02、垫环、01，拧进 01 顶部里面的焊接螺母。'},
+ {add:['h1','bolts_hinge'],how:'in',t:'23. Hinge body leaf H1 at 292.5° on the 05 hinge pad: 2 M6 × 16 into its own 2 weld nuts in 01. The base is done.',z:'合页本体页 H1 装在 292.5° 的 05 合页垫片上：2 颗 M6 × 16 拧进 01 里自己的 2 颗焊接螺母。底座完成。'},
+ {add:['09'],how:'down',t:'24. Lid: Ceramic Holder 09 first, with its 7 weld nuts on the wall. Its 48 vent holes line up with the top cap vents.',z:'盖子：先放陶瓷托架 09，立墙上有 7 颗焊接螺母。48 个通风孔对准顶盖通风孔。'},
+ {add:['06'],how:'down',t:'25. Lid Inner Tube 06 (5 weld nuts inside) over the holder wall; its nuts stay 8.2 mm above the wall.',z:'盖子内管 06（里面 5 颗焊接螺母）套在托架立墙外；螺母在立墙上方 8.2 mm。'},
+ {add:['sleeve_low'],how:'down',t:'26. Lower lid ceramic spacer.',z:'盖子下排陶瓷垫环。'},
+ {add:['07'],how:'down',t:'27. Lid Outer Perforated Tube 07.',z:'盖子外冲孔管 07。'},
+ {add:['bolts_low'],how:'in',t:'28. 5 lower lid bolts from outside through 07, spacer and 06, into the weld nuts on the 09 wall.',z:'5 颗盖子下排螺栓从外面穿过 07、垫环、06，拧进 09 立墙上的焊接螺母。'},
+ {add:['sleeve_high'],how:'down',t:'29. Upper lid ceramic spacer.',z:'盖子上排陶瓷垫环。'},
+ {add:['08'],how:'down',t:'30. Lid Top Disk 08, skirt down the outside.',z:'盖子顶盘 08，裙边沿外侧向下。'},
+ {add:['bolts_high'],how:'in',t:'31. 5 upper lid bolts from outside through the 08 skirt, 07 and spacer, into the weld nuts inside 06.',z:'5 颗盖子上排螺栓从外面穿过 08 裙边、07、垫环，拧进 06 里面的焊接螺母。'},
+ {add:['10'],how:'down',t:'32. Handle 10: two M4 screws come up from inside the lid into its posts.',z:'提手 10：两颗 M4 螺丝从盖子里面往上拧进提手脚。'},
+ {add:['pack_lid'],how:'fill',v:'lidpk',d:9,fw:[1.5,6.9],t:'33. Right before the ceramic lid disk goes in: turn the lid over, stuff ceramic insulation fabric in through 09\'s Ø77.6 centre opening and pack it tight with the packing tool in layers, filling the whole lid cavity: from the underside of the 08 top disk down to the 09 pocket, out to the 09 / 06 wall, around the weld nuts and the handle screws, flat with the pocket so the lid disk sits flat against it.',z:'装陶瓷盖盘之前：把盖子翻过来，把陶瓷保温布从 09 的 Ø77.6 中心开口塞进去，用填塞工具一层一层压紧，填满整个盖子空腔：从 08 顶盘下面一直到 09 的槽位，往外到 09 / 06 立墙，围住焊接螺母和提手螺丝，和槽位齐平，让盖盘平贴在上面。'},
+ {add:['liddisk'],how:'up',t:'34. Turn the lid back over and glue the ceramic lid disk into the 09 pocket, against the packed fabric.',z:'把盖子翻回来，把陶瓷盖盘粘进 09 的槽位，贴住压紧的保温布。'},
+ {add:['h2','bolts_hinge_lid'],how:'in',t:'35. Hinge lid leaf H2: 2 M6 × 18 through its side wings, 07, spacer and 06, into its own 2 weld nuts on 09.',z:'合页盖子页 H2：2 颗 M6 × 18 穿过两侧翼片、07、垫环、06，拧进 09 上自己的 2 颗焊接螺母。'},
+ {add:['h3'],how:'down',lid:'hang',t:'36. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
+ {add:[],lid:'close',t:'37. Close the lid. Done: 24 weld nuts in their parts + 5 loose bottom nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：24 颗焊接螺母焊在各自零件里 + 5 颗底部散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
+
+ // ---- wiring (Wiring/Heater_Leads.md, Controller_Setup_Guide.md) ----
+ {add:[],wire:1,d:5.5,v:'core',t:'38. Wiring, close up (tubes, rings and lid hidden): the C1 ceramic heater core with the kanthal coil wound in its grooves. The coil and both of its leads are one wire.',z:'接线（近看，隐藏管子、垫环和盖子）：C1 陶瓷加热芯，康铝丝线圈绕在它的槽里。线圈和两根引线是同一根丝。'},
+ {add:[],wire:1,d:6,v:'lead',t:'39. Each lead is the same kanthal folded in half and twisted (a doubled cold lead, so it runs cool), with porcelain beads (7.4 mm wide, 3.2 mm bore, measured) over the twist right down to the splice. The beaded leads pass straight through 03\'s Ø10 lead holes at 145° and 173°; their extra length lies as a slack loop in the 03-04 chamber.',z:'每根引线是同一根康铝丝对折后拧紧（双股冷端，不发烫），外面套陶瓷珠（实测宽 7.4 mm，孔 3.2 mm），一直套到压接管。带珠的引线直接穿过 03 在 145° 和 173° 的 Ø10 引线孔；多出来的长度在 03-04 空腔里留成余量弯。'},
+ {add:[],wire:1,d:6,v:'joint',t:'40. The joint: a Crimp Supply 12-10 AWG high-temp butt splice (about Ø6 mm), kanthal in one end, 14 AWG MG wire (KToyeang, 450 °C) in the other. No screw. It sits in the 25 mm chamber between 03 and 04.',z:'接头：耐高温对接压接管（Crimp Supply 12-10 AWG，约 Ø6 mm），一头康铝丝，一头 14 AWG MG 高温线（KToyeang，450 °C）。没有螺丝。接头在 03 和 04 之间 25 mm 的空腔里。'},
+ {add:[],wire:1,d:6,v:'out',t:'41. Out through 04: each MG wire runs down through a Skutt porcelain insulator in a Ø12 hole in 04 (r 40, at 143° and 182.5°; lip on the floor), a stainless P-clip takes the strain past the joint, and the wires run under the oven to the steatite terminal block in the controller box.',z:'从 04 出来：每根 MG 线穿过 04 的 Ø12 孔（r 40，143° 和 182.5°）里的 Skutt 陶瓷绝缘子（边缘在底板上），过了接头用不锈钢 P 型线卡受力，然后从炉子下面走到控制盒里的滑石瓷接线端子。'},
+ {add:[],wire:1,d:6,v:'tc',t:'42. K-type thermocouple: into the core temp hole (Ø6.4 at 314.6°), down through 03\'s Ø6.4 hole (315°) and out through the third Skutt insulator in 04 (Ø12, r 40, 314.6°), and under the oven to the REX-C100 thermocouple input.',z:'K 型热电偶：插进加热芯测温孔（Ø6.4，314.6°），向下穿过 03 的 Ø6.4 孔（315°）和 04 的第 3 个 Skutt 绝缘子（Ø12，r 40，314.6°），从炉子下面接到 REX-C100 的热电偶输入。'},
+ {add:[],wire:1,d:5,v:'box',t:'43. In the controller box: from the steatite terminal block (Tempco EHD-108-101, stainless hardware), regular wire runs to the 40 A SSR, which switches the kanthal coil.',z:'在控制盒里：从滑石瓷接线端子（Tempco EHD-108-101，不锈钢螺丝）用普通导线接到 40 A 固态继电器，由它开关康铝线圈。'},
+ {add:[],wire:1,d:5,v:'box',t:'44. REX-C100 SSR output to the SSR\'s control input. The REX-C100 (K-type input, SSR output) reads the thermocouple and switches the SSR.',z:'REX-C100 的 SSR 输出接到固态继电器的控制端。REX-C100（K 型输入，SSR 输出）读热电偶，控制固态继电器。'},
+ {add:[],wire:1,d:6,v:'box',t:'45. Power in, in the guide\'s order: wall power (120 V AC), On/Off switch, DH48S-2Z timer (6 h auto-shutoff), REX-C100 power. The inline fuse protects against surges; the guide doesn\'t say where in the line it sits.',z:'电源，按指南的顺序：墙插 120 V 交流，开关，DH48S-2Z 定时器（6 小时自动断电），REX-C100 电源。保险丝防浪涌；指南没写它在线路的哪个位置。'},
+ {add:[],wire:1,d:5,v:'all',t:'46. Thermal fuse (~930°F) on the oven body: it cuts power for good if the controller or SSR fails. The docs don\'t say where on the body or where in the circuit (see the wiring diagram).',z:'炉体上的温度保险丝（约 930°F）：控制器或固态继电器坏了时永久断电。文件没写装在炉体哪里、接在电路哪里（见接线图）。'},
+ {add:[],wire:1,d:6,v:'all',on:true,t:'47. Wired. Switch on: the coil heats, the REX-C100 holds the set temperature (100-870°F, locked with LCK 0110), alarm AL1 kills the output at 900°F, and the timer cuts power at 6 hours.',z:'接线完成。打开开关：线圈加热，REX-C100 保持设定温度（100-870°F，LCK 0110 锁定），900°F 时 AL1 报警切断输出，定时器 6 小时断电。'},
+ {add:['tray'],how:'up',d:6,t:'48. Last: Tray 14 (0.8 mm 430 stainless, pressed, black silicone trim on its bottom edge). Take the 3 leg nuts off, feed the cable down through the silicone grommet in the tray centre and out the notch at the back, set the feet on the tray over its 3 holes (the 100 mm shelf is on the side away from the hinge), then an M5 x 25 penny washer + M5 nut under the tray on each leg screw.',z:'最后：托盘 14（0.8 mm 430 不锈钢冲压件，底边套黑色硅胶包边条）。拧下 3 个脚螺母，把线从托盘中心的硅胶护线圈穿下去，从后面的缺口出来，把 3 个脚放到托盘的 3 个孔上（100 mm 平台在远离合页的一侧），每个脚螺丝在托盘下面垫 M5 x 25 大垫片 + M5 螺母。'},
+];
+const DUR=3.6, ANIM=1.5, LIFT=60, OPEN=110, GAP=40, RADIAL=70;
+// per-step start times: normal steps DUR, a step with s.d (the hard part, the loose bottom nuts) longer
+const SD=STEPS.map(s=>s.d||DUR), ST=[]; { let a=0; SD.forEach(d=>{ ST.push(a); a+=d; }); }
+const TOTAL=ST[ST.length-1]+SD[SD.length-1]+2.5, NREAL=STEPS.length;
+const stepAt=t=>{ let n=0; while(n<STEPS.length-1&&ST[n+1]<=t) n++; return n; };
+const realNo=n=>n+1;
+// the 5 loose bottom nuts come in from above, down through 03's Ø72.5 centre hole, then out under 03 onto their bolts (s = radius, z)
+const THRU=[[12,80],[22,-14]];
+function thruPos(kd,u){ const g=Math.min(1,Math.max(0,(u-0.3)/3.2)), P=[...THRU,[kd.r,kd.z]], k=g<0.55?0:1, w=k?(g-0.55)/0.45:g/0.55, sm=w*w*(3-2*w);
+  const s=P[k][0]+(P[k+1][0]-P[k][0])*sm, z=P[k][1]+(P[k+1][1]-P[k][1])*sm; kd.o.position.copy(kd.base).addScaledVector(kd.dir,s-kd.r); kd.o.position.z+=z-kd.z; }
+function stepHTML(n){ const s=STEPS[n], hd=`Step ${realNo(n)} of ${NREAL}${s.hard?' · the hard part':''}<span class="zh"> · 第 ${realNo(n)} 步，共 ${NREAL} 步${s.hard?' · 难点':''}</span>`;
+  return `<small>${hd}</small>${s.t}<span class="zh"><br><span style="color:#444">${s.z}</span></span>`; }
+const COL={tray:0xbfc3c8,trim:0x161616,out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00,lnut:0x6e737a,pad:0xf7f3ea};
+const V='?v='+Date.now();
+THREE.Object3D.DEFAULT_UP.set(0,0,1);
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(devicePixelRatio); renderer.setClearColor(0xe8e8ec); renderer.localClippingEnabled=true;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.13;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,0.1,20000); cam.up.set(0,0,1); cam.position.set(-500,-900,420);
+const ctl=new OrbitControls(cam,renderer.domElement); ctl.enableDamping=true;
+let userCam=false; renderer.domElement.addEventListener('pointerdown',()=>userCam=true); renderer.domElement.addEventListener('wheel',()=>userCam=true);
+scene.add(new THREE.AmbientLight(0xffffff,0.95));
+const d1=new THREE.DirectionalLight(0xffffff,1.4); d1.position.set(150,-200,400); scene.add(d1);
+const d2=new THREE.DirectionalLight(0xaabbdd,0.5); d2.position.set(-200,-150,150); scene.add(d2);
+scene.add(new THREE.HemisphereLight(0xddeeff,0x888888,0.5));
+// lid hinge (2026-11-28): the H1/H2/H3 hinge pin, axis tangent at 292.5° (the middle of the slot-free arc), r 73.55, z 94.86 (the seam); 257.5° on the placeholder strap before
+const HA=292.5*Math.PI/180, HC=new THREE.Vector3(73.55*Math.cos(HA),73.55*Math.sin(HA),94.86), HAX=new THREE.Vector3(-Math.sin(HA),Math.cos(HA),0);
+const lidOuter=new THREE.Group(); scene.add(lidOuter); const lidPivot=new THREE.Group(); lidPivot.position.copy(HC); lidOuter.add(lidPivot);
+const lidInner=new THREE.Group(); lidInner.position.copy(HC).negate(); lidPivot.add(lidInner);
+// cut planes: whole oven + build cut through the hinge (as viewer-complete), so the open lid stays cut on the same plane;
+// base + lid cut on y = 0 (as their pages, the base measurements are drawn on that face). The half facing the camera goes.
+const CLIP={build:new THREE.Plane(HAX.clone(),0), whole:new THREE.Plane(HAX.clone(),0), base:new THREE.Plane(new THREE.Vector3(0,1,0),0), lid:new THREE.Plane(new THREE.Vector3(0,1,0),0)};
+const loader=new GLTFLoader(); const load=p=>new Promise((res,rej)=>loader.load(p,g=>res(g.scene),undefined,rej));
+function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'), tr=ch.name.startsWith('trim'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
+  const cer=!wn&&(color===COL.cer||color===COL.disk||color===COL.pad);   // tray.glb mesh "trim" = black silicone U-channel trim + grommet (2026-12-03)
+  ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:tr?COL.trim:color,emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:tr?0:cer?0.05:0.45,roughness:tr?0.85:cer?0.8:0.45,clippingPlanes:[]}); } }); }
+function makeLabel(text){ const c=document.createElement('canvas'); let x=c.getContext('2d'); x.font='bold 28px -apple-system, sans-serif';
+  const w=Math.ceil(x.measureText(text).width)+30, h=48; c.width=w; c.height=h; x=c.getContext('2d');
+  x.fillStyle='rgba(255,255,255,0.94)'; x.beginPath(); x.roundRect(0,0,w,h,11); x.fill();
+  x.font='bold 28px -apple-system, sans-serif'; x.fillStyle='#000'; x.textBaseline='middle'; x.fillText(text,15,25);
+  const tex=new THREE.CanvasTexture(c); tex.anisotropy=4;
+  const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true}));
+  spr.center.set(0,0.5); spr.scale.set(w*0.25,h*0.25,1); spr.renderOrder=10; return spr; }
+const models=await Promise.all(PARTS.map(p=>load((p.lid?'viewer-lid-full/':'viewer-full/')+p.f+'.glb'+V).catch(()=>null)));
+const items=[], byF={};
+PARTS.forEach((p,i)=>{ const m=models[i]; if(!m) return; paint(m,COL[p.col]); m.updateMatrixWorld(true);
+  // sizes and bolt directions are taken in the closed-lid body frame, before anything hangs on the hinge
+  const bb=new THREE.Box3().setFromObject(m), c=bb.getCenter(new THREE.Vector3());
+  const it={p,m,bb,c}; items.push(it); byF[p.f]=it;
+  if(p.radial){ it.kids=[]; m.traverse(ch=>{ if(ch.isMesh){ const b=new THREE.Box3().setFromObject(ch), cc=b.getCenter(new THREE.Vector3());
+    it.kids.push({o:ch,dir:new THREE.Vector3(cc.x,cc.y,0).normalize(),base:ch.position.clone(),r:Math.hypot(cc.x,cc.y),z:cc.z}); } }); }
+  it.g=new THREE.Group(); it.g.add(m); (p.lid?lidInner:scene).add(it.g); });
+const HAZ=(22.5-180)*Math.PI/180+0.35;   // hard-part camera azimuth: nearly square to the build cut face (normal at 22.5°)
+const HP=makeHardPart({byF,scene,host:document.getElementById('stage'),cam,canvas,
+  avoidTop:()=>{ const s=document.getElementById('step'), c=document.getElementById('chip'); const el=s.offsetHeight?s:c; return el.offsetHeight?el.offsetTop+el.offsetHeight+6:6; },
+  avoidBottom:()=>document.getElementById('key').offsetHeight+18});
+// insulation fabric packed with a tool (viewer-packing.js): two build steps, part of the build like any other part
+const PK=makePacking(), TOOL=makeTool(30,54); scene.add(TOOL);
+for(const [f,m] of [['pack_under',PK.under],['pack_base',PK.base],['pack_coil',PK.coil]]){ m.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(m);
+  const it={p:{f,col:'fab'},m,bb,c:bb.getCenter(new THREE.Vector3())}; it.g=new THREE.Group(); it.g.add(m); scene.add(it.g); items.push(it); byF[f]=it; }
+// lid insulation (Matt 12/1 4:39 AM): packed into the lid cavity right before the lid disk, in the lid frame; the lid turns over for it
+{ const m=PK.lid; m.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(m);
+  const it={p:{f:'pack_lid',col:'fab',lid:true},m,bb,c:bb.getCenter(new THREE.Vector3())}; it.g=new THREE.Group(); it.g.add(m); lidInner.add(it.g); items.push(it); byF.pack_lid=it; }
+// the lid's packing tool: the same tool, flipped so it pushes into the cavity from 09's opening (lid frame +z); its origin is the blade tip
+const LTOOL=new THREE.Group(); { const f=new THREE.Group(); f.rotation.x=Math.PI; const t=makeTool(30,0); t.visible=true; f.add(t); LTOOL.add(f); } LTOOL.visible=false; lidInner.add(LTOOL);
+const LFC=113, XAX=new THREE.Vector3(1,0,0);   // the lid turns over about a level axis through its middle (lid frame z 113)
+// ---------- heater wiring + controller (2026-11-29, numbers from Wiring/Heater_Leads.md, Controller_Setup_Guide.md) ----------
+const IW=STEPS.findIndex(s=>s.wire), D2R=Math.PI/180, P=(r,deg,z)=>new THREE.Vector3(r*Math.cos(deg*D2R),r*Math.sin(deg*D2R),z);
+const WIRE_R=53.5, LEADS=[145,173], LOW=[143,182.5], R04=40, TC_A=315, TC04=314.6, PLATE_TOP=-5.5, PLATE_BOT=-6.3, CAP_TOP=-31.7, CAP_BOT=-32.9, UNDER=-46;
+// lead assembly (Matt 12/1, his method): MG wire fed up from below with ~150 mm spare above 03, splice crimped up top with the core held over the oven,
+// then the MG wire pulled from underneath as the core lowers so the splice is drawn into the 03-04 chamber, leaving a small slack loop.
+// mgPts: one MG wire, top end at zt, tail under the oven ext mm longer/shorter, lp 0..1 = the slack loop in the chamber (1 = the finished oven),
+// ws 0..1: the splice end straight up through 03's lead hole (0) or at its spot in the 03-04 chamber (1)
+const HANG=100, SPR=48.5, LDIR=[-1,1];   // HANG: the core hangs this high over its seat on its long leads, splices already in the chamber; SPR: splice radius there; LDIR: each lead's slack loop runs away from the other lead
+function mgPts(i,zt,ext,lp,ws=1){ const b=LOW[i], a=LEADS[i]-LDIR[i]*7*ws, rs=WIRE_R+(SPR-WIRE_R)*ws, md=(a+b)/2, mh=(md+a)/2;
+  const S=[P(43.5,b,-29),P(47,md,-28.6),P(rs-1,mh,-29.2),P(rs-0.3,a,-29.6)], LP=[P(41,b,-21),P(45,md,-19),P(rs-2.5,mh,-23),P(rs,a,-29.6)];
+  const top=[P(rs,a,-28.6)]; if(zt>-14) top.push(P(rs,a,(-28.6+zt)/2)); top.push(P(rs,a,zt));
+  return [P(R04+50+ext,b,UNDER-14),P(R04+18,b,UNDER-13),P(R04,b,UNDER-8),P(R04,b,UNDER+2),P(R04,b,CAP_TOP+1),...S.map((s,k)=>s.clone().lerp(LP[k],lp)),...top]; }
+// tcPts: thermocouple cable from the core temp hole (core H mm above its seat) down through 03 Ø6.4 and the 3rd Skutt insulator, to its end under the oven
+function tcPts(H,ext=0){ const zc=H+CZ, p=[P(49.4,TC_A,zc+8.2),P(51.5,TC_A,zc+7.5),P(WIRE_R,TC_A,zc+4),P(WIRE_R,TC_A,zc+2)]; if(zc+2>PLATE_TOP+20) p.push(P(WIRE_R,TC_A,(zc+2+PLATE_TOP)/2));
+  return [...p,P(WIRE_R,TC_A,PLATE_TOP),P(WIRE_R,TC_A,-20),P((WIRE_R+R04)/2+3,314.8,-26),P(R04,TC04,CAP_TOP+1),P(R04,TC04,UNDER+2),P(R04,TC04,UNDER-8),P(R04+18,TC04,UNDER-13),P(R04+50+ext,TC04,UNDER-14)]; }
+const SPL=[], coreMG=[], coreTC=[], tcTip=[], LD=[];   // parts of the core group the lead-assembly steps switch; LD: the 2 long kanthal leads
+// the long doubled leads (Matt 12/1 "we made the leads super long to twist them"): below 03 each lead runs out and back as a slack loop in the 03-04 chamber,
+// lam mm of loop (HANG when the core is seated, 0 when it hangs HANG mm up); then down to its splice at r SPR, 7° toward the other lead
+function loopPts(i,lam){ const a=LEADS[i], d=LDIR[i], th=3+lam/2/51.5/D2R, ro=56.5, ri=46.5, p=[P(WIRE_R,a,-9),P(55.3,a+d*1.2,-10.5)];
+  for(let g=3; g<th-1.5; g+=4) p.push(P(ro,a+d*g,-10.5));
+  p.push(P(ro,a+d*th,-10.5),P(55,a+d*(th+4.2),-11.2),P(51.5,a+d*(th+5.6),-12),P(48,a+d*(th+4.2),-12.8),P(ri,a+d*th,-13.5));
+  for(let g=th-4; g>-1; g-=4) p.push(P(ri,a+d*g,-13.5));
+  p.push(P(47,a-d*4,-14.2),P(SPR,a-d*7,-16)); return p; }
+// one lead's centre line in the oven frame with the core H mm up: w 0 = hanging straight down under the core (splice above 03 or passing through it), 1 = splice in the chamber
+let LT=[];
+function leadPts(i,H,lam,w){ const a=LEADS[i], top=LT[i].map(p=>p.clone().setZ(p.z+H));
+  const ch=[...top,P(WIRE_R,a,PLATE_TOP+H),...(H>2?[P(WIRE_R,a,PLATE_TOP)]:[]),P(WIRE_R,a,-9),P(SPR+2,a-LDIR[i]*4,-12.5),P(SPR,a-LDIR[i]*7,-16)];   // Matt 12/3: straight, no slack loop
+  if(w>=1) return ch;
+  const st=[...top,P(WIRE_R,a,PLATE_TOP+H),P(WIRE_R,a,H-16)];
+  if(w<=0) return st;
+  const nt=top.length, A=new THREE.CatmullRomCurve3(ch.slice(nt-1)).getSpacedPoints(80), B=new THREE.CatmullRomCurve3(st.slice(nt-1)).getSpacedPoints(80);
+  return [...top.slice(0,-1),...B.map((q,k)=>q.lerp(A[k],w))]; }
+const BEADG=new THREE.CylinderGeometry(3.7,2.8,7,20), NBEAD=34, YAX=new THREE.Vector3(0,1,0);
+function setLead(i,H,lam,w){ const L=LD[i]; if(!L) return; const a=LEADS[i], sp=P(WIRE_R,a,H-21.5).lerp(P(SPR,a-LDIR[i]*7,-21.5),w); L.spl.position.set(sp.x,sp.y,sp.z-H);
+  const key=[H,lam,w].map(v=>v.toFixed(2)).join(); if(L.key===key) return; L.key=key;
+  const c=new THREE.CatmullRomCurve3(leadPts(i,H,lam,w).map(p=>p.setZ(p.z-H))); c.arcLengthDivisions=600;
+  const len=c.getLength(), n=Math.ceil(len*5), fr=c.computeFrenetFrames(n,false), s1=[], s2=[];
+  for(let j=0;j<=n;j++){ const t=j/n,p=c.getPointAt(t),an=t*len/4*Math.PI*2,off=t<0.02?t/0.02*0.75:0.75;
+    const v=fr.normals[j].clone().multiplyScalar(Math.cos(an)*off).add(fr.binormals[j].clone().multiplyScalar(Math.sin(an)*off)); s1.push(p.clone().add(v)); s2.push(p.clone().sub(v)); }
+  const fold=[], pe=c.getPointAt(1), te=c.getTangentAt(1), ve=s1[n].clone().sub(pe);
+  for(let j=0;j<=12;j++){ const an=j/12*Math.PI; fold.push(pe.clone().add(ve.clone().multiplyScalar(Math.cos(an))).add(te.clone().multiplyScalar(Math.sin(an)*1.2))); }
+  const pc=new THREE.CatmullRomCurve3([...s1,...fold.slice(1,-1),...s2.slice().reverse()]); pc.arcLengthDivisions=4*n;
+  const geo=new THREE.TubeGeometry(pc,4*n,0.5,10,false); L.kan.geometry.dispose(); L.kan.geometry=geo; L.kan.children.forEach(ch=>{ if(ch.userData.xr) ch.geometry=geo; });
+  L.beads.forEach((b,j)=>{ const d=len-4.6-7.2*j; b.visible=d>4;   // beads counted from the splice end up: right down to the splice
+    if(!b.visible) return; const t=d/len; b.position.copy(c.getPointAt(t)); b.quaternion.setFromUnitVectors(YAX,c.getTangentAt(t)); }); }
+function M(color,o={}){ return new THREE.MeshStandardMaterial({color,roughness:o.rough??.6,metalness:o.metal??0,side:THREE.DoubleSide,emissive:o.em??0,transparent:o.op!==undefined,opacity:o.op??1,depthWrite:o.op===undefined,clippingPlanes:[]}); }
+const mKan=M(0xff4a14,{rough:.35,metal:.5,em:0x5a1200}), mBead=M(0xffffff,{rough:.8}), mPorc=M(0xf5f0e0,{rough:.3}), mCrimp=M(0x9fb3c8,{rough:.35,metal:.35}),
+  mMG=M(0xf4f4f4,{rough:.9}), mTC=M(0xffd400,{rough:.4,metal:.1,em:0x4a3a00}), mC1=M(0xefe9da,{rough:.8,metal:.05}), mClip=M(0xb8c0c8,{rough:.3,metal:.7});
+const mBox=M(0x9aa0a6,{rough:.35,metal:.5,op:.22}), mBlack=M(0x1d1f22,{rough:.5}), mRed=M(0xc0392b,{rough:.5}), mDark=M(0x2b2e33,{rough:.5}), mSte=M(0xf0ece2,{rough:.6}), mSSR=M(0x3a4a5a,{rough:.5}), mWB=M(0x222222,{rough:.6}), mWR=M(0xb3261e,{rough:.6});
+const em0=o=>{ o.traverse(ch=>{ if(ch.isMesh) ch.userData.em0=ch.material===mKan?0x5a1200:0; }); return o; };
+// Matt 11/29: "I wanna be able to always see the internal wiring through everything": a see-through copy of each wiring part draws over everything
+const ghostM=new Map(); function xray(o){ const list=[]; o.traverse(ch=>{ if(ch.isMesh&&!ch.userData.xr) list.push(ch); }); list.forEach(ch=>{ let gm=ghostM.get(ch.material); if(!gm){ gm=new THREE.MeshStandardMaterial({color:ch.material.color,emissive:ch.material.emissive.clone(),roughness:.5,transparent:true,opacity:(ch.material===mKan||ch.material===mTC||ch.material===mClip)?.95:.6,depthTest:false,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:[]}); ghostM.set(ch.material,gm); } const x=new THREE.Mesh(ch.geometry,gm); x.userData.xr=1; x.userData.wire=1; ch.userData.wire=1; x.userData.em0=ch.userData.em0; x.renderOrder=ch.material===mClip?8:ch.material===mTC?7:ch.material===mKan?6:4; ch.add(x); }); return o; }
+function tube(points,r,mat,seg=200){ const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),seg,r,10,false),mat); t.userData.seg=seg; return t; }
+function zcyl(r,z0,z1,pos,mat){ const g=new THREE.CylinderGeometry(r,r,z1-z0,32); g.rotateX(Math.PI/2); const m=new THREE.Mesh(g,mat); m.position.set(pos.x,pos.y,(z0+z1)/2); return m; }
+function box(cx,cy,cz,sx,sy,sz,mat){ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat); m.position.set(cx,cy,cz); return m; }
+// step labels: the same white label as the Whole/Base/Lid tabs, shown on the build steps listed
+const blabels=[]; function L(parent,text,pos,steps){ const sp=makeLabel(text); sp.userData.w=sp.scale.x; sp.userData.h=sp.scale.y; sp.position.copy(pos); sp.userData.steps=steps; sp.visible=false; parent.add(sp); blabels.push(sp); return sp; }
+// Skutt porcelain insulators: part of 04 from step 7
+const buildOnly=[], coreOrig=[];   // wiring parts on 04 and the core: shown on the build tab only, so Whole/Base/Lid stay as they were
+if(byF['04']){ const g=new THREE.Group(); buildOnly.push(g); for(const a of [...LOW,TC04]){ const p=P(R04,a,0); g.add(zcyl(11.15,CAP_TOP,CAP_TOP+3,p,mPorc)); g.add(zcyl(5.65,CAP_TOP-19,CAP_TOP,p,mPorc)); } byF['04'].m.add(xray(em0(g))); }
+// the C1 core (PRINT_SET STL) with its kanthal coil, doubled leads, beads and butt splices, plus the MG wire down out of the oven: all part of the core from its step
+const c1g=await new Promise(res=>new STLLoader().load('PRINT_SET_2026-11-28/STL/C1_Ceramic_Heater_Core.stl',res,undefined,()=>res(null)));
+let CZ=4.46;
+if(byF.core){ const cm=byF.core.m; CZ=byF.core.bb.min.z;
+  if(c1g){ c1g.computeBoundingBox(); cm.traverse(ch=>{ if(ch.isMesh){ ch.visible=false; coreOrig.push(ch); } }); const c1=new THREE.Mesh(c1g,mC1); buildOnly.push(c1); c1.position.z=CZ-c1g.boundingBox.min.z; cm.add(c1); }
+  const g=new THREE.Group(); cm.add(g); buildOnly.push(g);
+  const R=46.25, Z0=CZ+17.2, Z1=CZ+64.8, TURNS=28, coil=[], tot=TURNS*360+(LEADS[1]-LEADS[0]);
+  for(let i=0;i<=1600;i++){ const t=i/1600; coil.push(P(R,LEADS[0]+t*tot,Z0+t*(Z1-Z0))); }
+  g.add(tube(coil,0.6,mKan,3000));
+  // the 2 long doubled, twisted, beaded leads with their butt splices: built per state by setLead (seated: slack loop in the 03-04 chamber)
+  LT=[[P(R,LEADS[0],Z0),P(49,LEADS[0],Z0-2),P(WIRE_R,LEADS[0],Z0-5)],[P(R,LEADS[1],Z1),P(50,LEADS[1],Z1-3),P(50.5,LEADS[1],(Z0+Z1)/2),P(51.5,LEADS[1],Z0+2),P(WIRE_R,LEADS[1],Z0-5)]];
+  LEADS.forEach(()=>{ const kan=new THREE.Mesh(new THREE.BufferGeometry(),mKan), beads=[]; g.add(kan);
+    for(let j=0;j<NBEAD;j++){ const b=new THREE.Mesh(BEADG,mBead); g.add(b); beads.push(b); }
+    const s=zcyl(3,-5.5,5.5,new THREE.Vector3(),mCrimp); g.add(s); SPL.push(s); LD.push({kan,beads,spl:s,key:''}); });
+  LEADS.forEach((a,i)=>{ const m=tube(mgPts(i,-27,0,1),1.6,mMG,80); g.add(m); coreMG.push(m); });   // with the slack loop left in the 03-04 chamber
+  // K-type thermocouple goes in with the core (Matt 11/30 "How is the thermocouple not in the build"): core temp hole at 315°, down through 03 Ø6.4 and 04
+  // Matt 11/30: hard threaded tip screws into the core's temp hole, soft wire comes off it; runs between the core and 01 (not through 01), through 03 Ø6.4 and out 04
+  { const dir=new THREE.Vector3(Math.cos(TC_A*D2R),Math.sin(TC_A*D2R),0), zc=CZ+8.2;
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,9,16),mClip); body.position.copy(P(45,TC_A,zc)); body.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir); g.add(body); tcTip.push(body);
+    for(let rr=41.2; rr<=49.2; rr+=0.8){ const th=new THREE.Mesh(new THREE.TorusGeometry(2.35,0.4,6,20),mClip); th.position.copy(P(rr,TC_A,zc)); th.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir); g.add(th); tcTip.push(th); }
+    tcTip.forEach(o=>{ o.userData.p0=o.position.clone(); o.userData.dir=dir; }); }
+  { const m=tube(tcPts(0),2.4,mTC,120); g.add(m); coreTC.push(m); }
+  em0(g); xray(g); LD.forEach((L,i)=>setLead(i,0,HANG,1)); }
+// lead assembly steps 10-18 (Matt 12/1): the MG wires, the long leads and the thermocouple cable, rebuilt each frame as they are fed, pulled and trimmed
+const IFEED=STEPS.findIndex(s=>s.lf==='up'), HOV=171.5;   // HOV: the core held this high for the crimp, so its long leads end on the MG wire ends ~150 mm above 03
+const lf=new THREE.Group(); scene.add(lf); lf.visible=false;
+const mTCx=M(0xffd400,{rough:.4,metal:.1,em:0x4a3a00,op:1}), mBlue=M(0x1f5fb3,{rough:.5}), TCD=new THREE.Vector3(Math.cos(TC04*D2R),Math.sin(TC04*D2R),0);
+function setTube(m,pts,r,seg){ const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),seg,r,10,false); m.geometry.dispose(); m.geometry=g; m.children.forEach(c=>{ if(c.userData.xr) c.geometry=g; }); m.userData.seg=seg; }
+const lfMG=[0,1].map(i=>{ const m=tube(mgPts(i,12,0,0),1.6,mMG,90); lf.add(m); xray(m); return m; });
+const lfTC=tube(tcPts(HOV),2.4,mTC,140); lf.add(lfTC); xray(lfTC);
+// the thermocouple cable is very long (Matt 4:13 AM): the extra lies coiled under the oven until it is trimmed to reach the controller box
+const tcX=(()=>{ const c0=P(R04+50,TC04,UNDER-14), pts=[c0,P(R04+75,TC04,UNDER-14.5)], C=P(R04+108,TC04,UNDER-15);
+  const u=TCD.clone(), w=new THREE.Vector3(-TCD.y,TCD.x,0);
+  for(let i=0;i<=72;i++){ const a=Math.PI+i/72*4*Math.PI, rr=30-i*0.12; pts.push(C.clone().addScaledVector(u,rr*Math.cos(a)).addScaledVector(w,rr*Math.sin(a)).setZ(UNDER-15+i*0.04)); }
+  return tube(pts,2.4,mTCx,300); })(); lf.add(tcX); xray(tcX);
+const forks=new THREE.Group(); forks.position.copy(P(R04+50,TC04,UNDER-14)); forks.rotation.z=TC04*D2R; lf.add(forks);
+for(const [y,mt] of [[2.6,mRed],[-2.6,mBlue]]){ const b=box(5,y,0,9,3.2,2.2,mt); const r=new THREE.Mesh(new THREE.TorusGeometry(2.2,0.8,8,20),mClip); r.position.set(11.5,y*1.25,0); forks.add(b,r); }
+const sm01=x=>{ x=Math.min(1,Math.max(0,x)); return x*x*(3-2*x); };
+function key(m,s){ if(m.userData.key===s) return false; m.userData.key=s; return true; }
+function leadFeed(n,u){ const k=n-IFEED, d=SD[n], on=k>=0&&k<=8; lf.visible=on;
+  // k: 0 feed up, 1 crimp, 2 thermocouple, 3 pull down (core to HANG), 4 check, 5 pack under, 6 base disk, 7 core lowered, 8 thermocouple trimmed
+  coreMG.forEach(m=>m.visible=!(k>=1&&k<=7)); coreTC.forEach(m=>m.visible=!(k>=1&&k<=8));   // the core's own MG wires / TC cable are replaced by the moving ones on these steps
+  SPL.forEach(s=>{ const sc=k===1?Math.max(0.001,sm01((u-1.6)/1.4)):1; s.scale.setScalar(sc); s.visible=!(k===1&&u<1.6); });
+  tcTip.forEach(o=>{ o.visible=k!==1; o.position.copy(o.userData.p0).addScaledVector(o.userData.dir,k===2?16*(1-sm01((u-0.2)/1.2)):0); });
+  // H: core height over its seat; w: 0 = long leads hanging straight under the core, 1 = splices in the 03-04 chamber; the slack loop is what the core has come down from HANG
+  let H=0, w=1; const t3=d-1.9;
+  if(k===1||k===2){ H=HOV; w=0; }
+  else if(k===3){ H=HOV+(HANG-HOV)*sm01((u-0.4)/(t3-0.4)); w=0; }
+  else if(k>=4&&k<=6){ H=HANG; w=0; }
+  else if(k===7){ const s7=sm01((u-0.4)/(d-1.6)); H=HANG*(1-s7); w=s7; }
+  if(byF.core&&k>=1&&k<=7) byF.core.g.position.z+=H;
+  LD.forEach((L,i)=>setLead(i,H,Math.max(0,HANG-H),w));
+  if(!on) return;
+  // MG wires
+  let zt=-27, ext=0, lp=1, ws=1;
+  if(k===0){ const s=sm01((u-0.3)/(d-1.5)); zt=12+(HOV-27-12)*s; ext=-20*s; lp=0; ws=0; }
+  else if(k<=2){ zt=HOV-27; ext=-20; lp=0; ws=0; }
+  else if(k===3){ zt=H-27; ext=-20+35*(HOV-H)/(HOV-HANG); lp=0; ws=0; }
+  else if(k>=4&&k<=6){ zt=HANG-27; ext=15; lp=0; ws=0; }
+  else if(k===7){ zt=H-27; ext=15*(1-w); lp=w; ws=w; }
+  lfMG.forEach((m,i)=>{ m.visible=k<=7; if(m.visible&&key(m,[zt,ext,lp,ws].map(v=>v.toFixed(2)).join())) setTube(m,mgPts(i,zt,ext,lp,ws),1.6,90); });
+  // thermocouple: drawn down from the core on 12, pulled down with the core on 13 and 17, trimmed + forks on 18
+  const tcOn=k>=2; lfTC.visible=tcOn; tcX.visible=tcOn; forks.visible=k===8;
+  const xe=k===3?40*(HOV-H)/(HOV-HANG):k>=4&&k<=6?40:k===7?40+(HANG-H):0, tr=k===8?sm01((u-0.6)/1.6):0, te=k===8?(40+HANG)*(1-tr):xe;   // te: the cable end under the oven, pulled out, back to length when trimmed
+  if(tcOn){ if(key(lfTC,H.toFixed(2)+','+te.toFixed(2))) setTube(lfTC,tcPts(H,te),2.4,140);
+    const kd=k===2?sm01((u-1.3)/2.4):1, kx=k===2?sm01((u-3.4)/(d-4.4)):1, ix=lfTC.geometry.index.count, xx=tcX.geometry.index.count;
+    lfTC.geometry.setDrawRange(0,Math.round(kd*140)*(ix/140)); tcX.geometry.setDrawRange(0,Math.round(kx*300)*(xx/300));
+    tcX.position.copy(TCD).multiplyScalar(te+30*tr); mTCx.opacity=1-tr; tcX.children.forEach(c=>{ if(c.userData.xr) c.material.opacity=0.6*(1-tr); }); tcX.visible=tr<0.99;
+    forks.scale.setScalar(Math.max(0.001,k===8?sm01((u-2.2)/1.2):0)); } }
+// controller box (concept, 150 x 110 x 78) beside the oven, the MG run under the oven, thermocouple, wires in the box
+// 2026-12-03: the box stands on the table (z -90, where the tray's silicone trim stands), beside the tray's 100 mm shelf (was -57.9 / -216, on the old 3 mm tray)
+const FLOOR=-90.0, BX=-300, BY=-100, BW=150, BD=110, BH=78, FRONT=BY-BD/2;
+const wireG=new THREE.Group(); scene.add(wireG); wireG.visible=false;
+const boxG=new THREE.Group(); wireG.add(boxG);
+boxG.add(box(BX,BY,FLOOR+BH/2,BW,BD,BH,mBox));
+boxG.add(box(BX-40,FRONT+30,FLOOR+48,48,60,48,mBlack), box(BX+18,FRONT+30,FLOOR+48,48,60,48,mDark), box(BX+60,FRONT+8,FLOOR+48,16,16,26,mRed),
+  box(BX-40,BY+28,FLOOR+12,60,45,24,mSSR), box(BX+42,BY+28,FLOOR+8,36,22,14,mSte), box(BX-62,BY+46,FLOOR+44,12,12,30,mBlack));
+const BL={blk:new THREE.Vector3(BX+42,BY+28,FLOOR+16), ssr:new THREE.Vector3(BX-40,BY+28,FLOOR+25), rexR:new THREE.Vector3(BX-40,FRONT+61,FLOOR+40), timR:new THREE.Vector3(BX+18,FRONT+61,FLOOR+48), rkR:new THREE.Vector3(BX+60,FRONT+17,FLOOR+48)};
+L(boxG,'REX-C100',new THREE.Vector3(BX-40,FRONT-2,FLOOR+76),[43,44,45,46,47]); L(boxG,'DH48S-2Z timer',new THREE.Vector3(BX+18,FRONT-2,FLOOR+86),[45]);
+L(boxG,'On/Off',new THREE.Vector3(BX+64,FRONT-2,FLOOR+66),[45]); L(boxG,'SSR 40 A',new THREE.Vector3(BX-40,BY+28,FLOOR+30),[43,44]);
+L(boxG,'Steatite block EHD-108-101',new THREE.Vector3(BX+42,BY+28,FLOOR+20),[41,43]); L(boxG,'Inline fuse',new THREE.Vector3(BX-62,BY+46,FLOOR+64),[45]);
+L(boxG,'Controller box (concept, no CAD yet)',new THREE.Vector3(BX,BY,FLOOR+BH+14),[41,42,47]);
+const draws=[], enter=dy=>new THREE.Vector3(BX+BW/2+2,BY+dy,FLOOR+14);
+const mgOut=new THREE.Group(); wireG.add(mgOut);
+LEADS.forEach((a0,i)=>{ const a=LOW[i]; const t=tube([P(R04,a,UNDER+2),P(R04+4,a,UNDER-3),P(80,a+12+i*6,UNDER-3),new THREE.Vector3(-120,-40-i*8,UNDER-4),new THREE.Vector3(-196,-40-i*8,UNDER-8),enter(20-i*10),new THREE.Vector3(BX+56,BY+30-i*6,FLOOR+16),BL.blk.clone().add(new THREE.Vector3(8-i*16,0,0))],1.6,mMG,160);
+  mgOut.add(t); draws.push({o:t,step:IW+3,a:0,b:0.75});
+  const c=new THREE.Mesh(new THREE.TorusGeometry(2.6,0.7,8,20),mClip); c.position.copy(P(R04+4,a,UNDER-3)); c.rotation.y=Math.PI/2; c.rotation.z=a*D2R; mgOut.add(c); });
+L(mgOut,'Stainless P-clips',P(R04+8,159,UNDER-8),[41]);
+const tcG=new THREE.Group(); wireG.add(tcG);
+const tcIn=tube([P(41,314.6,CZ+8.2),P(46.5,314.6,CZ+8.2),P(51,315,CZ+7),P(WIRE_R,TC_A,CZ+2),P(WIRE_R,TC_A,PLATE_TOP),P(WIRE_R,TC_A,-20),P((WIRE_R+R04)/2+3,314.8,-26),P(R04,TC04,CAP_TOP+1),P(R04,TC04,CAP_BOT-6)],1.5,mTC,120);
+const tcOut=tube([P(R04,TC04,CAP_BOT-6),P(R04,TC04,UNDER),new THREE.Vector3(20,-20,UNDER-4),new THREE.Vector3(-40,-50,UNDER-4),new THREE.Vector3(-120,-70,UNDER-4),new THREE.Vector3(-196,-70,UNDER-8),enter(-25),new THREE.Vector3(BX-10,BY-20,FLOOR+30),BL.rexR],1.5,mTC,160);
+tcG.add(tcIn,tcOut); xray(tcIn); draws.push({o:tcIn,step:IW+4,a:0,b:0.4},{o:tcOut,step:IW+4,a:0.35,b:0.9});
+L(tcG,'K-type thermocouple in the core temp hole',P(48,314.6,CZ+12),[42]);
+const bw=new THREE.Group(); wireG.add(bw);
+const wire=(pts,mat,step,a=0,b=0.8)=>{ const t=tube(pts,1.1,mat,80); bw.add(t); draws.push({o:t,step,a,b}); };
+wire([BL.blk,new THREE.Vector3(BX+20,BY+40,FLOOR+30),new THREE.Vector3(BX-10,BY+40,FLOOR+32),BL.ssr.clone().add(new THREE.Vector3(14,0,0))],mWB,IW+5);
+wire([BL.rexR,new THREE.Vector3(BX-40,FRONT+70,FLOOR+30),BL.ssr.clone().add(new THREE.Vector3(-14,-16,0))],mWR,IW+6);
+wire([new THREE.Vector3(BX-60,BY+BD/2+40,FLOOR+44),new THREE.Vector3(BX-62,BY+BD/2,FLOOR+44),new THREE.Vector3(BX-62,BY+46,FLOOR+44)],mWB,IW+7,0,0.3);
+wire([new THREE.Vector3(BX-62,BY+46,FLOOR+60),new THREE.Vector3(BX+10,BY+30,FLOOR+66),BL.rkR],mWB,IW+7,0.2,0.5);
+wire([BL.rkR,new THREE.Vector3(BX+40,FRONT+64,FLOOR+56),BL.timR],mWB,IW+7,0.4,0.65);
+wire([BL.timR,new THREE.Vector3(BX-10,FRONT+66,FLOOR+56),BL.rexR.clone().add(new THREE.Vector3(10,0,10))],mWB,IW+7,0.55,0.85);
+L(bw,'Wall power 120 V AC',new THREE.Vector3(BX-60,BY+BD/2+44,FLOOR+50),[45]);
+// labels on the build steps (insulation, packing tool, wiring parts)
+const LBG=new THREE.Group(); scene.add(LBG);
+L(LBG,'Ceramic insulation fabric',P(40,70,-22),[15]); L(LBG,'Ceramic insulation fabric',P(56,75,2),[19]); L(LBG,'Ceramic insulation fabric',P(54,75,55),[20]);
+L(LBG,'Packing tool',P(18,30,20),[15]); L(LBG,'Packing tool',P(54,30,40),[19]); L(LBG,'Packing tool',P(54,30,110),[20]);
+L(LBG,'Skutt insulators in 04',P(R04+6,LOW[0]-6,CAP_BOT-6),[7]);
+L(LBG,'3 wires out the bottom: 2 heater + thermocouple',P(R04+52,230,UNDER-16),[37]); L(LBG,'Skutt insulator',P(R04+6,LOW[0]-6,CAP_BOT-6),[10]); L(LBG,'03 lead hole Ø10',P(WIRE_R+3,LEADS[1],PLATE_TOP+3),[10]);
+L(LBG,'Doubled lead (same kanthal, folded + twisted)',P(52,LEADS[1],CZ+44),[37]);
+L(LBG,'Thermocouple threaded tip screwed into the core',P(46,TC_A,CZ+13),[37]); L(LBG,'Thermocouple through 03 hole Ø6.4',P(WIRE_R+6,TC_A,PLATE_TOP+2),[12]); L(LBG,'Skutt insulator for the thermocouple',P(R04+6,TC04,CAP_BOT-6),[12,37]); L(LBG,'High-temp butt splice',P(SPR+5,LEADS[1]-7,-19),[14,37]); L(LBG,'MG wire, to the steatite block',P(R04+2,159,UNDER-4),[37]);
+L(lidInner,'Ceramic insulation fabric',P(50,10,116),[33]); L(LTOOL,'Packing tool',new THREE.Vector3(0,0,-70),[33]); L(lidInner,'09 centre opening Ø77.6',P(40,-40,100),[33]);
+// lead assembly steps 10-18
+L(LBG,'About 150 mm (6 in) of MG wire above 03',P(WIRE_R+6,LEADS[0],135),[10]); L(LBG,'MG wire pushed up from below',P(R04+40,LOW[0],UNDER-12),[10]); L(LBG,'03-04 chamber still empty',P(46,230,-16),[10]);
+L(LBG,'Core held above the oven',P(46,200,HOV+CZ+100),[11]); L(LBG,'Butt splice crimped up top',P(WIRE_R+6,LEADS[1],HOV-17),[11]); L(LBG,'Beaded kanthal lead (doubled + twisted), straight to the splice',P(WIRE_R+6,LEADS[1],HOV+25),[11]); L(LBG,'MG wire',P(WIRE_R+6,LEADS[0],70),[11]);
+L(LBG,'Threaded tip into the core temp hole',P(52,TC_A,HOV+CZ+16),[12]); L(LBG,'Braided cable fed down',P(WIRE_R+6,TC_A,150),[12]); L(LBG,'Very long: the extra comes out under the oven',P(R04+110,TC04,UNDER+16),[12]);
+L(LBG,'Pull gently from underneath',P(R04+40,LOW[0]+25,UNDER-6),[13]); L(LBG,'Splices come down to just above 03',P(WIRE_R+6,LEADS[1],HANG-14),[13]); L(LBG,'Core hangs about 100 mm above 03',P(46,200,HANG+CZ+100),[13]);
+L(LBG,'Beads right down to the splice, no bare kanthal',P(WIRE_R+5,LEADS[0],PLATE_TOP+7),[14]); L(LBG,'Small slack loop of MG wire in the 03-04 chamber',P(46,166,-13),[17]);
+L(LBG,'Beaded leads 3.55 mm clear of the disk edge',P(WIRE_R+5,LEADS[0],14),[16]); L(LBG,'Base disk slides in under the hanging core',P(40,50,104),[16]);
+L(LBG,'Splices drop into the 03-04 chamber, leads straight',P(58,105,-12),[17]); L(LBG,'Thermocouple pulled down from underneath',P(R04+60,TC04,UNDER+6),[17]);
+L(LBG,'Extra cable trimmed to reach the controller box',P(R04+105,TC04,UNDER+14),[18]); L(LBG,'Spare forks: red on red, blue on blue',P(R04+64,TC04-4,UNDER-22),[18]);
+L(LBG,'C1 ceramic core',P(46,200,CZ+96),[38]); L(LBG,'Kanthal coil (same wire as the leads)',P(48,250,CZ+40),[38]);
+L(LBG,'Doubled + twisted kanthal lead',P(52,LEADS[1],CZ+52),[39]); L(LBG,'Porcelain beads through 03 Ø10',P(WIRE_R+4,LEADS[0],PLATE_TOP+4),[39]);
+L(LBG,'High-temp butt splice (kanthal in, MG wire out)',P(SPR+5,LEADS[1]-7,-19),[40]); L(LBG,'14 AWG MG wire',P(R04,LOW[0],CAP_TOP+6),[40]);
+L(LBG,'Skutt insulators in 04 Ø12',P(R04+6,LOW[0]-6,CAP_BOT-6),[41]); L(LBG,'03 Ø6.4 hole at 315°',P(WIRE_R+4,TC_A,PLATE_TOP-6),[42]); L(LBG,'Skutt insulator for the thermocouple, 04 Ø12 at 314.6°',P(R04+6,TC04,CAP_BOT-6),[42]);
+// wiring step cameras: target, azimuth/elevation (deg), radius that must fit; only: the parts left showing (tubes, rings, lid hidden on the close-ups)
+const INNER=['03','04','feet','legscrews','basedisk','core','nuts_bot','bolts_bot','pack_under'];
+const WV={core:{t:new THREE.Vector3(0,0,36),az:200,el:14,rad:104,only:INNER}, lead:{t:P(40,159,-4),az:159,el:10,rad:52,only:INNER}, joint:{t:P(WIRE_R,159,-20),az:166,el:6,rad:32,only:INNER},
+  out:{t:new THREE.Vector3(-100,-60,-35),az:305,el:13,rad:140}, tc:{t:P(30,315,-8),az:315,el:10,rad:62,only:INNER},
+  feed:{t:new THREE.Vector3(0,0,58),az:200,el:10,rad:128}, hov:{t:new THREE.Vector3(0,0,190),az:200,el:10,rad:255}, tcf:{t:new THREE.Vector3(30,-30,170),az:240,el:12,rad:265}, pull:{t:new THREE.Vector3(0,0,140),az:200,el:12,rad:240},
+  lower:{t:new THREE.Vector3(0,0,45),az:200,el:14,rad:125}, disk:{t:new THREE.Vector3(0,0,50),az:150,el:18,rad:125},
+  lidpk:{t:new THREE.Vector3(0,0,LIFT+LFC+30),az:222,el:22,rad:120,cut:true},
+  check:{t:P(48,159,-16),az:166,el:12,rad:46,only:INNER}, trim:{t:P(95,318,UNDER-10),az:300,el:28,rad:78},
+  box:{t:new THREE.Vector3(BX,BY-5,FLOOR+40),az:250,el:30,rad:105}, all:{t:new THREE.Vector3(-90,-50,40),az:235,el:20,rad:230,cut:true}};
+function viewDist(rad){ const vf=THREE.MathUtils.degToRad(cam.fov/2), hf=Math.atan(Math.tan(vf)*cam.aspect); return rad/Math.sin(Math.min(vf,hf)*0.92); }
+function buildParts(on){ buildOnly.forEach(o=>o.visible=true); coreOrig.forEach(o=>o.visible=false); }
+function wiringOff(){ wireG.visible=false; blabels.forEach(l=>l.visible=false); buildParts(false); lf.visible=false;
+  coreMG.forEach(m=>m.visible=true); coreTC.forEach(m=>m.visible=true); SPL.forEach(s=>{ s.visible=true; s.scale.setScalar(1); }); tcTip.forEach(o=>{ o.visible=true; o.position.copy(o.userData.p0); }); LD.forEach((L,i)=>setLead(i,0,HANG,1)); }
+// per build step: which wiring shows, labels, the coil glowing when switched on; returns the step's camera view (or null)
+function wiringState(n,u,t){ const s=STEPS[n], vw=s.v?WV[s.v]:null; buildParts(true);
+  wireG.visible=n>=IW+3; tcG.visible=n>=IW+4; bw.visible=n>=IW+5;
+  draws.forEach(d=>{ const idx=d.o.geometry.index.count, k=n>d.step?1:n<d.step?0:Math.min(1,Math.max(0,(u/SD[n]-d.a)/(d.b-d.a))), seg=d.o.userData.seg;
+    d.o.geometry.setDrawRange(0,Math.round(k*seg)*(idx/seg)); d.o.visible=k>0; });
+  if(s.on) mKan.emissive.setRGB(0.9,0.18+0.12*(0.5+0.5*Math.sin(t*5)),0); else mKan.emissive.setHex(0x5a1200);
+  // labels a fixed size on screen (about 15 px tall on a phone, 18 on a computer), whatever the camera distance
+  const lh=2*cam.position.distanceTo(ctl.target)*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*(innerWidth<=700?15:18)/Math.max(1,canvas.clientHeight);
+  blabels.forEach(l=>{ l.visible=l.userData.steps.includes(n+1); if(l.visible) l.scale.set(lh*l.userData.w/l.userData.h,lh,1); });
+  if(vw&&vw.only&&!cutOn) items.forEach(it=>{ if(!vw.only.includes(it.p.f)) it.g.visible=false; });
+  return vw; }
+const missing=PARTS.filter(p=>!byF[p.f]).map(p=>p.f); if(missing.length) console.warn('missing meshes:',missing.join(', '));
+
+// per-tab views: wrappers around the shared parts, each with its own label text, stacking offset and labeler
+for(const [name,v] of Object.entries(VIEWS)){
+  v.name=name; v.w=v.list.filter(([f])=>byF[f]).map(([f,label,side])=>{ const it=byF[f];
+    return {it,f,g:it.g,m:it.m,bb:it.bb,c:it.c,kids:it.kids,p:{label,side,radial:!!it.p.radial}}; });
+  const wf={}; v.w.forEach(w=>wf[w.f]=w);
+  let rx=0; v.w.forEach(w=>rx=Math.max(rx,w.bb.max.x));
+  let top=-Infinity; v.w.forEach(w=>{ if(w.p.side) return; const dz=Math.max(0,(top+GAP)-w.bb.min.z); w.dz=dz; top=w.bb.max.z+dz; });
+  v.w.forEach(w=>{ if(w.p.side) w.dz=wf[w.p.side]?wf[w.p.side].dz:0; });
+  v.LB=makeLabeler(scene, v.w, {rx, RADIAL, makeLabel, size:v.size}); v.LB.setVisible(false);
+  v.goal=v.k; v.showL=true; }
+
+// base measurement lines (viewer-base-full.html), on the cut face y = 0, shown only when cut in half and assembled
+const dimG=new THREE.Group(); scene.add(dimG); dimG.visible=false;
+function dimLine(a,b,text,lx,lz){ const A=new THREE.Vector3(...a), B=new THREE.Vector3(...b);
+  const mat=new THREE.LineBasicMaterial({color:0xd01010,depthTest:false});
+  const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([A,B]),mat); ln.renderOrder=20; dimG.add(ln);
+  const dir=B.clone().sub(A).normalize();
+  for(const [p,d] of [[A,dir.clone().negate()],[B,dir]]){ const c=new THREE.Mesh(new THREE.ConeGeometry(1.6,5,12),new THREE.MeshBasicMaterial({color:0xd01010,depthTest:false}));
+    c.position.copy(p).addScaledVector(d,-2.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d); c.renderOrder=20; dimG.add(c); }
+  const cv=document.createElement('canvas'); let x=cv.getContext('2d'); x.font='bold 30px -apple-system, sans-serif';
+  const w=Math.ceil(x.measureText(text).width)+24, h=46; cv.width=w; cv.height=h; x=cv.getContext('2d');
+  x.fillStyle='rgba(255,255,255,0.95)'; x.beginPath(); x.roundRect(0,0,w,h,10); x.fill(); x.strokeStyle='#d01010'; x.lineWidth=3; x.stroke();
+  x.font='bold 30px -apple-system, sans-serif'; x.fillStyle='#b00000'; x.textBaseline='middle'; x.fillText(text,12,24);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false})); sp.center.set(0,0.5);
+  sp.scale.set(w*0.2,h*0.2,1); sp.position.set(lx,-2,lz); sp.renderOrder=21; sp.userData.w=w*0.2; sp.userData.h=h*0.2; dimG.add(sp); }
+dimLine([-20,-2,-6.3],[-20,-2,-31.7],'25.4 mm open space under the base',-15,-19);
+dimLine([-46.25,-2,40],[-60.85,-2,40],'14.6 mm side insulation',-146,52);
+dimLine([61.65,-2,20],[64.65,-2,20],'3.0 mm tube gap (spacer rings)',78,8);
+dimLine([42,-2,-0.44],[42,-2,-31.7],'31.3 mm base disk to floor',60,-40);
+
+const $=id=>document.getElementById(id);
+const PP=makePainPoints({scene,lidFrame:lidInner,host:document.getElementById('stage'),goStep:n=>{ if(tab!=='build') setTab('build'); t=ST[n-1]+Math.min(2.4,SD[n-1]-0.2); userCam=false; setPlaying(false); }});
+$('ppb').onclick=()=>{ PP.setOn(!PP.on); $('ppb').classList.toggle('on',PP.on); }; $('ppn').onclick=()=>{ PP.next(); $('ppb').classList.add('on'); };
+const stepEl=$('step'), chipEl=$('chip'), barEl=document.querySelector('#bar i'), sl=$('sl'), btn=$('btn'), mode=$('mode'), lbtn=$('lbtn'), cutb=$('cut'), playb=$('play'), lidb=$('lidb');
+const H=location.hash.slice(1).split(',');
+let tab='build', cutOn=false, lidAng=H.includes('closed')?0:110;
+let hardNow=false;
+function setClip(){ const pl=(cutOn||(tab==='build'&&hardNow))?[CLIP[tab]]:[]; items.forEach(it=>it.m.traverse(ch=>{ if(ch.isMesh) ch.material.clippingPlanes=ch.userData.wire?[]:pl; })); }
+function setHot(on){ items.forEach(it=>it.m.traverse(ch=>{ if(ch.isMesh) ch.material.emissive.setHex(ch.userData.em0); })); }
+
+// ---------- build animation ----------
+const stepIn={}; STEPS.forEach((s,i)=>s.add.forEach(f=>stepIn[f]=i));
+const SIDE_A=50*Math.PI/180;   // the base disk comes in from 50° (the half the cut view keeps): clear of the beaded leads (145°, 173°) and the thermocouple cable (315°)
+const ease=e=>e<=0?0:e>=1?1:1-Math.pow(1-e,3);
+let t=0, playing=true, lastStep=-1;
+const iH=STEPS.findIndex(s=>s.lid==='hang'), iC=STEPS.findIndex(s=>s.lid==='close');
+const BBOX=new THREE.Box3(); items.forEach(it=>{ const b=it.bb.clone(); if(it.p.lid) b.translate(new THREE.Vector3(0,0,LIFT)); BBOX.union(b); });
+BBOX.max.z+=60; BBOX.min.z-=30; const BCT=BBOX.getCenter(new THREE.Vector3()); BCT.z-=10; let camDist=1;
+const NARROW=()=>innerWidth<=700;
+// hard-part view: 01 + 03 only, closer in
+const HBOX=new THREE.Box3(new THREE.Vector3(-62,-62,-32),new THREE.Vector3(62,62,112)); const HCT=HBOX.getCenter(new THREE.Vector3()); let camDistH=1;
+function fitBuild(){ const vf=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+  const w=canvas.clientWidth, h=canvas.clientHeight; let top=0, bot=0;
+  if(tab==='build'&&NARROW()){ top=chipEl.offsetTop+chipEl.offsetHeight+6; bot=$('key').offsetHeight+16; }   // phone: the step text is closed, only the chip takes room
+  const hEff=Math.max(120,h-top-bot);
+  const D=(sz,m)=>Math.max(sz.z*0.5/(vf*hEff/h), Math.max(sz.x,sz.y)*0.5/(vf*cam.aspect))*1.05+Math.max(sz.x,sz.y)*m;
+  camDist=D(BBOX.getSize(new THREE.Vector3()),0.15); camDistH=D(HBOX.getSize(new THREE.Vector3()),0.1)*(NARROW()?1:1.12);
+  if(top||bot) cam.setViewOffset(w,h,0,-(top-bot)/2,w,h); else cam.clearViewOffset(); }
+function setChip(n){ const s=STEPS[n], lab=`Step ${realNo(n)}/${NREAL}`+(s.hard?' · hard part':'');
+  chipEl.textContent=document.body.classList.contains('stepopen')?'✕ '+lab:lab+' ⓘ'; }
+function buildState(t){
+  const n=stepAt(t), u=t-ST[n], e=ease(u/ANIM), hs=STEPS[n].hard, zm=!!(hs||STEPS[n].close||(STEPS[n].v&&WV[STEPS[n].v].cut));   // zm: close-up, cut in half (the hard part, the loose nuts)
+  if(zm!==hardNow){ hardNow=zm; setClip(); }
+  if(!hs&&HP&&HP.on) HP.off();
+  items.forEach(it=>{ const k=stepIn[it.p.f]; const vis=k!==undefined&&k<=n; it.g.visible=vis; if(!vis) return;
+    const f=(k===n)?1-e:0, how=(STEPS[k].hw&&STEPS[k].hw[it.p.f])||STEPS[k].how; const fw=STEPS[k].fw||[0.2,SD[k]-1.0], fk=(k===n)?Math.min(1,Math.max(0,(u-fw[0])/(fw[1]-fw[0]))):1; if(how==='fill') it.m.scale.z=Math.max(0.002,fk); it.g.position.set(0,0,how==='down'?160*f:how==='up'?-120*f:0);
+    if(how==='fill') it.g.position.set(0,0,0);
+    if(how==='side'){ const s1=k===n?sm01(u/1.6):1, s2=k===n?sm01((u-1.6)/1.4):1, r=230*(1-s1); it.g.position.set(r*Math.cos(SIDE_A),r*Math.sin(SIDE_A),96*(1-s2)); }   // in over the 01 rim (93.7) under the hanging core (104.5), then down
+    if(it.kids) it.kids.forEach(kd=>{ if(how==='thru') thruPos(kd,k===n?u:99); else kd.o.position.copy(kd.base).addScaledVector(kd.dir,how==='in'?60*f:0); });
+    if(!it.kids && how==='in') it.g.position.set(60*f*Math.cos(HA),60*f*Math.sin(HA),0);
+    const hot=(k===n)&&u<SD[n]-0.3; it.m.traverse(ch=>{ if(ch.isMesh) ch.material.emissive.setHex(hot?0x332200:ch.userData.em0); }); });
+  if(hs) items.forEach(it=>{ if(it.p.f!=='01'&&it.p.f!=='03') it.g.visible=false; });
+  { const pf=s0=>s0.add.includes('pack_under')?[PK.under,-31.5,-0.44,16]:s0.add.includes('pack_base')?[PK.base,-5.5,4.46]:s0.add.includes('pack_coil')?[PK.coil,4.46,93.6]:null, pk=pf(STEPS[n]); TOOL.visible=!!pk&&u<SD[n]-0.4;
+    if(pk){ const fk=Math.min(1,Math.max(0,(u-0.2)/(SD[n]-1.2))), top=pk[1]+(pk[2]-pk[1])*fk; TOOL.position.copy(TOOL.userData.base); if(pk[3]) TOOL.position.setLength(pk[3]); TOOL.position.z=top-4+6*Math.abs(Math.sin(u*7)); } }   // the hard part: only 01 and 03, cut in half
+  { const pl=STEPS[n].add.includes('pack_lid'), fw=STEPS[n].fw||[0.2,SD[n]-1.0]; LTOOL.visible=pl&&u>fw[0]-0.3&&u<fw[1]+0.3;
+    if(pl){ const fk=Math.min(1,Math.max(0,(u-fw[0])/(fw[1]-fw[0]))), front=129.8+(99.95-129.8)*fk; LTOOL.position.set(26*Math.cos(-0.2),26*Math.sin(-0.2),front+4-6*Math.abs(Math.sin(u*7))); } }
+  const vw=wiringState(n,u,t); leadFeed(n,u);
+  let lz=LIFT, ang=0;
+  if(n>=iH){ const eh=n===iH?e:1; lz=LIFT*(1-eh); ang=OPEN*eh; }
+  if(n>=iC){ const ec=n===iC?e:1; lz=0; ang=OPEN*(1-ec); }
+  // lid packing step: the lid turns over (09 opening up), is packed, then turns back for the lid disk
+  const fl=STEPS[n].add.includes('pack_lid')?sm01(u/1.3)*(1-sm01((u-(SD[n]-1.6))/1.3)):0, th=Math.PI*fl;
+  lidOuter.quaternion.setFromAxisAngle(XAX,th); lidOuter.position.set(0,LFC*Math.sin(th),lz+LFC*(1-Math.cos(th))+25*Math.sin(Math.PI*fl/2)); lidPivot.quaternion.setFromAxisAngle(HAX,ang*Math.PI/180);
+  if(n!==lastStep){ lastStep=n; stepEl.innerHTML=stepHTML(n); setChip(n); }
+  barEl.style.width=(100*Math.min(1,t/TOTAL))+'%';
+  if(!userCam){ if(vw){ const pv=n>0&&STEPS[n-1].v?WV[STEPS[n-1].v]:null, k=pv&&pv!==vw?ease(u/1.6):1;   // wiring steps: each close-up eases in from the last
+      const tgt=pv?pv.t.clone().lerp(vw.t,k):vw.t, az=(pv?pv.az+(vw.az-pv.az)*k:vw.az)*D2R, el=(pv?pv.el+(vw.el-pv.el)*k:vw.el)*D2R, r=viewDist(pv?pv.rad+(vw.rad-pv.rad)*k:vw.rad);
+      cam.position.set(tgt.x+r*Math.cos(az)*Math.cos(el),tgt.y+r*Math.sin(az)*Math.cos(el),tgt.z+r*Math.sin(el)); ctl.target.copy(tgt); }
+    else if(zm){ const a=HAZ, el=0.30, r=camDistH;   // hard part: square onto the cut face, close in on 01
+      cam.position.set(HCT.x+r*Math.cos(a)*Math.cos(el),HCT.y+r*Math.sin(a)*Math.cos(el),HCT.z+r*Math.sin(el)); ctl.target.copy(HCT); }
+    else { const a=-2.08+0.45*Math.min(1,t/ST[IW]), el=0.36, r=camDist;   // slow quarter turn while it builds
+    cam.position.set(BCT.x+r*Math.cos(a)*Math.cos(el),BCT.y+r*Math.sin(a)*Math.cos(el),BCT.z+r*Math.sin(el)); ctl.target.copy(BCT); } }
+  if(hs&&HP) HP.apply(hs,u); }
+function setPlaying(p){ playing=p; playb.textContent=playing?'❚❚ Pause':'▶ Play'; }
+playb.onclick=()=>{ if(!playing&&t>=TOTAL) t=0; setPlaying(!playing); };
+$('next').onclick=()=>{ t=ST[Math.min(STEPS.length-1,stepAt(t)+1)]; };
+$('prev').onclick=()=>{ t=ST[Math.max(0,stepAt(t)-1)]; };
+chipEl.onclick=()=>{ document.body.classList.toggle('stepopen'); setChip(stepAt(t)); };
+stepEl.onclick=()=>{ if(NARROW()){ document.body.classList.remove('stepopen'); setChip(stepAt(t)); } };
+const zhb=$('zhb'); zhb.onclick=()=>{ const on=document.body.classList.toggle('zhon'); zhb.classList.toggle('on',on); };
+$('again').onclick=()=>{ t=0; userCam=false; setPlaying(true); };
+
+// ---------- whole / base / lid (viewer-complete.html, viewer-base-full.html, viewer-lid-full.html) ----------
+function cur(){ return VIEWS[tab]; }
+function labelsOn(v,f){ return v.showL&&(v.name==='whole'?(!cutOn&&f>0.5):true); }
+function apply(v,f){
+  lidOuter.quaternion.identity();
+  if(v.name==='whole'){ lidOuter.position.set(0,0,0); lidPivot.quaternion.setFromAxisAngle(HAX, lidAng*(1-f)*Math.PI/180); }   // separated: lid swings upright
+  else { lidOuter.position.set(0,0,0); lidPivot.quaternion.identity(); }
+  v.w.forEach(w=>{ w.g.position.set(0,0,w.dz*f); if(w.kids) w.kids.forEach(kd=>kd.o.position.copy(kd.base).addScaledVector(kd.dir,RADIAL*f)); });
+  mode.textContent=f<0.02?'assembled':(f>0.98?'separated':'…'); v.LB.setVisible(labelsOn(v,f));
+  lbtn.style.display=(v.name!=='whole'||(f>0.5&&!cutOn))?'':'none';   // whole oven: labels only exist when separated, so the button only shows then
+  dimG.visible=v.name==='base'&&cutOn&&f<0.05; }
+function frame(v,f,_n=0){ const box=new THREE.Box3(); scene.updateMatrixWorld(true);
+  v.w.forEach(w=>box.expandByObject(w.m));
+  const LB=v.LB; if(labelsOn(v,f)&&f>0.5){ const lw=(LB.wMax||LB.maxW)*1.05; box.max.x=Math.max(box.max.x,LB.R0+lw); box.min.x=Math.min(box.min.x,-(LB.R0+lw)); if(LB.zTop!==null){ box.max.z=Math.max(box.max.z,LB.zTop); box.min.z=Math.min(box.min.z,LB.zBot); } const hz=box.max.z-box.min.z; box.max.z+=0.07*hz; box.min.z-=0.03*hz; }
+  const ctr=box.getCenter(new THREE.Vector3()); const dir=cam.position.clone().sub(ctl.target).normalize();
+  const up=new THREE.Vector3(0,0,1), right=new THREE.Vector3().crossVectors(up,dir).normalize(), cup=new THREE.Vector3().crossVectors(dir,right).normalize();
+  const tv=Math.tan(THREE.MathUtils.degToRad(cam.fov/2)), th=tv*cam.aspect; let d=0;
+  for(const cx of [box.min.x,box.max.x]) for(const cy of [box.min.y,box.max.y]) for(const cz of [box.min.z,box.max.z]){
+    const p=new THREE.Vector3(cx,cy,cz).sub(ctr); const depth=p.dot(dir);
+    d=Math.max(d, Math.abs(p.dot(right))/th+depth, Math.abs(p.dot(cup))/tv+depth); }
+  ctl.target.copy(ctr); cam.position.copy(ctr).add(dir.multiplyScalar(d*1.05)); ctl.update();
+  if(labelsOn(v,f)&&f>0.5&&_n<1){ LB.update(cam.position.distanceTo(ctl.target)/900,f); frame(v,f,_n+1); } }
+function syncBtns(v){ sl.value=v.k; btn.textContent=v.goal>0.5?'Assemble':'Separate';
+  lbtn.textContent=v.showL?'Hide labels':'Show labels'; lidb.textContent=lidAng?'Close lid':'Open lid';
+  cutb.textContent=(cutOn?'✓ ':'')+(tab==='base'?'Cut in half + measurements':'Cut in half'); cutb.classList.toggle('on',cutOn); }
+sl.oninput=()=>{ const v=cur(); v.goal=v.k=parseFloat(sl.value); apply(v,v.k); syncBtns(v); };
+sl.onchange=()=>frame(cur(),cur().k);
+btn.onclick=()=>{ const v=cur(); v.goal=v.goal>0.5?0:1; syncBtns(v); };
+lbtn.onclick=()=>{ const v=cur(); v.showL=!v.showL; apply(v,v.k); frame(v,v.k); syncBtns(v); };
+lidb.onclick=()=>{ lidAng=lidAng?0:110; const v=cur(); apply(v,v.k); frame(v,v.k); syncBtns(v); };
+$('fbtn').onclick=()=>{ if(tab==='build'){ userCam=false; return; } const v=cur(); frame(v,v.k); };
+
+// ---------- cut in half: one switch, every tab, live ----------
+cutb.onclick=()=>{ cutOn=!cutOn; setClip();
+  if(tab!=='build'){ const v=cur(); v.showL=!cutOn||v.k>0.5; apply(v,v.k); frame(v,v.k); syncBtns(v); }   // labels pile up in the section view
+  else syncBtns(VIEWS.whole); };
+
+// ---------- tabs ----------
+const TITLES={build:'THE OVEN BUILDS ITSELF · 整机自动组装',whole:VIEWS.whole.title,base:VIEWS.base.title,lid:VIEWS.lid.title};
+function setTab(name){ tab=name;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===name));
+  document.querySelectorAll('#ctl [data-tabs]').forEach(el=>el.classList.toggle('show',el.dataset.tabs.split(' ').includes(name)));
+  $('title').textContent=TITLES[name];
+  stepEl.classList.toggle('hide',name!=='build'); chipEl.classList.toggle('hide',name!=='build'); $('bar').classList.toggle('hide',name!=='build');
+  Object.values(VIEWS).forEach(v=>v.LB.setVisible(false)); dimG.visible=false; setHot(false); setClip();
+  if(name!=='build'&&HP){ hardNow=false; HP.off(); }
+  if(name==='build'){ lastStep=-1; userCam=false; fitBuild(); buildState(t); syncBtns(VIEWS.whole); return; }
+  TOOL.visible=false; LTOOL.visible=false;
+  cam.clearViewOffset();
+  const v=VIEWS[name], inV=new Set(v.w.map(w=>w.f)); items.forEach(it=>{ it.g.visible=inV.has(it.p.f); it.g.position.set(0,0,0);
+    if(it.kids) it.kids.forEach(kd=>kd.o.position.copy(kd.base)); });
+  if(cutOn) v.showL=v.k>0.5;
+  cam.position.set(-500,-900,420); ctl.target.set(0,0,0); apply(v,v.k); frame(v,v.k); syncBtns(v); }
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.t!==tab) setTab(b.dataset.t); });
+
+function fit(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); PP.setSize(w,h); cam.aspect=w/h;
+  if(tab==='build') fitBuild(); cam.updateProjectionMatrix();
+  if(tab!=='build'){ const v=cur(); frame(v,v.k); } }
+new ResizeObserver(fit).observe($('stage'));
+$('loading').remove();
+// hash: #whole,separated,cut etc.
+if(H.includes('separated')) Object.values(VIEWS).forEach(v=>v.k=v.goal=1);
+if(H.includes('assembled')) Object.values(VIEWS).forEach(v=>v.k=v.goal=0);
+fit(); setTab(['build','whole','base','lid'].find(n=>H.includes(n))||'build');
+if(H.includes('hard')){ t=ST[STEPS.findIndex(s=>s.hard==='slide')]+1.4; }   // #build,hard: paused on 03 sliding up into 01, cut in half
+if(H.includes('cut')||H.includes('hard')) cutb.onclick();
+if(H.includes('paused')||H.includes('hard')) setPlaying(false);
+if(H.includes('pain')) PP.next();
+window.__oven={go:n=>{ if(tab!=='build') setTab('build'); t=ST[n-1]+Math.min(2.4,SD[n-1]-0.2); userCam=false; setPlaying(false); },pp:()=>PP,setTab,get t(){return t;},set t(v){t=v;},setPlaying,get cut(){return cutOn;},TOTAL,cam,ctl,look:(x,y,z,d,az,el)=>{ userCam=true; ctl.target.set(x,y,z); cam.position.set(x+d*Math.cos(az)*Math.cos(el),y+d*Math.sin(az)*Math.cos(el),z+d*Math.sin(el)); ctl.update(); }};
+let tPrev=performance.now();
+(function loop(){ requestAnimationFrame(loop); const now=performance.now(), dt=Math.min(0.1,(now-tPrev)/1000); tPrev=now;
+  if(tab==='build'){ if(playing){ t=Math.min(TOTAL,t+dt); if(t>=TOTAL) setPlaying(false); } buildState(t); }
+  else { wiringOff(); const v=cur(); if(Math.abs(v.goal-v.k)>0.001){ v.k+=(v.goal-v.k)*0.08; if(Math.abs(v.goal-v.k)<=0.001) v.k=v.goal; sl.value=v.k; apply(v,v.k); frame(v,v.k); }
+    const ls=cam.position.distanceTo(ctl.target)/900; v.LB.update(ls,v.k);
+    dimG.children.forEach(o=>{ if(o.isSprite) o.scale.set(o.userData.w*ls*1.6,o.userData.h*ls*1.6,1); }); }
+  PP.update(stepAt(t)+1, tab==='build'); ctl.update(); renderer.render(scene,cam); PP.render(cam); })();
+</script>
+</body></html>
