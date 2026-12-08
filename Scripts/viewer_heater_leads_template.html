@@ -96,14 +96,15 @@ for(const a of [...LOW,TC04]){const p=P(R04,a,0);
   const hole=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,11.2,24),M(0x555555));hole.geometry.rotateX(Math.PI/2);hole.position.set(p.x,p.y,CAP_TOP-2.4);g04.add(hole)}
 L(g04,'Skutt porcelain insulators in 04 (lip on the floor)',P(R04+4,LOW[0]-8,CAP_TOP+4));
 L(g04,'Skutt insulator for the thermocouple',P(R04+4,TC04+8,CAP_TOP+4));
+const mSlv=M(0xb8bec6,{rough:.4,metal:.5});
 const mFoot=M(0xe8e2d4,{rough:.85}), mLeg=M(0x707880,{rough:.4,metal:.5}), mTray=M(0x8a939c,{rough:.5,metal:.4}), mTrim=M(0x161616,{rough:.85});
 const gLeg=G(); await part('feet',mFoot,gLeg); await part('legscrews',mLeg,gLeg); await part('tray',mTray,gLeg); L(gLeg,'3 ceramic feet + M5 leg screws, penny washer + nut under the tray',P(60,245,CAP_BOT-14));
 const g01=G(); await part('01',mSteelT,g01); L(g01,'01 Inner Wall Tube',P(61,40,60));
-const gSb=G(); await part('spacer_bot',mCer,gSb);
+const gSb=G(); await part('sleeve_bot',mSlv,gSb);
 const g02=G(); await part('02',M(0x9aa4ae,{rough:.4,metal:.45,op:.18}),g02); L(g02,'02 Outer Perforated Tube',P(66,20,40));
 const gBb=G(); await part('bolts_bot',mBolt,gBb);
 const g03=g01; await part('03',mSteel,g03);   // 2026-11-28: 03 stands in 01 (it slid up into 01 from the open bottom; it cannot pass 01's top weld nuts from above) L(g03,'03 Support Ring',P(71,120,PLATE_TOP+1)); L(g03,'25 mm open space',P(45,165,-19));
-const gSs=G(); await part('spacer_seat',mCer,gSs);
+const gSs=G(); await part('sleeve_seat',mSlv,gSs);
 const gBs=G(); await part('bolts_seat',mBolt,gBs);
 const gBd=G(); await part('basedisk',mCer,gBd);
 // the real ceramic core = our C1 CAD (PRINT_SET_2026-11-28/STL/C1_Ceramic_Heater_Core.stl): 29 coil grooves + the Ø6.4 temp-probe hole at 314.6°.

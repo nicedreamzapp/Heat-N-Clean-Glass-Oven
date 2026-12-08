@@ -15,7 +15,7 @@ body{background:#e8e8ec;font-family:-apple-system,sans-serif;color:#16181d}
 <div id="loading">Loading…</div>
 <div id="ctl"><b>HOW THE LID GOES TOGETHER</b><button id="prev">◀ Back</button><button id="next">Next ▶</button><button id="play">▶ Play all</button><button id="cut">Cut in half</button></div>
 <div id="step" style="position:absolute;top:70px;left:12px;right:12px;max-width:760px;background:#fff;border-left:5px solid #d08a00;padding:12px 16px;border-radius:8px;font-size:18px;line-height:1.4;z-index:10;box-shadow:0 4px 18px rgba(0,0,0,.12)"></div>
-<div id="key"><span><i style="background:#2fa84f"></i>ceramic holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic lid disk</span><span><i style="background:#9b59b6"></i>top disk</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff7a00"></i>weld nuts (welded in their part)</span></div>
+<div id="key"><span><i style="background:#2fa84f"></i>ceramic holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic lid disk</span><span><i style="background:#9b59b6"></i>top disk</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#b8bec6"></i>spacer sleeves</span><span><i style="background:#ff7a00"></i>weld nuts (welded in their part)</span></div>
 <canvas id="c"></canvas>
 </div>
 <script type="importmap">
@@ -35,10 +35,10 @@ const PARTS=[ // bottom to top
   {f:'liddisk',label:'Ceramic Lid Disk',col:'disk'},
   {f:'09',label:'09 Lid Ceramic Holder (7 weld nuts on its wall)',col:'sup'},
   {f:'06',label:'06 Lid Inner Tube (5 weld nuts)',col:'in'},
-  {f:'spacer_low',label:'Lower Lid Spacer (ceramic)',col:'cer'},
+  {f:'sleeve_low',label:'Lower Lid Spacer Sleeves ×7 (304 steel)',col:'slv'},
   {f:'bolts_low',label:'Lower Lid Bolts ×5',col:'bolt',radial:true},
   {f:'07',label:'07 Lid Outer Perforated Tube',col:'out'},
-  {f:'spacer_high',label:'Upper Lid Spacer (ceramic)',col:'cer'},
+  {f:'sleeve_high',label:'Upper Lid Spacer Sleeves ×5 (304 steel)',col:'slv'},
   {f:'08',label:'08 Lid Top Disk (now with 5 bolt holes)',col:'top'},
   {f:'bolts_high',label:'Upper Lid Bolts ×5 (also hold the top disk)',col:'bolt',radial:true},
   {f:'10',label:'10 Lid Handle',col:'bolt'},
@@ -49,18 +49,18 @@ const PARTS=[ // bottom to top
 const STEPS=[
  {add:['09'],how:'down',t:'1. Lid Ceramic Holder on the bench. It is the bottom of the lid: a flat ring with 48 vent holes (they line up with the top cap vents), an upright wall that sits inside the inner tube with 7 orange weld nuts welded on its inside, and a pocket in the middle for the ceramic.'},
  {add:['06'],how:'down',t:'2. Lower the Lid Inner Tube over the holder wall. Turn it so its holes line up with the holder wall holes. Its own 5 weld nuts stay 8.2 mm above the holder wall.'},
- {add:['spacer_low'],how:'down',t:'3. Slide the Lower Lid Spacer (ceramic) down over the inner tube to the bottom holes.'},
+ {add:['sleeve_low'],how:'down',t:'3. Drop the 7 steel Spacer Sleeves (Ø10 × 3, 304) into the 3 mm gap between the tubes and line them up with the 5 lower holes and the 2 hinge-bolt holes.'},
  {add:['07'],how:'down',t:'4. Slide the Lid Outer Perforated Tube down over everything.'},
- {add:['bolts_low'],how:'in',t:'5. Push the 5 Lower Lid Bolts from outside through outer tube, spacer and inner tube; they thread into the weld nuts on the holder wall.'},
- {add:['spacer_high'],how:'down',t:'6. Drop the Upper Lid Spacer into the gap and hold it at the upper holes (same fiddly step as the base).'},
+ {add:['bolts_low'],how:'in',t:'5. Push the 5 Lower Lid Bolts from outside through outer tube, sleeve and inner tube; they thread into the weld nuts on the holder wall.'},
+ {add:['sleeve_high'],how:'down',t:'6. Drop the 5 steel Spacer Sleeves (Ø10 × 3, 304) into the gap and hold them at the upper holes (same fiddly step as the base).'},
  {add:['08'],how:'down',t:'7. Put the Lid Top Disk on. Its skirt slides down the outside and lines up with the upper holes.'},
- {add:['bolts_high'],how:'in',t:'8. Push the 5 Upper Lid Bolts from outside through the top disk skirt, outer tube and spacer; they thread into the weld nuts inside the inner tube.'},
+ {add:['bolts_high'],how:'in',t:'8. Push the 5 Upper Lid Bolts from outside through the top disk skirt, outer tube and sleeve; they thread into the weld nuts inside the inner tube.'},
  {add:['10'],how:'down',t:'9. Handle: two M4 screws come up from inside the lid into its two posts.'},
  {add:[],how:'',view:'below',t:'10. Flip the lid over and pack it full of insulation through the pocket opening. (Insulation not drawn.)'},
  {add:['liddisk'],how:'up',view:'below',t:'11. Glue the Ceramic Lid Disk into the pocket with high-heat adhesive. Raised center faces out so it plugs into the core; its whole face stays bare.'},
- {add:['h2','bolts_hinge_lid','h3'],how:'in',t:'12. Hinge lid leaf H2 at 292.5°: 2 M6 × 18 through its side wings, outer tube, spacer and inner tube into its own 2 weld nuts on the holder wall; pin H3 joins it to the body leaf.'},
+ {add:['h2','bolts_hinge_lid','h3'],how:'in',t:'12. Hinge lid leaf H2 at 292.5°: 2 M6 × 18 through its side wings, outer tube, sleeve and inner tube into its own 2 weld nuts on the holder wall; pin H3 joins it to the body leaf.'},
 ];
-const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
+const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,slv:0xb8bec6,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
 const GAP=40, RADIAL=70;
 const V='?v='+Date.now();
 THREE.Object3D.DEFAULT_UP.set(0,0,1);
@@ -78,7 +78,7 @@ scene.add(new THREE.AmbientLight(0xffffff,0.95));
 const d1=new THREE.DirectionalLight(0xffffff,1.4); d1.position.set(150,-200,400); scene.add(d1);
 const d2=new THREE.DirectionalLight(0xaabbdd,0.5); d2.position.set(-200,-150,150); scene.add(d2);
 scene.add(new THREE.HemisphereLight(0xddeeff,0x888888,0.5));
-// "Cut in half" removes the half facing the camera so the spacers, bolts and weld nuts show in section
+// "Cut in half" removes the half facing the camera so the sleeves, bolts and weld nuts show in section
 const clip=new THREE.Plane(new THREE.Vector3(0,1,0),0); let cutOn=false;
 const loader=new GLTFLoader();
 const load=p=>new Promise((res,rej)=>loader.load(p,g=>res(g.scene),undefined,rej));

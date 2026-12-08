@@ -9,7 +9,7 @@ from build123d import *
 import hnc_params as HP
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "FAB_PACKAGE_2026-11-28")
-P = {f[:-5]: import_step(os.path.join(PKG, "STEP", f)) for f in sorted(os.listdir(os.path.join(PKG, "STEP")))}
+P = {f[:-5]: import_step(os.path.join(PKG, "STEP", f)) for f in sorted(os.listdir(os.path.join(PKG, "STEP"))) if not f.startswith("15_")}   # 15 = the loose spacer sleeve, drawn at the origin; placed below
 def vol(x):
     try: return sum(s.volume for s in x.solids()) if x is not None else 0.0
     except Exception: return 0.0
@@ -37,11 +37,13 @@ def nut(a, rf, z): return hexr(a, rf + 0.05 - 5.0, rf + 0.05, z, flats_up=abs(z 
 # face on 01's inside face, held from above through 03's Ø72.5 centre hole. No washer: with an ISO 7089 washer (Ø12 x 1.6) the
 # 185.5 nut moves 1.6 inward and its corner reaches the 173 deg Skutt lip (0.00 mm); the nut alone is 0.42 clear.
 def loose(a): return hexr(a, R01I - 5.2, R01I, -24.0)
-SPI, SPO = 62.05, 64.65
-A9 = B + HB + HL   # 2026-12-03: one ring, 9 holes, 10 mm everywhere; bottom ring hangs on its bolts 2.7 off the 04 floor
-SPACERS = {"bottom": (-29.0, -19.0, -24.0, A9), "seat": (-2.85, 7.15, 2.15, A9), "top": (ZT - 5, ZT + 5, ZT, A9),
-           "lower lid": (ZLL - 5, ZLL + 5, ZLL, A9), "upper lid": (ZUL - 5, ZUL + 5, ZUL, A9)}
-SP = {k: ring(SPI, SPO, z0, z1) - Compound(children=[rcyl(a, SPI - 1, SPO + 1, zb, 3.3) for a in angs]) for k, (z0, z1, zb, angs) in SPACERS.items()}
+# 2026-12-07: NO ceramic spacer rings; one 304 spacer sleeve (Ø10 / Ø6.4 x 3.0) on every bolt across the air gap, 29 per oven
+SPI, SPO = HP.housing_outer_r, HP.mesh_inner_r          # 61.65 -> 64.65: the sleeve's ends on 01/06 OD and 02/07 ID
+assert abs(SPO - SPI - HP.sleeve_len) < 1e-6
+def sleeve(a, z): return rcyl(a, SPI, SPO, z, HP.sleeve_od / 2) - rcyl(a, SPI - 1, SPO + 1, z, HP.sleeve_id / 2)
+SLEEVES = {"bottom": (B, -24.0), "seat": (B, 2.15), "top": (B + HB, ZT), "lower lid": (B + HL, ZLL), "upper lid": (B, ZUL)}
+SP = {k: Compound(children=[sleeve(a, z) for a in angs]) for k, (angs, z) in SLEEVES.items()}
+NSLEEVE = sum(len(angs) for angs, z in SLEEVES.values())
 CER = {"ceramic core": ring(40.75, 46.25, 4.46, 94.86), "base disk": Pos(0, 0, -0.44) * Cylinder(46.25, 4.9, align=(Align.CENTER, Align.CENTER, Align.MIN)),
        "lid disk": Pos(0, 0, 94.86) * Cylinder(46.25, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN))}
 out = []
@@ -52,11 +54,15 @@ names = list(P); bad = 0
 for a, b in itertools.combinations(names, 2):
     v = vol(P[a] & P[b])
     if v > 0.01: say(f"  OVERLAP {a} x {b}: {v:.2f} mm3"); bad += 1
-for k, s in SP.items():
-    for n in names:
-        v = vol(s & P[n])
-        if v > 0.01: say(f"  OVERLAP {k} spacer x {n}: {v:.2f} mm3"); bad += 1
-say(f"1. parts + spacers closed: {bad} overlaps")
+sl_bad = 0; sl_worst = 0.0
+for k, (angs, z) in SLEEVES.items():
+    for a in angs:
+        s1 = sleeve(a, z)
+        for n in names:
+            v = vol(s1 & P[n])
+            if v > 0.01: say(f"  OVERLAP {k} sleeve {a:.1f} x {n}: {v:.3f} mm3"); sl_bad += 1; sl_worst = max(sl_worst, v)
+say(f"1. parts closed: {bad} overlaps; {NSLEEVE} spacer sleeves (Ø{HP.sleeve_od:g} / Ø{HP.sleeve_id:g} x {HP.sleeve_len:g}) vs all parts: {sl_bad} overlaps")
+bad += sl_bad
 # 2. bolts
 bad = 0
 for k, (angs, rh, rt, z) in BOLTS.items():
@@ -67,6 +73,12 @@ for k, (angs, rh, rt, z) in BOLTS.items():
             if v1 > 0.05 or v2 > 0.05:   # 0.02 = the head face lying exactly on its seat (contact)
                 say(f"  {k} bolt {a:.1f}: shank {v1:.2f} / head {v2:.2f} mm3 into {n}"); bad += 1
 say(f"2. bolts (head + shank at minor dia) vs all parts: {bad} clashes")
+sb = 0
+for k, (angs, rh, rt, z) in BOLTS.items():
+    for a in angs:
+        full = rcyl(a, rt, rh, z, 3.0)   # full Ø6 shank through the sleeves
+        sb += sum(1 for s_ in SP.values() if vol(full & s_) > 0.01)
+say(f"2b. full Ø6 bolt shanks vs the {NSLEEVE} sleeves: {sb} clashes")
 # 3. weld nut clearances
 say("3. weld nut clearances (min distance, mm):")
 allnuts = {k: [nut(a, rf, z) for a in angs] for k, (angs, rf, z) in NUTS.items()}
@@ -75,7 +87,7 @@ for k, ns in allnuts.items():
     c = Compound(children=ns)
     d = {n: c.distance_to(s) for n, s in CER.items()}
     sp = min(c.distance_to(s) for s in SP.values())
-    say(f"  {k:13s} core {d['ceramic core']:.2f}  base disk {d['base disk']:.2f}  lid disk {d['lid disk']:.2f}  spacers {sp:.2f}")
+    say(f"  {k:13s} core {d['ceramic core']:.2f}  base disk {d['base disk']:.2f}  lid disk {d['lid disk']:.2f}  sleeves {sp:.2f}")
 # heater leads: 03 holes Ø10 r 53.5 (145/173), 04 holes Ø12 r 40 (143/182.5) with the measured Skutt lip Ø22.3 x 3 on the floor (-31.7)
 def vcyl(a, r, rad, z0, z1):
     return Pos(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), z0) * Cylinder(rad, z1 - z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
@@ -99,7 +111,8 @@ say(f"  03 support ring OD r {r03:.2f} vs 01's top + hinge weld nuts (inner face
     f"UP from 01's open bottom (bottom row bare) it passes, its top (z {z03:.2f}) stops at the seat {ZT - 5.77 - z03:.2f} below the top nuts, radial clear to 01 {R01I - r03:.2f}")
 say(f"  ceramic core / base disk (r 46.25) down past 01's top nuts: radial clear {r_nut_in - 46.25:.2f}")
 say(f"  06 down over the 09 wall: 06 nuts lowest z {ZUL - 5.77:.2f} vs 09 wall top 108.86 -> never meet ({ZUL - 5.77 - 108.86:.2f} above)")
-say(f"  spacer rings (ID r {SPI}) over 01 (OD r {HP.housing_outer_r}): nuts are inside 01, clear {SPI - HP.housing_outer_r:.2f}")
+say(f"  spacer sleeves: radial r {SPI}..{SPO} (gap {SPO - SPI:.2f} = sleeve {HP.sleeve_len:g}), bore Ø{HP.sleeve_id:g} on the Ø6 bolt: {(HP.sleeve_id - 6.0) / 2:.2f} radial clear; "
+    f"outer end corners vs the 02/07 bore at ±{HP.sleeve_od / 2:g}: {SPO - math.sqrt(SPO**2 - (HP.sleeve_od / 2)**2):.3f} mm (flat end on a curved bore)")
 # 4b. the 5 LOOSE bottom nuts, reached from above through 03's centre hole (r 36.25, raised seat sheet z -1.24..-0.44)
 say("4b. loose bottom nuts (held from above through 03's Ø72.5 hole before the base disk goes in):")
 r_hole, z_hole = 36.25, -1.24

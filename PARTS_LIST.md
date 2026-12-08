@@ -16,11 +16,12 @@ The top cap ring (ceramic OD to the 05 cap edge) is 20.0 mm so the smallest glas
 | 06 | Lid Inner Tube | 盖子内管 | 0.8 mm 430 SS or aluminized steel (whichever is cheaper) | ID 121.7 / OD 123.3, h 34.2, 12 M6 holes (10 + 2 hinge); WELDMENT: 5 M6 weld nuts welded inside (upper lid ring) | 123.3 × 123.3 × 34.2 | 11.84 |
 | 07 | Lid Outer Perforated Tube | 盖子外冲孔管 | 1.2 mm 304 SS | ID 129.3 / OD 131.7, h 34.2, Ø4 @ 6 mm perforation, 12 M6 holes (10 + 2 hinge) | 131.7 × 131.7 × 34.2 | 12.69 |
 | 08 | Lid Top Disk | 盖子顶盘 | 1.2 mm 304 SS | OD 134.7, skirt 14.2, 5 M6, 2 handle holes Ø4.5 | 134.7 × 134.7 × 14.2 | 23.40 |
-| 09 | Lid Ceramic Holder | 盖子陶瓷托架 | 0.8 mm 430 SS or aluminized steel (whichever is cheaper) | plate OD 131.6, bolt wall Ø121.3 (7 M6: 5 + 2 hinge at 274.1/310.9°), lip Ø128.9, 48 vents Ø3.0 on Ø126.3 (= 05), ceramic lid disk pocket; WELDMENT: 7 M6 weld nuts welded inside the bolt wall | 131.6 × 131.6 × 14.0 | 14.62 |
+| 09 | Lid Ceramic Holder | 盖子陶瓷托架 | 0.8 mm 430 SS or aluminized steel (whichever is cheaper) | plate OD 131.6, bolt wall Ø121.3 (7 M6: 5 + 2 hinge at 274.1/310.9°), lip Ø128.9, 48 vents Ø3.0 on Ø126.3 (= 05), ceramic lid disk pocket; WELDMENT: 7 M6 weld nuts welded inside the bolt wall | 131.6 × 131.6 × 14.0 | 14.11 |
 | 10 | Lid Handle | 提手 | Ø8 304 SS rod | 2 posts, M4 tapped 10 deep | 54.2 × 27.0 × 29.0 | 4.68 |
 | H1 | Hinge Body Leaf | 合页本体页 | 304 SS | at 292.5° on the 05 hinge pad, 28 wide, 2 radial M6 (286.5/298.5°) with Ø13 spot faces, 2 outer knuckles Ø12 | 31.1 × 23.3 × 46.2 | 5.40 |
 | H2 | Hinge Lid Leaf | 合页盖子页 | 304 SS | middle knuckle Ø12 + 2 side wings, 2 radial M6 (274.1/310.9°) into the 09 weld nuts | 53.7 × 30.3 × 20.0 | 4.14 |
 | H3 | Hinge Pin | 合页销 | Ø6 304 SS rod | 29 long + Ø10 x 1.5 head; H1 holes Ø6.1, H2 Ø6.4 | 31.2 × 19.1 × 10.0 | 0.94 |
+| 15 | Spacer Sleeve (29 per oven, 2,900 for 100) | 不锈钢隔套（每台 29 个，100 台 2,900 个） | 304 SS | OD 10.0 ±0.2, ID 6.4 (6.3-6.6), length 3.0 +0/-0.1, ends flat; one on every M6 bolt across the 3.0 air gap (01/06 OD to 02/07 ID): bottom 5, seat 5, top 5 + 2 hinge, lower lid 5 + 2 hinge, upper lid 5. Replaces the C5 ceramic spacer ring (removed 2026-12-07) | 10.0 × 10.0 × 3.0 | 0.14 |
 | 14 | Tray | 托盘 | 0.8 mm 430 SS, plain mill finish | pressed tray 270 × 170, R35 corners, 7 mm lip turned up with a Ø2.4 rolled edge, 14.2 mm skirt turned down (set in 5 mm, edge at z -86), oven axis 85 from one end (100 mm shelf); 3 leg holes Ø5.5 (M5) on Ø108 at 5.5/125.5/245.5°; Ø16 centre hole for the grommet; 20 × 10 arched cable notch in the back of the skirt (270°); deck top z -71.0 so the 38.1 mm (1.5 in) feet meet the 04 floor exactly | 273.2 × 173.2 × 22.0 | 51.60 |
 
 We supply (not in the machining package):
@@ -30,7 +31,6 @@ We supply (not in the machining package):
 | Ceramic heater core | 1 | Ø92.5 / Ø81.5, 90.4 tall (measured), 4 glass slots 10.5 |
 | Ceramic base disk | 1 | Ø92.5, 4.9 thick (core + base = 95.3, measured) |
 | Ceramic lid disk | 1 | Ø92.5 with raised centre |
-| Ceramic spacer rings | 5 | ID 124.1 / OD 129.3 (wall 2.6); one ring for all 5 spots, 10 mm tall, 9 Ø6.6 holes (5 bolts at 41.5 + n x 72 deg, 4 hinge at 274.1 / 286.5 / 298.5 / 310.9 deg); the bottom ring hangs on its 5 bolts 2.7 mm above the 04 floor |
 | Ceramic feet (not bought yet) | 3 | Ø28 base / Ø20 post, 38.1 (1.5 in) tall, Ø5.5 hole; on Ø108 leg circle at 5.5/125.5/245.5° (120° apart), M5 leg screws |
 | M6 bolts, A2 stainless | 29 | 25 ring bolts (5 per ring × 5 rings, 41.5° + n × 72°) + hinge: 2 × M6 x 16 (H1) + 2 × M6 x 18 (H2). 24 thread into weld nuts, the 5 bottom bolts of 01 take loose nuts (next row) |
 | M6 projection weld nuts, DIN 929, A2 stainless | 24 | welded by Alice's shop inside 01 (7), 03 (5), 06 (5), 09 (7); part of those parts in the files |

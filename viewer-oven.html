@@ -50,7 +50,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="stage">
 <div id="loading">Loading…</div>
 <div id="step" class="hide"></div><button id="chip" class="hide"></button>
-<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff6a00"></i>weld nuts (welded in their part)</span><span><i style="background:#6e737a"></i>loose nuts (bottom row, not welded)</span><span><i style="background:#c0c6cf;border:1px solid #888"></i>hinge 292.5°</span><span><i style="background:#d62828;border-radius:50%"></i>pain point (tap it)</span><span><i style="background:#f2a20c;border-radius:50%"></i>take care</span></div>
+<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff6a00"></i>weld nuts (welded in their part)</span><span><i style="background:#6e737a"></i>loose nuts (bottom row, not welded)</span><span><i style="background:#b8bec6;border:1px solid #888"></i>steel spacer sleeves (29)</span><span><i style="background:#c0c6cf;border:1px solid #888"></i>hinge 292.5°</span><span><i style="background:#d62828;border-radius:50%"></i>pain point (tap it)</span><span><i style="background:#f2a20c;border-radius:50%"></i>take care</span></div>
 <div id="bar" class="hide"><i></i></div>
 <canvas id="c"></canvas>
 </div>
@@ -80,11 +80,11 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 // #build,pain: pain point icons (viewer-painpoints.js), Next ⚠ steps through them; the icons show on the build tab only.
 // Step text is English only unless the 中文 button is on; on a phone it is closed behind the step chip until tapped.
 const PARTS=[
-  {f:'tray',col:'tray'},{f:'feet',col:'cer'},{f:'legscrews',col:'bolt'},{f:'04',col:'cap'},{f:'spacer_bot',col:'cer'},{f:'bolts_bot',col:'bolt',radial:true},
-  {f:'03',col:'sup'},{f:'basedisk',col:'disk'},{f:'spacer_seat',col:'cer'},{f:'bolts_seat',col:'bolt',radial:true},{f:'01',col:'in'},
-  {f:'core',col:'cer'},{f:'spacer_top',col:'cer'},{f:'bolts_top',col:'bolt',radial:true},{f:'02',col:'out'},{f:'cap',col:'top'},
-  {f:'liddisk',col:'disk',lid:true},{f:'09',col:'sup',lid:true},{f:'06',col:'in',lid:true},{f:'spacer_low',col:'cer',lid:true},
-  {f:'bolts_low',col:'bolt',lid:true,radial:true},{f:'07',col:'out',lid:true},{f:'spacer_high',col:'cer',lid:true},{f:'08',col:'top',lid:true},
+  {f:'tray',col:'tray'},{f:'feet',col:'cer'},{f:'legscrews',col:'bolt'},{f:'04',col:'cap'},{f:'sleeve_bot',col:'slv'},{f:'bolts_bot',col:'bolt',radial:true},
+  {f:'03',col:'sup'},{f:'basedisk',col:'disk'},{f:'sleeve_seat',col:'slv'},{f:'bolts_seat',col:'bolt',radial:true},{f:'01',col:'in'},
+  {f:'core',col:'cer'},{f:'sleeve_top',col:'slv'},{f:'bolts_top',col:'bolt',radial:true},{f:'02',col:'out'},{f:'cap',col:'top'},
+  {f:'liddisk',col:'disk',lid:true},{f:'09',col:'sup',lid:true},{f:'06',col:'in',lid:true},{f:'sleeve_low',col:'slv',lid:true},
+  {f:'bolts_low',col:'bolt',lid:true,radial:true},{f:'07',col:'out',lid:true},{f:'sleeve_high',col:'slv',lid:true},{f:'08',col:'top',lid:true},
   {f:'bolts_high',col:'bolt',lid:true,radial:true},{f:'10',col:'bolt',lid:true},
   {f:'h1',col:'hin'},{f:'bolts_hinge',col:'bolt',radial:true},{f:'h2',col:'hin',lid:true},{f:'bolts_hinge_lid',col:'bolt',lid:true,radial:true},{f:'h3',col:'bolt',lid:true},
   {f:'nuts_bot',col:'lnut',radial:true},
@@ -92,35 +92,35 @@ const PARTS=[
 // labels and stacking order per tab, word for word from the single pages: [file, label, side-of]
 const VIEWS={
  base:{title:'BASE — every part, one-piece top cap',size:1.7,k:1,list:[
-  ['tray','14 Tray (0.8 mm 430, black silicone trim)'],['feet','Ceramic Feet (3)'],['legscrews','Leg Screws','feet'],['04','04 Bottom Cap'],['spacer_bot','Bottom Spacer Ring (ceramic)'],
-  ['bolts_bot','Bottom Bolts ×5 (clamp the bottom cap)','spacer_bot'],['nuts_bot','Loose Bottom Nuts ×5 (not welded)','spacer_bot'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],
-  ['spacer_seat','Seat Spacer Ring (ceramic)'],['bolts_seat','Seat Bolts ×5 (through the 03 wall)','spacer_seat'],['01','01 Inner Wall Tube (7 weld nuts)'],
-  ['core','Ceramic Heater Core'],['spacer_top','Top Spacer Ring (ceramic)'],['bolts_top','Top Bolts ×5 (hold the top cap)','spacer_top'],
+  ['tray','14 Tray (0.8 mm 430, black silicone trim)'],['feet','Ceramic Feet (3)'],['legscrews','Leg Screws','feet'],['04','04 Bottom Cap'],['sleeve_bot','Bottom Spacer Sleeves ×5 (steel)'],
+  ['bolts_bot','Bottom Bolts ×5 (clamp the bottom cap)','sleeve_bot'],['nuts_bot','Loose Bottom Nuts ×5 (not welded)','sleeve_bot'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],
+  ['sleeve_seat','Seat Spacer Sleeves ×5 (steel)'],['bolts_seat','Seat Bolts ×5 (through the 03 wall)','sleeve_seat'],['01','01 Inner Wall Tube (7 weld nuts)'],
+  ['core','Ceramic Heater Core'],['sleeve_top','Top Spacer Sleeves ×7 (steel)'],['bolts_top','Top Bolts ×5 (hold the top cap)','sleeve_top'],
   ['02','02 Outer Perforated Tube'],['cap','05 One-Piece Top Cap (hinge pad)'],['h1','H1 Hinge Body Leaf (292.5°)','cap'],['bolts_hinge','Hinge Body Bolts ×2','cap']]},
  lid:{title:'LID — every part',size:1.7,k:1,list:[
-  ['liddisk','Ceramic Lid Disk'],['09','09 Lid Ceramic Holder (7 weld nuts, 48 vents)'],['06','06 Lid Inner Tube (5 weld nuts)'],['spacer_low','Lower Lid Spacer (ceramic)'],
-  ['bolts_low','Lower Lid Bolts ×5','spacer_low'],['07','07 Lid Outer Perforated Tube'],['spacer_high','Upper Lid Spacer (ceramic)'],['08','08 Lid Top Disk'],
-  ['bolts_high','Upper Lid Bolts ×5 (hold the top disk)','spacer_high'],['10','10 Lid Handle'],['h2','H2 Hinge Lid Leaf (292.5°)','07'],['bolts_hinge_lid','Hinge Lid Bolts ×2','07'],['h3','H3 Hinge Pin','07']]},
+  ['liddisk','Ceramic Lid Disk'],['09','09 Lid Ceramic Holder (7 weld nuts, 48 vents)'],['06','06 Lid Inner Tube (5 weld nuts)'],['sleeve_low','Lower Lid Spacer Sleeves ×7 (steel)'],
+  ['bolts_low','Lower Lid Bolts ×5','sleeve_low'],['07','07 Lid Outer Perforated Tube'],['sleeve_high','Upper Lid Spacer Sleeves ×5 (steel)'],['08','08 Lid Top Disk'],
+  ['bolts_high','Upper Lid Bolts ×5 (hold the top disk)','sleeve_high'],['10','10 Lid Handle'],['h2','H2 Hinge Lid Leaf (292.5°)','07'],['bolts_hinge_lid','Hinge Lid Bolts ×2','07'],['h3','H3 Hinge Pin','07']]},
  whole:{title:'COMPLETE OVEN — lid open',size:1.35,k:0,list:[
-  ['tray','14 Tray (0.8 mm 430, black silicone trim)'],['feet','Ceramic Feet (3)'],['legscrews','Leg Screws','feet'],['04','04 Bottom Cap'],['spacer_bot','Bottom Spacer (ceramic)'],
-  ['bolts_bot','Bottom Bolts ×5','spacer_bot'],['nuts_bot','Loose Bottom Nuts ×5','spacer_bot'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],['spacer_seat','Seat Spacer (ceramic)'],
-  ['bolts_seat','Seat Bolts ×5','spacer_seat'],['01','01 Inner Wall Tube (7 weld nuts)'],['core','Ceramic Heater Core'],['spacer_top','Top Spacer (ceramic)'],
-  ['bolts_top','Top Bolts ×5 (hold the top cap)','spacer_top'],['02','02 Outer Perforated Tube'],['cap','05 One-Piece Top Cap'],
-  ['liddisk','Ceramic Lid Disk (glued in)'],['09','09 Lid Ceramic Holder (7 weld nuts, 48 vents)'],['06','06 Lid Inner Tube (5 weld nuts)'],['spacer_low','Lower Lid Spacer'],
-  ['bolts_low','Lower Lid Bolts ×5','spacer_low'],['07','07 Lid Outer Perforated Tube'],['spacer_high','Upper Lid Spacer'],['08','08 Lid Top Disk'],
-  ['bolts_high','Upper Lid Bolts ×5 (hold the top disk)','spacer_high'],['10','10 Lid Handle'],['h1','H1 Hinge Body Leaf','cap'],['bolts_hinge','Hinge Body Bolts ×2','cap'],['h2','H2 Hinge Lid Leaf','07'],['bolts_hinge_lid','Hinge Lid Bolts ×2','07'],['h3','H3 Hinge Pin','07']]},
+  ['tray','14 Tray (0.8 mm 430, black silicone trim)'],['feet','Ceramic Feet (3)'],['legscrews','Leg Screws','feet'],['04','04 Bottom Cap'],['sleeve_bot','Bottom Sleeves ×5 (steel)'],
+  ['bolts_bot','Bottom Bolts ×5','sleeve_bot'],['nuts_bot','Loose Bottom Nuts ×5','sleeve_bot'],['03','03 Support Ring (5 weld nuts)'],['basedisk','Ceramic Base Disk'],['sleeve_seat','Seat Sleeves ×5 (steel)'],
+  ['bolts_seat','Seat Bolts ×5','sleeve_seat'],['01','01 Inner Wall Tube (7 weld nuts)'],['core','Ceramic Heater Core'],['sleeve_top','Top Sleeves ×7 (steel)'],
+  ['bolts_top','Top Bolts ×5 (hold the top cap)','sleeve_top'],['02','02 Outer Perforated Tube'],['cap','05 One-Piece Top Cap'],
+  ['liddisk','Ceramic Lid Disk (glued in)'],['09','09 Lid Ceramic Holder (7 weld nuts, 48 vents)'],['06','06 Lid Inner Tube (5 weld nuts)'],['sleeve_low','Lower Lid Sleeves ×7 (steel)'],
+  ['bolts_low','Lower Lid Bolts ×5','sleeve_low'],['07','07 Lid Outer Perforated Tube'],['sleeve_high','Upper Lid Sleeves ×5 (steel)'],['08','08 Lid Top Disk'],
+  ['bolts_high','Upper Lid Bolts ×5 (hold the top disk)','sleeve_high'],['10','10 Lid Handle'],['h1','H1 Hinge Body Leaf','cap'],['bolts_hinge','Hinge Body Bolts ×2','cap'],['h2','H2 Hinge Lid Leaf','07'],['bolts_hinge_lid','Hinge Lid Bolts ×2','07'],['h3','H3 Hinge Pin','07']]},
 };
 // build animation steps, 
 const STEPS=[
  {add:['01'],how:'down',t:'1. Inner Wall Tube 01 on the bench: 7 orange weld nuts welded inside (top row 5 + hinge 2). The bottom row holes are bare.',z:'内壁管 01 放在台面上：里面焊好 7 颗橙色焊接螺母（顶圈 5 颗 + 合页 2 颗）。底圈的孔没有螺母。'},
  {add:['03'],how:'up',hard:'slide',d:6,t:'2. The hard part: Support Ring 03 (5 weld nuts on its wall) slides UP into 01 from the open bottom, past the bare bottom holes, to its seat holes. Stand it on a 25 mm block so it stays there.',z:'难点：支撑环 03（墙上 5 颗焊接螺母）从 01 敞开的底部往上推进去，经过底圈没有螺母的孔，到座圈孔的位置。下面垫一块 25 mm 的块，让它停在那里。'},
- {add:['spacer_seat'],how:'down',t:'3. Seat ceramic spacer over 01, at the seat holes.',z:'座圈陶瓷垫环套在 01 外面，对准座圈孔。'},
+ {add:['sleeve_seat'],how:'down',t:'3. Seat row: 5 steel spacer sleeves (304, Ø10 × 3 mm), one on each seat hole on the outside of 01, in the 3 mm gap where 02 goes.',z:'座圈：5 个不锈钢隔套（304，Ø10 × 3 mm），每个座圈孔外侧放一个，在 01 外面、02 要套上去的 3 mm 间隙里。'},
  {add:['02'],how:'down',t:'4. Outer Perforated Tube 02 over everything (OD 131.7).',z:'外冲孔管 02 套在外面（外径 131.7）。'},
- {add:['bolts_seat'],how:'in',t:'5. 5 seat bolts from outside through 02, the spacer and 01, into the weld nuts on the 03 wall. 03 is fixed now; take the block out.',z:'5 颗座圈螺栓从外面穿过 02、垫环、01，拧进 03 墙上的焊接螺母。03 固定好了，拿掉垫块。'},
- {add:['spacer_bot'],how:'up',t:'6. Bottom ceramic spacer (the same 10 mm ring as the other 4) slides up into the gap between 01 and 02 from below; lift it a little so its holes line up with the bolt line, it hangs on its 5 bolts 2.7 mm above the cap floor.',z:'底部陶瓷垫环（和其他 4 个同一种，10 mm）从下面推进 01 和 02 之间的空隙；稍微抬起让孔对准螺栓线，它挂在 5 颗螺栓上，离底盖 2.7 mm。'},
+ {add:['bolts_seat'],how:'in',t:'5. 5 seat bolts from outside through 02, the sleeve and 01, into the weld nuts on the 03 wall. 03 is fixed now; take the block out.',z:'5 颗座圈螺栓从外面穿过 02、隔套、01，拧进 03 墙上的焊接螺母。03 固定好了，拿掉垫块。'},
+ {add:['sleeve_bot'],how:'up',t:'6. Bottom row: 5 steel spacer sleeves slide up into the 3 mm gap between 01 and 02 from the open bottom, one to each bottom hole, lined up with the bolt line.',z:'底圈：5 个不锈钢隔套从敞开的底部推进 01 和 02 之间的 3 mm 间隙，每个底圈孔一个，对准螺栓线。'},
  {add:['04','feet','legscrews'],how:'up',t:'7. Bottom Cap 04, with the 3 Skutt insulators in its Ø12 holes (2 for the heater leads, 1 for the thermocouple) and the 3 ceramic feet already screwed on: set 01 + 02 + 03 into it.',z:'底盖 04（3 个 Skutt 绝缘子已装进 Ø12 孔：2 个给加热引线，1 个给热电偶，3 个陶瓷脚已拧好）：把 01 + 02 + 03 放进去。'},
- {add:['bolts_bot','nuts_bot'],how:'in',hw:{nuts_bot:'thru'},d:5,close:true,t:'8. 5 bottom bolts from outside through the cap rim, 02, the spacer and 01. Each takes a loose M6 nut (grey, not welded), held from above through 03\'s Ø72.5 centre hole: 19.4 mm out and 22.8 mm down from the hole edge, a fingertip or bent-nose pliers.',z:'5 颗底部螺栓从外面穿过底盖边、02、垫环、01。每颗配一颗散装 M6 螺母（灰色，不焊），从上面通过 03 的 Ø72.5 中心孔扶住：从孔边往外 19.4 mm、往下 22.8 mm，用手指或弯头钳。'},
- {add:['spacer_top'],how:'down',t:'9. Top ceramic spacer into the gap at the top holes.',z:'顶部陶瓷垫环放进空隙，对准上排孔。'},
+ {add:['bolts_bot','nuts_bot'],how:'in',hw:{nuts_bot:'thru'},d:5,close:true,t:'8. 5 bottom bolts from outside through the cap rim, 02, the sleeve and 01. Each takes a loose M6 nut (grey, not welded), held from above through 03\'s Ø72.5 centre hole: 19.4 mm out and 22.8 mm down from the hole edge, a fingertip or bent-nose pliers.',z:'5 颗底部螺栓从外面穿过底盖边、02、隔套、01。每颗配一颗散装 M6 螺母（灰色，不焊），从上面通过 03 的 Ø72.5 中心孔扶住：从孔边往外 19.4 mm、往下 22.8 mm，用手指或弯头钳。'},
+ {add:['sleeve_top'],how:'down',t:'9. Top row: 7 steel spacer sleeves into the gap, one at each top hole (5 bolts + 2 hinge bolts).',z:'顶圈：7 个不锈钢隔套放进间隙，每个上排孔一个（5 颗螺栓 + 2 颗合页螺栓）。'},
  {add:[],lf:'up',close:true,d:6,v:'feed',t:'10. Feed up from below: push each of the 2 MG high-temp wires (KToyeang 14 AWG) UP through its Skutt insulator in 04 (r 40, 143° and 182.5°) and through 03\'s Ø10 lead hole (r 53.5, 145° and 173°), until about 150 mm (6 in) of extra wire sticks up above 03. The chamber between 03 and 04 is still empty. The thermocouple goes in later, from the core down (step 12).',z:'从下往上穿：把 2 根 MG 高温线（KToyeang 14 AWG）分别从下面往上推，穿过 04 里各自的 Skutt 绝缘子（r 40，143° 和 182.5°），再穿过 03 的 Ø10 引线孔（r 53.5，145° 和 173°），直到 03 上面多出约 150 mm（6 英寸）的线。03 和 04 之间的空腔还是空的。热电偶以后再装，从加热芯往下穿（第 12 步）。'},
  {add:['core'],how:'down',close:true,d:6,v:'hov',t:'11. Crimp up top: hold the heater core (kanthal coil wound on it) above the oven. Its doubled, twisted, beaded kanthal leads run straight from the ceramic thread down to the MG wire ends. Crimp a Crimp Supply high-temp butt splice joining each kanthal lead to its MG wire, out in the open where you can see it.',z:'在上面压接：把加热芯（康铝线圈已绕好）拿在炉子上方。对折拧紧、套好陶瓷珠的康铝引线从陶瓷螺纹处直直地垂到 MG 线的线头。在敞开的地方用 Crimp Supply 耐高温对接压接管，把每根康铝引线和它的 MG 线压接在一起，看得清清楚楚。'},
  {add:[],close:true,d:7,v:'tcf',t:'12. Thermocouple, same idea: with the core still up top, screw the K-type thermocouple\'s threaded tip into the core\'s temp hole (314.6°), then feed its braided cable DOWN through 03\'s Ø6.4 hole (315°) and the third Skutt insulator in 04 (r 40, 314.6°). The cable is very long, so a lot of it comes out under the oven; it is trimmed to reach the controller box once the core is down (step 18).',z:'热电偶，同样的做法：加热芯还在上面时，把 K 型热电偶的螺纹头拧进加热芯的测温孔（314.6°），再把编织线向下穿过 03 的 Ø6.4 孔（315°）和 04 的第 3 个 Skutt 绝缘子（r 40，314.6°）。这根线很长，很多会从炉子下面出来；等加热芯放下以后再剪短到刚好够接到控制盒（第 18 步）。'},
@@ -133,25 +133,25 @@ const STEPS=[
  {add:['pack_base'],how:'fill',close:true,d:5.5,t:'19. Now the core is in: pack ceramic insulation fabric tight with the packing tool into the ring around the base disk and the bottom of the coil, base disk to the 01 wall (14.6 mm), from the 03 floor up to the top of the base disk, around the 2 beaded leads.',z:'加热芯装好后：用填塞工具把陶瓷保温布塞紧在底盘和线圈底部周围的环里：底盘到 01 内壁（14.6 mm），从 03 底面到底盘顶面，围住 2 根带珠引线。'},
  {add:['pack_coil'],how:'fill',close:true,d:6.5,t:'20. Right before the top cap: pack ceramic insulation fabric tight with the packing tool all around the coil and kanthal, from the base disk up under the cap ring. The gap is 14.6 mm, only 9.6 mm at each top weld nut, so pack around the nuts.',z:'装顶盖之前：用填塞工具把陶瓷保温布塞紧在线圈和康铝丝周围，从底盘一直到顶盖环下面。间隙 14.6 mm，每颗顶部焊接螺母处只有 9.6 mm，要塞在螺母周围。'},
  {add:['cap'],how:'down',t:'21. One-piece Top Cap 05: tabs and the hinge pad down the outside, grooves into the glass slots. Ring is 20.0 mm wide.',z:'一体顶盖 05：折边片和合页垫片沿外侧向下，金属槽落进玻璃槽。圆环宽 20.0 mm。'},
- {add:['bolts_top'],how:'in',t:'22. 5 top bolts go in LAST, from outside: cap tabs, 02, spacer, 01, into the weld nuts inside the top of 01.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、02、垫环、01，拧进 01 顶部里面的焊接螺母。'},
+ {add:['bolts_top'],how:'in',t:'22. 5 top bolts go in LAST, from outside: cap tabs, 02, sleeve, 01, into the weld nuts inside the top of 01.',z:'5 颗顶部螺栓最后装，从外面穿过顶盖折边片、02、隔套、01，拧进 01 顶部里面的焊接螺母。'},
  {add:['h1','bolts_hinge'],how:'in',t:'23. Hinge body leaf H1 at 292.5° on the 05 hinge pad: 2 M6 × 16 into its own 2 weld nuts in 01. The base is done.',z:'合页本体页 H1 装在 292.5° 的 05 合页垫片上：2 颗 M6 × 16 拧进 01 里自己的 2 颗焊接螺母。底座完成。'},
  {add:['09'],how:'down',t:'24. Lid: Ceramic Holder 09 first, with its 7 weld nuts on the wall. Its 48 vent holes line up with the top cap vents.',z:'盖子：先放陶瓷托架 09，立墙上有 7 颗焊接螺母。48 个通风孔对准顶盖通风孔。'},
  {add:['06'],how:'down',t:'25. Lid Inner Tube 06 (5 weld nuts inside) over the holder wall; its nuts stay 8.2 mm above the wall.',z:'盖子内管 06（里面 5 颗焊接螺母）套在托架立墙外；螺母在立墙上方 8.2 mm。'},
- {add:['spacer_low'],how:'down',t:'26. Lower lid ceramic spacer.',z:'盖子下排陶瓷垫环。'},
+ {add:['sleeve_low'],how:'down',t:'26. Lower lid row: 7 steel spacer sleeves on the outside of 06 at its lower holes (5 bolts + 2 hinge bolts).',z:'盖子下圈：7 个不锈钢隔套放在 06 外侧的下排孔上（5 颗螺栓 + 2 颗合页螺栓）。'},
  {add:['07'],how:'down',t:'27. Lid Outer Perforated Tube 07.',z:'盖子外冲孔管 07。'},
- {add:['bolts_low'],how:'in',t:'28. 5 lower lid bolts from outside through 07, spacer and 06, into the weld nuts on the 09 wall.',z:'5 颗盖子下排螺栓从外面穿过 07、垫环、06，拧进 09 立墙上的焊接螺母。'},
- {add:['spacer_high'],how:'down',t:'29. Upper lid ceramic spacer.',z:'盖子上排陶瓷垫环。'},
+ {add:['bolts_low'],how:'in',t:'28. 5 lower lid bolts from outside through 07, sleeve and 06, into the weld nuts on the 09 wall.',z:'5 颗盖子下排螺栓从外面穿过 07、隔套、06，拧进 09 立墙上的焊接螺母。'},
+ {add:['sleeve_high'],how:'down',t:'29. Upper lid row: 5 steel spacer sleeves on the outside of 06 at its upper holes.',z:'盖子上圈：5 个不锈钢隔套放在 06 外侧的上排孔上。'},
  {add:['08'],how:'down',t:'30. Lid Top Disk 08, skirt down the outside.',z:'盖子顶盘 08，裙边沿外侧向下。'},
- {add:['bolts_high'],how:'in',t:'31. 5 upper lid bolts from outside through the 08 skirt, 07 and spacer, into the weld nuts inside 06.',z:'5 颗盖子上排螺栓从外面穿过 08 裙边、07、垫环，拧进 06 里面的焊接螺母。'},
+ {add:['bolts_high'],how:'in',t:'31. 5 upper lid bolts from outside through the 08 skirt, 07 and sleeve, into the weld nuts inside 06.',z:'5 颗盖子上排螺栓从外面穿过 08 裙边、07、隔套，拧进 06 里面的焊接螺母。'},
  {add:['10'],how:'down',t:'32. Handle 10: two M4 screws come up from inside the lid into its posts.',z:'提手 10：两颗 M4 螺丝从盖子里面往上拧进提手脚。'},
  {add:['pack_lid'],how:'fill',v:'lidpk',d:9,fw:[1.5,6.9],t:'33. Right before the ceramic lid disk goes in: turn the lid over, stuff ceramic insulation fabric in through 09\'s Ø77.6 centre opening and pack it tight with the packing tool in layers, filling the whole lid cavity: from the underside of the 08 top disk down to the 09 pocket, out to the 09 / 06 wall, around the weld nuts and the handle screws, flat with the pocket so the lid disk sits flat against it.',z:'装陶瓷盖盘之前：把盖子翻过来，把陶瓷保温布从 09 的 Ø77.6 中心开口塞进去，用填塞工具一层一层压紧，填满整个盖子空腔：从 08 顶盘下面一直到 09 的槽位，往外到 09 / 06 立墙，围住焊接螺母和提手螺丝，和槽位齐平，让盖盘平贴在上面。'},
  {add:['liddisk'],how:'up',t:'34. Turn the lid back over and glue the ceramic lid disk into the 09 pocket, against the packed fabric.',z:'把盖子翻回来，把陶瓷盖盘粘进 09 的槽位，贴住压紧的保温布。'},
- {add:['h2','bolts_hinge_lid'],how:'in',t:'35. Hinge lid leaf H2: 2 M6 × 18 through its side wings, 07, spacer and 06, into its own 2 weld nuts on 09.',z:'合页盖子页 H2：2 颗 M6 × 18 穿过两侧翼片、07、垫环、06，拧进 09 上自己的 2 颗焊接螺母。'},
+ {add:['h2','bolts_hinge_lid'],how:'in',t:'35. Hinge lid leaf H2: 2 M6 × 18 through its side wings, 07, sleeve and 06, into its own 2 weld nuts on 09.',z:'合页盖子页 H2：2 颗 M6 × 18 穿过两侧翼片、07、隔套、06，拧进 09 上自己的 2 颗焊接螺母。'},
  {add:['h3'],how:'down',lid:'hang',t:'36. The lid goes onto the hinge; pin H3 goes through the knuckles.',z:'盖子装到合页上，销 H3 穿过合页节。'},
  {add:[],lid:'close',t:'37. Close the lid. Done: 24 weld nuts in their parts + 5 loose bottom nuts, every bolt from outside, and it comes apart for service.',z:'合上盖子。完成：24 颗焊接螺母焊在各自零件里 + 5 颗底部散装螺母，每颗螺栓都从外面装，可以拆开维修。'},
 
  // ---- wiring (Wiring/Heater_Leads.md, Controller_Setup_Guide.md) ----
- {add:[],wire:1,d:5.5,v:'core',t:'38. Wiring, close up (tubes, rings and lid hidden): the C1 ceramic heater core with the kanthal coil wound in its grooves. The coil and both of its leads are one wire.',z:'接线（近看，隐藏管子、垫环和盖子）：C1 陶瓷加热芯，康铝丝线圈绕在它的槽里。线圈和两根引线是同一根丝。'},
+ {add:[],wire:1,d:5.5,v:'core',t:'38. Wiring, close up (tubes, sleeves and lid hidden): the C1 ceramic heater core with the kanthal coil wound in its grooves. The coil and both of its leads are one wire.',z:'接线（近看，隐藏管子、隔套和盖子）：C1 陶瓷加热芯，康铝丝线圈绕在它的槽里。线圈和两根引线是同一根丝。'},
  {add:[],wire:1,d:6,v:'lead',t:'39. Each lead is the same kanthal folded in half and twisted (a doubled cold lead, so it runs cool), with porcelain beads (7.4 mm wide, 3.2 mm bore, measured) over the twist right down to the splice. The beaded leads pass straight through 03\'s Ø10 lead holes at 145° and 173°; their extra length lies as a slack loop in the 03-04 chamber.',z:'每根引线是同一根康铝丝对折后拧紧（双股冷端，不发烫），外面套陶瓷珠（实测宽 7.4 mm，孔 3.2 mm），一直套到压接管。带珠的引线直接穿过 03 在 145° 和 173° 的 Ø10 引线孔；多出来的长度在 03-04 空腔里留成余量弯。'},
  {add:[],wire:1,d:6,v:'joint',t:'40. The joint: a Crimp Supply 12-10 AWG high-temp butt splice (about Ø6 mm), kanthal in one end, 14 AWG MG wire (KToyeang, 450 °C) in the other. No screw. It sits in the 25 mm chamber between 03 and 04.',z:'接头：耐高温对接压接管（Crimp Supply 12-10 AWG，约 Ø6 mm），一头康铝丝，一头 14 AWG MG 高温线（KToyeang，450 °C）。没有螺丝。接头在 03 和 04 之间 25 mm 的空腔里。'},
  {add:[],wire:1,d:6,v:'out',t:'41. Out through 04: each MG wire runs down through a Skutt porcelain insulator in a Ø12 hole in 04 (r 40, at 143° and 182.5°; lip on the floor), a stainless P-clip takes the strain past the joint, and the wires run under the oven to the steatite terminal block in the controller box.',z:'从 04 出来：每根 MG 线穿过 04 的 Ø12 孔（r 40，143° 和 182.5°）里的 Skutt 陶瓷绝缘子（边缘在底板上），过了接头用不锈钢 P 型线卡受力，然后从炉子下面走到控制盒里的滑石瓷接线端子。'},
@@ -175,7 +175,7 @@ function thruPos(kd,u){ const g=Math.min(1,Math.max(0,(u-0.3)/3.2)), P=[...THRU,
   const s=P[k][0]+(P[k+1][0]-P[k][0])*sm, z=P[k][1]+(P[k+1][1]-P[k][1])*sm; kd.o.position.copy(kd.base).addScaledVector(kd.dir,s-kd.r); kd.o.position.z+=z-kd.z; }
 function stepHTML(n){ const s=STEPS[n], hd=`Step ${realNo(n)} of ${NREAL}${s.hard?' · the hard part':''}<span class="zh"> · 第 ${realNo(n)} 步，共 ${NREAL} 步${s.hard?' · 难点':''}</span>`;
   return `<small>${hd}</small>${s.t}<span class="zh"><br><span style="color:#444">${s.z}</span></span>`; }
-const COL={tray:0xbfc3c8,trim:0x161616,out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00,lnut:0x6e737a,pad:0xf7f3ea};
+const COL={tray:0xbfc3c8,trim:0x161616,out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,slv:0xb8bec6,wn:0xff7a00,lnut:0x6e737a,pad:0xf7f3ea};
 const V='?v='+Date.now();
 THREE.Object3D.DEFAULT_UP.set(0,0,1);
 const canvas=document.getElementById('c');
@@ -468,7 +468,7 @@ function dimLine(a,b,text,lx,lz){ const A=new THREE.Vector3(...a), B=new THREE.V
   sp.scale.set(w*0.2,h*0.2,1); sp.position.set(lx,-2,lz); sp.renderOrder=21; sp.userData.w=w*0.2; sp.userData.h=h*0.2; dimG.add(sp); }
 dimLine([-20,-2,-6.3],[-20,-2,-31.7],'25.4 mm open space under the base',-15,-19);
 dimLine([-46.25,-2,40],[-60.85,-2,40],'14.6 mm side insulation',-146,52);
-dimLine([61.65,-2,20],[64.65,-2,20],'3.0 mm tube gap (spacer rings)',78,8);
+dimLine([61.65,-2,20],[64.65,-2,20],'3.0 mm tube gap (steel spacer sleeves)',78,8);
 dimLine([42,-2,-0.44],[42,-2,-31.7],'31.3 mm base disk to floor',60,-40);
 
 const $=id=>document.getElementById(id);

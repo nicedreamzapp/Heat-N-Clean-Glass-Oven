@@ -14,7 +14,7 @@ body{background:#e8e8ec;font-family:-apple-system,sans-serif;color:#16181d}
 <div id="wrap">
 <div id="loading">Loading…</div>
 <div id="ctl"><b>BASE — every part, one-piece top cap</b><button id="btn">Assemble</button><input id="sl" type="range" min="0" max="1" step="0.01" value="1"><span id="mode">separated</span><button id="cut">Cut in half + measurements</button><button id="lbtn">Hide labels</button><button id="fbtn">Fit</button></div>
-<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring</span><span><i style="background:#fff;border:1px solid #bbb"></i>base disk</span><span><i style="background:#9b59b6"></i>top cap</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#ff7a00"></i>weld nuts (welded in their part)</span></div>
+<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring</span><span><i style="background:#fff;border:1px solid #bbb"></i>base disk</span><span><i style="background:#9b59b6"></i>top cap</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#b8bec6"></i>spacer sleeves</span><span><i style="background:#ff7a00"></i>weld nuts (welded in their part)</span></div>
 <canvas id="c"></canvas>
 </div>
 <script type="importmap">
@@ -35,22 +35,22 @@ const PARTS=[ // bottom to top
   {f:'feet',label:'Ceramic Feet (3)',col:'cer'},
   {f:'legscrews',label:'Leg Screws',col:'bolt',side:'feet'},
   {f:'04',label:'04 Bottom Cap',col:'cap'},
-  {f:'spacer_bot',label:'Bottom Spacer Ring (ceramic)',col:'cer'},
-  {f:'bolts_bot',label:'Bottom Bolts ×5 (clamp the bottom cap)',col:'bolt',side:'spacer_bot',radial:true},
+  {f:'sleeve_bot',label:'Bottom Spacer Sleeves ×5 (304 steel)',col:'slv'},
+  {f:'bolts_bot',label:'Bottom Bolts ×5 (clamp the bottom cap)',col:'bolt',side:'sleeve_bot',radial:true},
   {f:'03',label:'03 Support Ring (5 weld nuts)',col:'sup'},
   {f:'basedisk',label:'Ceramic Base Disk',col:'disk'},
-  {f:'spacer_seat',label:'Seat Spacer Ring (ceramic)',col:'cer'},
-  {f:'bolts_seat',label:'Seat Bolts ×5 (through the 03 wall)',col:'bolt',side:'spacer_seat',radial:true},
+  {f:'sleeve_seat',label:'Seat Spacer Sleeves ×5 (304 steel)',col:'slv'},
+  {f:'bolts_seat',label:'Seat Bolts ×5 (through the 03 wall)',col:'bolt',side:'sleeve_seat',radial:true},
   {f:'01',label:'01 Inner Wall Tube (7 weld nuts)',col:'in'},
   {f:'core',label:'Ceramic Heater Core',col:'cer'},
-  {f:'spacer_top',label:'Top Spacer Ring (ceramic)',col:'cer'},
-  {f:'bolts_top',label:'Top Bolts ×5 (hold the top cap)',col:'bolt',side:'spacer_top',radial:true},
+  {f:'sleeve_top',label:'Top Spacer Sleeves ×7 (304 steel)',col:'slv'},
+  {f:'bolts_top',label:'Top Bolts ×5 (hold the top cap)',col:'bolt',side:'sleeve_top',radial:true},
   {f:'02',label:'02 Outer Perforated Tube',col:'out'},
   {f:'cap',label:'05 One-Piece Top Cap',col:'top'},
   {f:'h1',label:'H1 Hinge Body Leaf (292.5°)',col:'hin',side:'cap'},
   {f:'bolts_hinge',label:'Hinge Body Bolts ×2 (into 01 weld nuts)',col:'bolt',side:'cap',radial:true},
 ];
-const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
+const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,slv:0xb8bec6,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
 const GAP=40, RADIAL=70;
 const V='?v='+Date.now();
 THREE.Object3D.DEFAULT_UP.set(0,0,1);
@@ -68,7 +68,7 @@ scene.add(new THREE.AmbientLight(0xffffff,0.95));
 const d1=new THREE.DirectionalLight(0xffffff,1.4); d1.position.set(150,-200,400); scene.add(d1);
 const d2=new THREE.DirectionalLight(0xaabbdd,0.5); d2.position.set(-200,-150,150); scene.add(d2);
 scene.add(new THREE.HemisphereLight(0xddeeff,0x888888,0.5));
-// "Cut in half" removes the half facing the camera so the spacers, bolts and weld nuts show in section
+// "Cut in half" removes the half facing the camera so the sleeves, bolts and weld nuts show in section
 const clip=new THREE.Plane(new THREE.Vector3(0,1,0),0); let cutOn=false;
 const loader=new GLTFLoader();
 const load=p=>new Promise((res,rej)=>loader.load(p,g=>res(g.scene),undefined,rej));
@@ -112,7 +112,7 @@ function dimLine(a,b,text,lx,lz){ const A=new THREE.Vector3(...a), B=new THREE.V
   sp.scale.set(w*0.2,h*0.2,1); sp.position.set(lx,-2,lz); sp.renderOrder=21; sp.userData.w=w*0.2; sp.userData.h=h*0.2; dimG.add(sp); }
 dimLine([-20,-2,-6.3],[-20,-2,-31.7],'25.4 mm open space under the base',-15,-19);
 dimLine([-46.25,-2,40],[-60.85,-2,40],'14.6 mm side insulation',-146,52);
-dimLine([61.65,-2,20],[64.65,-2,20],'3.0 mm tube gap (spacer rings)',78,8);
+dimLine([61.65,-2,20],[64.65,-2,20],'3.0 mm tube gap (steel spacer sleeves)',78,8);
 dimLine([42,-2,-0.44],[42,-2,-31.7],'31.3 mm base disk to floor',60,-40);
 document.getElementById('loading').remove();
 const sl=document.getElementById('sl'), btn=document.getElementById('btn'), mode=document.getElementById('mode'), lbtn=document.getElementById('lbtn'), cut=document.getElementById('cut');

@@ -1,6 +1,7 @@
 Heat & Clean Glass Oven: machining files
-14 metal parts: 01-10, 14, and the hinge H1 / H2 / H3.
-Ceramics to quote too (CERAMICS/ folder, alumina, per oven): 5 spacer rings, all the SAME ring: C5, 10 mm tall, 9 holes (5 bolt + 4 hinge), 5 per oven 3 x C6 feet. For 100 ovens: 500 rings + 300 feet. The 100 heater cores, base disks and lid disks you already made, none needed.
+14 metal parts: 01-10, 14, and the hinge H1 / H2 / H3, plus 15 Spacer Sleeve (small 304 SS turned part, 29 per oven).
+CHANGED 2026-12-07: the C5 ceramic spacer ring is REMOVED (no ceramic rings at all). Each bolt that crosses the 3.0 mm gap between the inner tube (01 / 06) and the outer tube (02 / 07) gets one 304 SS spacer sleeve (part 15) instead. Drawing: 15_Spacer_Sleeve.png.
+Ceramics to quote too (CERAMICS/ folder, alumina, per oven): 3 x C6 feet. For 100 ovens: 300 feet. The 100 heater cores, base disks and lid disks you already made, none needed.
 Full parts list with sizes: PARTS_LIST.md in the repo. Build steps and measured tight spots: BUILD_PLAN.md in this folder.
 
 Look at the 3D first (every part, every bolt, the whole build step by step):
@@ -20,18 +21,22 @@ PARTS
   H1 Hinge Body Leaf            304 SS, 2 x M6 x 16 at 286.5 / 298.5 deg into 01's hinge weld nuts
   H2 Hinge Lid Leaf             304 SS, 2 x M6 x 18 at 274.1 / 310.9 deg into 09's hinge weld nuts
   H3 Hinge Pin                  Ø6 x 29 304 SS rod with a Ø10 x 1.5 head
+  15 Spacer Sleeve              304 SS, OD 10.0 (±0.2), ID 6.4 (6.3-6.6), length 3.0 (+0 / -0.1), ends flat and deburred.
+                                29 per oven, one on each bolt in the 3.0 mm gap: bottom 5, seat 5, top 5 + 2 hinge,
+                                lower lid 5 + 2 hinge, upper lid 5
   14 Tray                       0.8 mm 430 SS, plain mill finish. Pressed tray 270 x 170, R35 corners, 7 mm lip turned
                                 up with a rolled edge, 14.2 mm skirt turned down (set in 5 mm), 3 leg holes Ø5.5, Ø16 hole
                                 in the centre for a grommet, 20 x 10 notch in the back of the skirt for the cable
 
 MATERIAL (please quote these)
-  Outside parts (02, 04, 05, 07, 08, 10, H1, H2, H3): 304 SS. Please quote BOTH plain 2B finish AND brushed.
+  Outside parts (02, 04, 05, 07, 08, 10, H1, H2, H3) and the 15 sleeves: 304 SS. Please quote BOTH plain 2B finish AND brushed.
   Inside parts (01, 03, 06, 09): 430 SS or aluminized steel, whichever is cheaper (rated 870 F continuous).
   Tray 14: 430 SS, plain mill finish (it does not need to match the oven).
 
 ORDER FOR 100 OVENS
   Metal, new: 100 each of 01-10, 14, H1, H2, H3 = 1,400 parts, with 2,400 M6 weld nuts welded in (24 per oven).
-  Ceramics, new: 500 C5 spacer rings (one ring type, 10 mm, 9 holes), 300 C6 feet.
+  Spacer sleeves, new: 2,900 of part 15 (29 per oven), 304 SS.
+  Ceramics, new: 300 C6 feet. (No ceramic spacer rings any more.)
   Already made and in stock with Tianrun: 100 C1 heater cores, 100 C2 base disks, 100 C3 lid disks.
 
 WELD NUTS (your shop welds them in)
@@ -42,6 +47,7 @@ WELD NUTS (your shop welds them in)
 
 BOLTS AND LEGS
   Every bolt ring (top, bottom, seat, lower lid, upper lid) has 5 M6 bolts at 41.5 / 113.5 / 185.5 / 257.5 / 329.5 deg.
+  Bolts and loose nuts are NOT on this order: we buy them (unchanged). Bolt lengths do not change with the sleeves.
   01's bottom row takes 5 loose ISO 4032 M6 nuts (we hold them during assembly). Legs: 3 ceramic feet at 5.5 / 125.5 /
   245.5 deg on Ø108, each 38.1 mm (1.5 in) tall (Ø28 x 5 base + Ø20 post, Ø5.5 hole), M5 x 50 leg screws through the
   tray, with an M5 x 25 x 1.5 penny washer + M5 nut under the tray. We fit the black silicone U-channel trim on the tray's
@@ -54,8 +60,9 @@ ASSEMBLY
 
 
 加热清洁玻璃炉：加工文件
-14 个金属件：01-10、14，以及合页 H1 / H2 / H3。
-陶瓷件也请报价（CERAMICS 文件夹，氧化铝，每台）：5 个垫圈，全部是同一种：C5，高 10 mm，9 个孔（5 个螺栓孔 + 4 个合页孔），每台 5 个3 个 C6 脚。100 台：500 个垫圈 + 300 个脚。你已经做好的 100 套加热芯、底盘和盖盘不需要再做。
+14 个金属件：01-10、14，以及合页 H1 / H2 / H3，另加 15 不锈钢隔套（304 车削小件，每台 29 个）。
+2026-12-07 修改：C5 陶瓷垫圈取消（不再有任何陶瓷垫圈）。每颗穿过内管（01 / 06）和外管（02 / 07）之间 3.0 mm 间隙的螺栓，改用一个 304 不锈钢隔套（零件 15）。图纸：15_Spacer_Sleeve.png。
+陶瓷件也请报价（CERAMICS 文件夹，氧化铝，每台）：3 个 C6 脚。100 台：300 个脚。你已经做好的 100 套加热芯、底盘和盖盘不需要再做。
 零件尺寸见仓库里的 PARTS_LIST.md。装配步骤和实测的紧位置：本文件夹里的 BUILD_PLAN.md。
 
 请先看3D（每个零件、每颗螺栓、整个装配过程）：
@@ -75,6 +82,8 @@ ASSEMBLY
   H1 合页本体页      304 不锈钢，2 颗 M6 x 16（286.5 / 298.5 度）拧进 01 的合页焊接螺母
   H2 合页盖子页      304 不锈钢，2 颗 M6 x 18（274.1 / 310.9 度）拧进 09 的合页焊接螺母
   H3 合页销          Ø6 x 29 304 不锈钢棒，Ø10 x 1.5 头
+  15 不锈钢隔套      304 不锈钢，外径 10.0（±0.2），内径 6.4（6.3-6.6），长 3.0（+0 / -0.1），两端平整去毛刺。
+                     每台 29 个，每颗穿过 3.0 mm 间隙的螺栓一个：底圈 5，座圈 5，顶圈 5 + 合页 2，盖子下圈 5 + 合页 2，盖子上圈 5
   14 托盘            0.8 mm 430 不锈钢，普通原色表面。冲压托盘 270 x 170，R35 圆角，四周 7 mm 向上翻边（卷边），
                      14.2 mm 向下裙边（向内缩 5 mm），3 个脚孔 Ø5.5，中心 Ø16 孔装护线圈，裙边后面 20 x 10 缺口走线
 
@@ -85,7 +94,8 @@ ASSEMBLY
 
 100 台炉子的订单
   金属件（新做）：01-10、14、H1、H2、H3 各 100 件 = 1,400 件，焊好 2,400 颗 M6 焊接螺母（每台 24 颗）。
-  陶瓷件（新做）：500 个 C5 垫圈（同一种，10 mm，9 个孔），300 个 C6 脚。
+  不锈钢隔套（新做）：零件 15 共 2,900 个（每台 29 个），304 不锈钢。
+  陶瓷件（新做）：300 个 C6 脚。（不再有陶瓷垫圈。）
   天润已做好有库存：100 个 C1 加热芯，100 个 C2 底盘，100 个 C3 盖盘。
 
 焊接螺母（贵厂焊接）
@@ -95,6 +105,7 @@ ASSEMBLY
 
 螺栓和脚
   每圈螺栓（顶圈、底圈、座圈、盖子下圈、盖子上圈）5 颗 M6，在 41.5 / 113.5 / 185.5 / 257.5 / 329.5 度。
+  螺栓和散装螺母不在这个订单里：由我们自己买（不变）。加了隔套，螺栓长度不变。
   01 底圈用 5 颗散装 ISO 4032 M6 螺母（组装时我们扶住）。3 个陶瓷脚在 Ø108 圆上 5.5 / 125.5 / 245.5 度，每个高 38.1 mm（1.5 英寸）（Ø28 x 5 底座 + Ø20 立柱，Ø5.5 孔），M5 x 50 脚螺丝穿过托盘，
   托盘下面垫 M5 x 25 x 1.5 大垫片 + M5 螺母。托盘底边的黑色硅胶 U 型包边条和中心孔的硅胶护线圈由我们安装。
   合页中心在 292.5 度，正对提手。

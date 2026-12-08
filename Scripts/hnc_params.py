@@ -139,6 +139,11 @@ ring_screw_sets = [
     (ring_screw_angles, -24.0),    # bottom ring (also clamps the bottom cap lip)
     (ring_screw_angles,   2.15),   # seat / support-ring flange
 ]
+# 2026-12-07 (Matt approved): the 5 ceramic spacer rings (C5) are GONE (the factory says a 2.6 mm wall ceramic ring with
+# side-drilled holes cracks). Each M6 bolt that crosses the 3.0 air gap (01/06 OD -> 02/07 ID) carries one 304 stainless
+# spacer sleeve: bottom 5, seat 5, top 5 + 2 body hinge, lower lid 5 + 2 lid hinge, upper lid 5 = 29 per oven.
+sleeve_od, sleeve_id, sleeve_len = 10.0, 6.4, 3.0       # length 3.0 +0/-0.1, ID 6.3-6.6, OD +/-0.2
+sleeves_per_oven = 29
 
 # ── Heater groove on the INNER housing (helical channel) ───────────
 groove_start_height = 66.5

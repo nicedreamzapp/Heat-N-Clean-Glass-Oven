@@ -112,7 +112,6 @@ R02I, R02O = 76.05 - DO, 77.25 - DO       # 02 / 07 outer perforated tube (1.2)
 R02M = (R02I + R02O) / 2
 RCAP = 78.75 - DO                         # 04 / 08 cap OD (skirt outside the outer tube: 1.5 past it, always)
 R05 = 78.75 - DC                          # 05 top cap line (plate edge = R05 - 0.1): 1.5 past the tube in R2, 0.5 since 2026-11-12
-R_SP_I, R_SP_O = 72.05 - D, 76.05 - DO    # ceramic spacer rings fill the air gap (0.4 off the inner tube, viewer only, we supply them)
 
 def solid(x): return x if not isinstance(x, ShapeList) else Compound(children=list(x))
 def ring(ri, ro, z0, z1):
@@ -438,6 +437,10 @@ for name, shape in parts.items():
     export_step(shape, os.path.join(OUT, "STEP", name + ".step"))
     export_stl(shape, os.path.join(OUT, "STL", name + ".stl"))
     print("wrote", name, round(shape.volume, 1))
+if NEW:   # 2026-12-07: ONE 304 stainless spacer sleeve, Ø10 / Ø6.4 x 3.0, at the origin, axis Z (29 per oven, see below)
+    _sl = Cylinder(HP.sleeve_od / 2, HP.sleeve_len, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(HP.sleeve_id / 2, HP.sleeve_len, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    export_step(solid(_sl), os.path.join(OUT, "STEP", "15_Spacer_Sleeve.step")); export_stl(solid(_sl), os.path.join(OUT, "STL", "15_Spacer_Sleeve.stl"))
+    print("wrote 15_Spacer_Sleeve", round(solid(_sl).volume, 1))
 if not REAL: sys.exit(0)
 
 # ── the viewers show exactly these parts ─────────────────────────────────────────────────────────────────────────
@@ -535,18 +538,25 @@ for i_, ang in enumerate(BOLT):
     nm = "n%d_%s" % (i_, ("%.1f" % ang).rstrip("0").rstrip(".")); NB.add_geometry(m_, node_name=nm, geom_name=nm)
 NB.export(os.path.join(ROOT, "viewer-full", "nuts_bot.glb"))
 # (no bottom insulation pad: the insulation is ceramic fabric packed by hand at 3 build steps, see viewer-packing.js)
-# ceramic spacer rings between the tubes (we supply them; not in the machining package): rebuilt at the new size,
-# 6 Ø6.6 bolt holes on their bolt ring. 2026-11-10 (Matt): all five rings 10 mm, centred on their bolts (body rings were 14)
-SPACERS = {"viewer-full/spacer_bot": (-29.0, -19.0, -24.0),   # 2026-12-03 (Matt "Yes, go"): ONE ring for all 5 spots, 10 mm, 9 holes; the bottom ring hangs on its 5 bolts 2.7 above the 04 floor (moving the bolt line down would put the loose nuts into the floor). Was:   # 2026-11-28 (Matt 10:28 AM "Yes, 12.7 mm"): bottom ring 12.7 tall from the 04 floor so its holes sit on the -24 line (10 mm at -29 rested on the floor 2.7 low)
-           "viewer-full/spacer_seat": (-2.85, 7.15, 2.15),
-           "viewer-full/spacer_top": (54.0 + U, 64.0 + U, 59.0 + U), "viewer-lid-full/spacer_low": (95.2 + U, 105.2 + U, 100.2 + U),
-           "viewer-lid-full/spacer_high": (115.2 + U, 125.2 + U, 120.2 + U)}   # R2: top + lid rings up U
-_tmp = os.path.join(OUT, "_spacer.stl")
-for key, (z0, z1, zb) in SPACERS.items():
-    extra = HB + HL   # 2026-12-03: one ring, all 9 holes (5 bolts + 2 body hinge + 2 lid hinge) in every spot
-    sp = cut_all(ring(R_SP_I, R_SP_O, z0, z1), [rhole(a, (R_SP_I + R_SP_O) / 2, zb, length=6) for a in BOLT + extra])
-    export_stl(solid(sp), _tmp); trimesh.load(_tmp).export(os.path.join(ROOT, key + ".glb"))
-os.remove(_tmp)
+# 2026-12-07 (Matt approved): NO ceramic spacer rings any more (C5 removed: a 2.6 mm ceramic wall with side-drilled holes
+# cracks). One 304 stainless spacer sleeve (Ø10 / Ø6.4 x 3.0, hnc_params.sleeve_*) on every M6 bolt that crosses the 3.0
+# air gap, from the 01/06 OD (R01O) to the 02/07 ID (R02I): 29 per oven. The STEP/STL in the package is ONE sleeve at
+# the origin (axis Z); the viewer meshes put one at each bolt (axis radial), grouped per bolt row.
+SLEEVES = {"viewer-full/sleeve_bot": (BOLT, -24.0), "viewer-full/sleeve_seat": (BOLT, 2.15), "viewer-full/sleeve_top": (BOLT + HB, ZB_TOP),
+           "viewer-lid-full/sleeve_low": (BOLT + HL, ZLL), "viewer-lid-full/sleeve_high": (BOLT, ZUL)}
+assert abs((R02I - R01O) - HP.sleeve_len) < 1e-6, ("air gap is not the sleeve length", R02I - R01O)
+def _sleeve_mesh(a, z):
+    m = trimesh.creation.annulus(r_min=HP.sleeve_id / 2, r_max=HP.sleeve_od / 2, height=HP.sleeve_len, sections=48)
+    m.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, [0, 1, 0]))      # axis -> X (radial)
+    m.apply_translation([(R01O + R02I) / 2, 0, z]); m.apply_transform(trimesh.transformations.rotation_matrix(math.radians(a), [0, 0, 1])); return m
+for key, (angs, zz) in SLEEVES.items():
+    trimesh.util.concatenate([_sleeve_mesh(a, zz) for a in angs]).export(os.path.join(ROOT, key + ".glb"))
+trimesh.creation.annulus(r_min=HP.sleeve_id / 2, r_max=HP.sleeve_od / 2, height=HP.sleeve_len, sections=48).export(os.path.join(ROOT, "viewer-full", "sleeve_one.glb"))   # one sleeve, parts sheet card
+for old in ("spacer_bot", "spacer_seat", "spacer_top", "spacer_one"):
+    for d_ in ("viewer-full", "viewer-lid-full"):
+        if os.path.exists(os.path.join(ROOT, d_, old + ".glb")): os.remove(os.path.join(ROOT, d_, old + ".glb"))
+for old in ("spacer_low", "spacer_high"):
+    if os.path.exists(os.path.join(ROOT, "viewer-lid-full", old + ".glb")): os.remove(os.path.join(ROOT, "viewer-lid-full", old + ".glb"))
 # Ceramics in the viewers. R2 (2026-11-08): drawn at the REAL measured size. Base plate = the C2 print profile at its real
 # 4.9 thickness (rebuilt here), on the seat; core 90.4 tall on it, top at seat + 95.3 = the cap top; its 4 slot bottoms
 # stay level with the 05 groove bottoms (both up U). Lid disk: same shape, up U. All placed by absolute height (idempotent).

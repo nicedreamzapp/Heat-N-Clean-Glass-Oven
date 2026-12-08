@@ -75,7 +75,7 @@ Two strands share the current, so the lead runs far cooler than the coil.
    pointing down out of the oven. Each lead bends from its 03 hole down to its 04 insulator in the 25 mm
    chamber, and the MG wire runs down through the insulator. The lips are 4.7 mm apart, 4.6 mm from the
    loose bottom nuts and 4.5 mm from the leg screw heads; a clash check against 01, 02, 03, 04, the tray,
-   feet, leg screws, spacers and every bolt is clean. Matt measured the insulator at about 22 mm total (lip 3 + body 19), so about 17.8 mm hangs
+   feet, leg screws, sleeves and every bolt is clean. Matt measured the insulator at about 22 mm total (lip 3 + body 19), so about 17.8 mm hangs
    below 04; the 1.5 in (38.1 mm) feet leave about 20 mm above the tray for the wires to turn sideways.
    A **third** identical Skutt insulator sits in a third Ø12 hole in 04 at r 40, 314.6 deg, for the
    K-type thermocouple (6.9 mm to the nearest loose nut, 26.9 mm to a leg screw head, 50.8 mm to the lead

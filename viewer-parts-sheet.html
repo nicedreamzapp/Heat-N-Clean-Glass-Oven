@@ -14,14 +14,14 @@ html,body{width:1650px;height:1700px;background:#fff;font-family:-apple-system,"
 .box{position:absolute;border:1.5px solid #d8d8de;border-radius:10px}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="head"><h1>Heat &amp; Clean Glass Oven: every part · 所有零件</h1><span>2026-12-03 · total = 100 ovens · orange = weld nuts, welded in the part · not to scale</span></div>
+<div id="head"><h1>Heat &amp; Clean Glass Oven: every part · 所有零件</h1><span>2026-12-07 · total = 100 ovens · orange = weld nuts, welded in the part · not to scale</span></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // One still sheet (US letter, landscape) laying out every part in 3 rows. Each part gets its own
 // viewport so small parts are as readable as big ones. Meshes are the approved ones from CURRENT.md.
-const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
+const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,slv:0xb8bec6,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
 const ROWS=[
  {name:'BASE METAL (STEP folder in the zip) · 底座金属件（压缩包 STEP 文件夹）', color:'#2f6fd6', parts:[
   {src:'viewer-full/04',q:1,col:'cap',n:'04',en:'Bottom Cap',zh:'底盖'},
@@ -41,8 +41,8 @@ const ROWS=[
   {src:'viewer-lid-full/h2',q:1,col:'hin',n:'H2',en:'Hinge Lid Leaf',zh:'合页盖子页'},
   {src:'viewer-lid-full/h3',q:1,col:'bolt',n:'H3',en:'Hinge Pin Ø6',zh:'合页销 Ø6'},
  ]},
- {name:'CERAMIC TO QUOTE: ONE SPACER RING + FEET · 陶瓷件报价：同一种垫环 + 陶瓷脚', color:'#8a7a55', parts:[
-  {src:'viewer-full/spacer_one',q:5,col:'cer',n:'C5',en:'Ceramic spacer ring, ONE type for all 5 spots, 10 mm, 9 holes (new drawing)',zh:'陶瓷垫环，5 个位置都用同一种，10mm，9 个孔（新图纸）'},
+ {name:'TO QUOTE: SPACER SLEEVE (304 steel, STEP 15) + CERAMIC FEET · 报价：不锈钢隔套（STEP 15）+ 陶瓷脚', color:'#8a7a55', parts:[
+  {src:'viewer-full/sleeve_one',q:29,col:'slv',n:'15',en:'Spacer Sleeve, 304 stainless, Ø10 / Ø6.4 × 3.0 (one on every bolt in the 3 mm gap)',zh:'不锈钢隔套 304，Ø10 / Ø6.4 × 3.0（3 mm 间隙里每颗螺栓一个）'},
   {src:'viewer-full/feet',q:3,col:'cer',n:'C6',en:'Ceramic Foot',zh:'陶瓷脚'},
  ]},
  {name:'ALREADY MADE, IN STOCK WITH YOU + BOLTS · 已做好，在你那里的库存 + 螺栓', color:'#6b6f76', parts:[

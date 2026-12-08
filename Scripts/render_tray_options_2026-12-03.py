@@ -99,15 +99,15 @@ CERAMIC_LID = ceramic_lid("alumina_lid_disk")
 B = lambda f: os.path.join(ROOT, "viewer-full", f + ".glb")
 L = lambda f: os.path.join(ROOT, "viewer-lid-full", f + ".glb")
 BASE_PARTS = [  # (file, material)
-    ("feet", CERAMIC), ("legscrews", DARK), ("04", STEEL), ("spacer_bot", CERAMIC), ("bolts_bot", DARK),
-    ("03", STEEL_I), ("basedisk", CERAMIC), ("spacer_seat", CERAMIC), ("bolts_seat", DARK),
-    ("01", STEEL_I), ("core", CERAMIC), ("spacer_top", CERAMIC), ("bolts_top", DARK),
+    ("feet", CERAMIC), ("legscrews", DARK), ("04", STEEL), ("sleeve_bot", STEEL), ("bolts_bot", DARK),
+    ("03", STEEL_I), ("basedisk", CERAMIC), ("sleeve_seat", STEEL), ("bolts_seat", DARK),
+    ("01", STEEL_I), ("core", CERAMIC), ("sleeve_top", STEEL), ("bolts_top", DARK),
     ("02", STEEL), ("cap", STEEL),
     ("nuts_bot", DARK), ("h1", STEEL), ("bolts_hinge", DARK),
 ] + ([("tray", STEEL)] if TRAY else [])
 LID_PARTS = [
-    ("09", STEEL), ("liddisk", CERAMIC_LID), ("06", STEEL_I), ("spacer_low", CERAMIC), ("bolts_low", DARK),
-    ("07", STEEL), ("spacer_high", CERAMIC), ("08", STEEL), ("bolts_high", DARK), ("10", STEEL),
+    ("09", STEEL), ("liddisk", CERAMIC_LID), ("06", STEEL_I), ("sleeve_low", STEEL), ("bolts_low", DARK),
+    ("07", STEEL), ("sleeve_high", STEEL), ("08", STEEL), ("bolts_high", DARK), ("10", STEEL),
     ("h2", STEEL), ("bolts_hinge_lid", DARK), ("h3", STEEL),
 ]
 
