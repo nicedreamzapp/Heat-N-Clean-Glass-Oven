@@ -3,7 +3,7 @@
 Geometry: viewer-full/ (base) and viewer-lid-full/ (lid) GLBs, which build_current_package.py
 writes from FAB_PACKAGE_2026-11-28. They are already in assembly position (z-up, mm), so nothing
 is moved except the lid, which swings on the hinge H3 pin (axis tangent at 292.5 deg, pivot r 73.55,
-z 94.86, the same numbers as viewer-oven.html). Weld nuts (mesh 'weldnuts' inside each part's glb) get the fastener steel.
+z 94.86, the same numbers as viewer-oven.html). Weld nuts (mesh 'weldnuts' inside each part's glb) get the fastener steel; spacer sleeves (mesh 'sleeves' inside 01 / 06) get light steel.
 
 Run (headless, M5):
   /Applications/Blender.app/Contents/MacOS/Blender -b -P Scripts/render_product_2026-11-29.py -- out.png
@@ -91,15 +91,15 @@ CERAMIC_LID = ceramic_lid("alumina_lid_disk")
 B = lambda f: os.path.join(ROOT, "viewer-full", f + ".glb")
 L = lambda f: os.path.join(ROOT, "viewer-lid-full", f + ".glb")
 BASE_PARTS = [  # (file, material)
-    ("feet", CERAMIC), ("legscrews", DARK), ("04", STEEL), ("sleeve_bot", STEEL), ("bolts_bot", DARK),
-    ("03", STEEL_I), ("basedisk", CERAMIC), ("sleeve_seat", STEEL), ("bolts_seat", DARK),
-    ("01", STEEL_I), ("core", CERAMIC), ("sleeve_top", STEEL), ("bolts_top", DARK),
+    ("feet", CERAMIC), ("legscrews", DARK), ("04", STEEL), ("bolts_bot", DARK),
+    ("03", STEEL_I), ("basedisk", CERAMIC), ("bolts_seat", DARK),
+    ("01", STEEL_I), ("core", CERAMIC), ("bolts_top", DARK),
     ("02", STEEL), ("cap", STEEL),
     ("nuts_bot", DARK), ("h1", STEEL), ("bolts_hinge", DARK),
 ] + ([("tray", STEEL_I)] if TRAY else [])
 LID_PARTS = [
-    ("09", STEEL), ("liddisk", CERAMIC_LID), ("06", STEEL_I), ("sleeve_low", STEEL), ("bolts_low", DARK),
-    ("07", STEEL), ("sleeve_high", STEEL), ("08", STEEL), ("bolts_high", DARK), ("10", STEEL),
+    ("09", STEEL), ("liddisk", CERAMIC_LID), ("06", STEEL_I), ("bolts_low", DARK),
+    ("07", STEEL), ("08", STEEL), ("bolts_high", DARK), ("10", STEEL),
     ("h2", STEEL), ("bolts_hinge_lid", DARK), ("h3", STEEL),
 ]
 
@@ -141,6 +141,8 @@ def import_part(path, mat, par):
             o["part"] = os.path.basename(path)
             if o.name.startswith("weldnuts") or o.data.name.startswith("weldnuts"):
                 o.data.materials.clear(); o.data.materials.append(DARK)   # 2026-11-28 weld nuts, welded inside their part
+            if o.name.startswith("sleeves") or o.data.name.startswith("sleeves"):
+                o.data.materials.clear(); o.data.materials.append(STEEL)   # 2026-12-07 spacer sleeves, spot-welded outside 01 / 06
 
 for f, m in BASE_PARTS: import_part(B(f), m, zb)
 for f, m in LID_PARTS:  import_part(L(f), m, zl)

@@ -57,8 +57,8 @@ scene.add(new THREE.HemisphereLight(0xddeeff,0x888888,0.5));
 const clip=new THREE.Plane(new THREE.Vector3(0,1,0),0); let cutOn=false;
 const loader=new GLTFLoader();
 const load=p=>new Promise((res,rej)=>loader.load(p,g=>res(g.scene),undefined,rej));
-function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
-  ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:color,emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:(!wn&&(color===COL.cer||color===COL.disk))?0.05:0.45,roughness:(!wn&&(color===COL.cer||color===COL.disk))?0.8:0.45,clippingPlanes:[]}); } }); }
+function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'), sl=ch.name.startsWith('sleeves'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
+  ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:(sl?COL.slv:color),emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:(!wn&&!sl&&(color===COL.cer||color===COL.disk))?0.05:0.45,roughness:(!wn&&!sl&&(color===COL.cer||color===COL.disk))?0.8:0.45,clippingPlanes:[]}); } }); }
 function makeLabel(text){ const c=document.createElement('canvas'); let x=c.getContext('2d'); x.font='bold 28px -apple-system, sans-serif';
   const w=Math.ceil(x.measureText(text).width)+30, h=48; c.width=w; c.height=h; x=c.getContext('2d');
   x.fillStyle='rgba(255,255,255,0.94)'; x.beginPath(); x.roundRect(0,0,w,h,11); x.fill();

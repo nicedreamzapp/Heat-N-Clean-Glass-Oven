@@ -14,7 +14,7 @@ body{background:#e8e8ec;font-family:-apple-system,sans-serif;color:#16181d}
 <div id="wrap">
 <div id="loading">Loading…</div>
 <div id="ctl"><b>COMPLETE OVEN — lid open</b><button id="lidb">Close lid</button><button id="btn">Assemble</button><input id="sl" type="range" min="0" max="1" step="0.01" value="1"><span id="mode">separated</span><button id="cut">Cut in half</button><button id="lbtn">Hide labels</button><button id="fbtn">Fit</button></div>
-<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#b8bec6"></i>spacer sleeves</span><span><i style="background:#ff7a00"></i>weld nuts (welded in their part)</span></div>
+<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring / lid holder</span><span><i style="background:#fff;border:1px solid #bbb"></i>ceramic disks</span><span><i style="background:#9b59b6"></i>top cap / lid top</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#b8bec6"></i>steel spacer sleeves (welded on 01 / 06)</span><span><i style="background:#ff7a00"></i>weld nuts (welded in their part)</span></div>
 <canvas id="c"></canvas>
 </div>
 <script type="importmap">
@@ -35,27 +35,22 @@ const PARTS=[ // base bottom to top, then the lid (lid parts ride on the hinge)
   {f:'feet',label:'Ceramic Feet (3)',col:'cer'},
   {f:'legscrews',label:'Leg Screws',col:'bolt',side:'feet'},
   {f:'04',label:'04 Bottom Cap',col:'cap'},
-  {f:'sleeve_bot',label:'Bottom Spacer Sleeves ×5 (steel)',col:'slv'},
-  {f:'bolts_bot',label:'Bottom Bolts ×5',col:'bolt',side:'sleeve_bot',radial:true},
+  {f:'bolts_bot',label:'Bottom Bolts ×5',col:'bolt',side:'01',radial:true},
   {f:'03',label:'03 Support Ring (5 weld nuts)',col:'sup'},
   {f:'basedisk',label:'Ceramic Base Disk',col:'disk'},
-  {f:'sleeve_seat',label:'Seat Spacer Sleeves ×5 (steel)',col:'slv'},
-  {f:'bolts_seat',label:'Seat Bolts ×5',col:'bolt',side:'sleeve_seat',radial:true},
-  {f:'01',label:'01 Inner Wall Tube (7 weld nuts)',col:'in'},
+  {f:'bolts_seat',label:'Seat Bolts ×5',col:'bolt',side:'01',radial:true},
+  {f:'01',label:'01 Inner Wall Tube (7 weld nuts, 17 welded sleeves)',col:'in'},
   {f:'core',label:'Ceramic Heater Core',col:'cer'},
-  {f:'sleeve_top',label:'Top Spacer Sleeves ×7 (steel)',col:'slv'},
-  {f:'bolts_top',label:'Top Bolts ×5 (hold the top cap)',col:'bolt',side:'sleeve_top',radial:true},
+  {f:'bolts_top',label:'Top Bolts ×5 (hold the top cap)',col:'bolt',side:'01',radial:true},
   {f:'02',label:'02 Outer Perforated Tube',col:'out'},
   {f:'cap',label:'05 One-Piece Top Cap',col:'top'},
   {f:'liddisk',label:'Ceramic Lid Disk (glued in)',col:'disk',lid:true},
   {f:'09',label:'09 Lid Ceramic Holder (7 weld nuts, 48 vents)',col:'sup',lid:true},
-  {f:'06',label:'06 Lid Inner Tube (5 weld nuts)',col:'in',lid:true},
-  {f:'sleeve_low',label:'Lower Lid Spacer Sleeves ×7 (steel)',col:'slv',lid:true},
-  {f:'bolts_low',label:'Lower Lid Bolts ×5',col:'bolt',lid:true,side:'sleeve_low',radial:true},
+  {f:'06',label:'06 Lid Inner Tube (5 weld nuts, 12 welded sleeves)',col:'in',lid:true},
+  {f:'bolts_low',label:'Lower Lid Bolts ×5',col:'bolt',lid:true,side:'06',radial:true},
   {f:'07',label:'07 Lid Outer Perforated Tube',col:'out',lid:true},
-  {f:'sleeve_high',label:'Upper Lid Spacer Sleeves ×5 (steel)',col:'slv',lid:true},
   {f:'08',label:'08 Lid Top Disk',col:'top',lid:true},
-  {f:'bolts_high',label:'Upper Lid Bolts ×5 (hold the top disk)',col:'bolt',lid:true,side:'sleeve_high',radial:true},
+  {f:'bolts_high',label:'Upper Lid Bolts ×5 (hold the top disk)',col:'bolt',lid:true,side:'06',radial:true},
   {f:'10',label:'10 Lid Handle',col:'bolt',lid:true},
   {f:'h1',label:'H1 Hinge Body Leaf (292.5°)',col:'hin',side:'cap'},
   {f:'bolts_hinge',label:'Hinge Body Bolts ×2',col:'bolt',side:'cap',radial:true},
@@ -85,8 +80,8 @@ scene.add(new THREE.HemisphereLight(0xddeeff,0x888888,0.5));
 const clip=new THREE.Plane(new THREE.Vector3(-Math.sin(292.5*Math.PI/180),Math.cos(292.5*Math.PI/180),0),0); let cutOn=false;
 const loader=new GLTFLoader();
 const load=p=>new Promise((res,rej)=>loader.load(p,g=>res(g.scene),undefined,rej));
-function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
-  ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:color,emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:(!wn&&(color===COL.cer||color===COL.disk))?0.05:0.45,roughness:(!wn&&(color===COL.cer||color===COL.disk))?0.8:0.45,clippingPlanes:[]}); } }); }
+function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'), sl=ch.name.startsWith('sleeves'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
+  ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:(sl?COL.slv:color),emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:(!wn&&!sl&&(color===COL.cer||color===COL.disk))?0.05:0.45,roughness:(!wn&&!sl&&(color===COL.cer||color===COL.disk))?0.8:0.45,clippingPlanes:[]}); } }); }
 function makeLabel(text){ const c=document.createElement('canvas'); let x=c.getContext('2d'); x.font='bold 28px -apple-system, sans-serif';
   const w=Math.ceil(x.measureText(text).width)+30, h=48; c.width=w; c.height=h; x=c.getContext('2d');
   x.fillStyle='rgba(255,255,255,0.94)'; x.beginPath(); x.roundRect(0,0,w,h,11); x.fill();

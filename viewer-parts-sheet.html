@@ -26,14 +26,14 @@ const ROWS=[
  {name:'BASE METAL (STEP folder in the zip) · 底座金属件（压缩包 STEP 文件夹）', color:'#2f6fd6', parts:[
   {src:'viewer-full/04',q:1,col:'cap',n:'04',en:'Bottom Cap',zh:'底盖'},
   {src:'viewer-full/03',q:1,col:'sup',n:'03',en:'Support Ring (5 weld nuts)',zh:'支撑环（5颗焊接螺母）'},
-  {src:'viewer-full/01',q:1,col:'in',n:'01',en:'Inner Tube (7 weld nuts)',zh:'内壁管（7颗焊接螺母）'},
+  {src:'viewer-full/01',q:1,col:'in',n:'01',en:'Inner Tube (7 weld nuts + 17 welded sleeves)',zh:'内壁管（7颗焊接螺母 + 17个焊好的隔套）'},
   {src:'viewer-full/02',q:1,col:'out',n:'02',en:'Outer Perforated Tube',zh:'外层带孔管'},
   {src:'viewer-full/cap',q:1,col:'top',n:'05',en:'Top Cap (tabs + hinge pad)',zh:'一体顶盖（折边片+合页垫片）'},
   {src:'viewer-full/tray',q:1,col:'out',n:'14',en:'Tray 0.8 mm 430, black trim',zh:'托盘 0.8mm 430，黑色包边'},
  ]},
  {name:'LID METAL (STEP folder in the zip) · 盖子金属件（压缩包 STEP 文件夹）', color:'#9b59b6', parts:[
   {src:'viewer-lid-full/09',q:1,col:'sup',n:'09',en:'Lid Holder (7 weld nuts)',zh:'盖子陶瓷托架（7颗焊接螺母）'},
-  {src:'viewer-lid-full/06',q:1,col:'in',n:'06',en:'Lid Inner Tube (5 weld nuts)',zh:'盖子内管（5颗焊接螺母）'},
+  {src:'viewer-lid-full/06',q:1,col:'in',n:'06',en:'Lid Inner Tube (5 weld nuts + 12 welded sleeves)',zh:'盖子内管（5颗焊接螺母 + 12个焊好的隔套）'},
   {src:'viewer-lid-full/07',q:1,col:'out',n:'07',en:'Lid Outer Perforated Tube',zh:'盖子外层带孔管'},
   {src:'viewer-lid-full/08',q:1,col:'top',n:'08',en:'Lid Top Disk, underside',zh:'盖子顶盘底面',under:true},
   {src:'viewer-lid-full/10',q:1,col:'bolt',n:'10',en:'Lid Handle (M4 tapped posts)',zh:'提手（M4螺纹孔）'},
@@ -41,8 +41,8 @@ const ROWS=[
   {src:'viewer-lid-full/h2',q:1,col:'hin',n:'H2',en:'Hinge Lid Leaf',zh:'合页盖子页'},
   {src:'viewer-lid-full/h3',q:1,col:'bolt',n:'H3',en:'Hinge Pin Ø6',zh:'合页销 Ø6'},
  ]},
- {name:'TO QUOTE: SPACER SLEEVE (304 steel, STEP 15) + CERAMIC FEET · 报价：不锈钢隔套（STEP 15）+ 陶瓷脚', color:'#8a7a55', parts:[
-  {src:'viewer-full/sleeve_one',q:29,col:'slv',n:'15',en:'Spacer Sleeve, 304 stainless, Ø10 / Ø6.4 × 3.0 (one on every bolt in the 3 mm gap)',zh:'不锈钢隔套 304，Ø10 / Ø6.4 × 3.0（3 mm 间隙里每颗螺栓一个）'},
+ {name:'TO QUOTE: SPACER SLEEVE (304 steel, STEP 15, welded on 01 / 06) + CERAMIC FEET · 报价：不锈钢隔套（STEP 15，焊在 01 / 06 上）+ 陶瓷脚', color:'#8a7a55', parts:[
+  {src:'viewer-full/sleeve_one',q:29,col:'slv',n:'15',en:'Spacer Sleeve, 304 stainless, Ø10 / Ø6.4 × 2.5, supplied spot-welded on 01 (17) / 06 (12)',zh:'不锈钢隔套 304，Ø10 / Ø6.4 × 2.5，焊在 01（17 个）/ 06（12 个）上交货'},
   {src:'viewer-full/feet',q:3,col:'cer',n:'C6',en:'Ceramic Foot',zh:'陶瓷脚'},
  ]},
  {name:'ALREADY MADE, IN STOCK WITH YOU + BOLTS · 已做好，在你那里的库存 + 螺栓', color:'#6b6f76', parts:[
@@ -60,7 +60,7 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1
 THREE.Object3D.DEFAULT_UP.set(0,0,1);
 const loader=new GLTFLoader(); const load=p=>new Promise((res,rej)=>loader.load(p,g=>res(g.scene),undefined,rej));
 function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'), tr=ch.name.startsWith('trim'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
-  const cer=!wn&&(color===COL.cer||color===COL.disk); ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:tr?0x161616:color,emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:tr?0:cer?0.05:0.45,roughness:tr?0.85:cer?0.8:0.45}); } }); }   // tray.glb "trim" = black silicone trim + grommet
+  const cer=!wn&&(color===COL.cer||color===COL.disk); ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:tr?0x161616:ch.name.startsWith('sleeves')?COL.slv:color,emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:tr?0:cer?0.05:0.45,roughness:tr?0.85:cer?0.8:0.45}); } }); }   // tray.glb "trim" = black silicone trim + grommet
 const cells=[];
 for(const [ri,row] of ROWS.entries()){
   const y0=TOP+ri*ROWH, n=row.parts.length, cw=(W-LEFT-RIGHT)/n;

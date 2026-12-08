@@ -15,7 +15,7 @@ body{background:#e8e8ec;font-family:-apple-system,sans-serif;color:#16181d}
 <div id="loading">Loading…</div>
 <div id="ctl"><b>HOW THE BASE GOES TOGETHER</b><button id="prev">◀ Back</button><button id="next">Next ▶</button><button id="play">▶ Play all</button><button id="cut">Cut in half</button></div>
 <div id="step" style="position:absolute;top:70px;left:12px;right:12px;max-width:760px;background:#fff;border-left:5px solid #d08a00;padding:12px 16px;border-radius:8px;font-size:18px;line-height:1.4;z-index:10;box-shadow:0 4px 18px rgba(0,0,0,.12)"></div>
-<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring</span><span><i style="background:#fff;border:1px solid #bbb"></i>base disk</span><span><i style="background:#9b59b6"></i>top cap</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#b8bec6"></i>spacer sleeves</span><span><i style="background:#ff7a00"></i>weld nuts (welded in their part)</span></div>
+<div id="key"><span><i style="background:#2f6fd6"></i>bottom cap</span><span><i style="background:#2fa84f"></i>support ring</span><span><i style="background:#fff;border:1px solid #bbb"></i>base disk</span><span><i style="background:#9b59b6"></i>top cap</span><span><i style="background:#a9b4c2"></i>outer tube</span><span><i style="background:#d9825a"></i>inner tube</span><span><i style="background:#efe9da;border:1px solid #bbb"></i>ceramic</span><span><i style="background:#4a4f56"></i>bolts</span><span><i style="background:#b8bec6"></i>steel spacer sleeves (welded on 01 / 06)</span><span><i style="background:#ff7a00"></i>weld nuts (welded in their part)</span></div>
 <canvas id="c"></canvas>
 </div>
 <script type="importmap">
@@ -32,10 +32,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // part's glb, so it is always shown with its part; bolts are head + shank only. Hinge H1/H2/H3 at 292.5° on its own bolts.
 // "Separated" lifts parts straight up in assembly order; bolts back straight out of their holes.
 const PARTS=[
-  {f:'04',label:'Bottom Cap',col:'cap'},{f:'01',label:'Inner Wall Tube (7 weld nuts)',col:'in'},{f:'sleeve_bot',label:'Bottom Spacer Sleeves ×5',col:'slv'},
+  {f:'04',label:'Bottom Cap',col:'cap'},{f:'01',label:'Inner Wall Tube (7 weld nuts)',col:'in'},
   {f:'02',label:'Outer Perforated Tube',col:'out'},{f:'bolts_bot',label:'Bottom Bolts',col:'bolt',radial:true},
-  {f:'03',label:'Support Ring (5 weld nuts)',col:'sup'},{f:'sleeve_seat',label:'Seat Spacer Sleeves ×5',col:'slv'},{f:'bolts_seat',label:'Seat Bolts',col:'bolt',radial:true},
-  {f:'sleeve_top',label:'Top Spacer Sleeves ×7',col:'slv'},{f:'bolts_top',label:'Top Bolts',col:'bolt',radial:true},
+  {f:'03',label:'Support Ring (5 weld nuts)',col:'sup'},{f:'bolts_seat',label:'Seat Bolts',col:'bolt',radial:true},
   {f:'basedisk',label:'Ceramic Base Disk',col:'disk'},{f:'core',label:'Ceramic Heater Core',col:'cer'},{f:'cap',label:'One-Piece Top Cap (5 bolt tabs + 4 round slot grooves, same shape as the ceramic slots)',col:'top'},
   {f:'feet',label:'Ceramic Feet',col:'cer'},{f:'legscrews',label:'Leg Screws',col:'bolt'},
   {f:'h1',label:'H1 Hinge Body Leaf (292.5°)',col:'hin'},{f:'bolts_hinge',label:'Hinge Body Bolts',col:'bolt',radial:true},
@@ -44,18 +43,15 @@ const PARTS=[
 const STEPS=[
  {add:['04'],how:'down',t:'1. Bottom Cap on the bench, rim facing up. Everything else builds up inside it.'},
  {add:['feet','legscrews'],how:'up',t:'2. Screw the 3 Ceramic Feet onto the cap now (03 has no leg holes).'},
- {add:['01','03'],how:'down',t:'3. Stand the Inner Wall Tube inside the Bottom Cap. It has 7 orange weld nuts inside (top row 5 + hinge 2); its bottom row of 5 holes is bare. The Support Ring (5 weld nuts) goes in with it: it slides UP into the tube from the open bottom, because it cannot come from the top past the top weld nuts. Stand it on a 25 mm block until the seat bolts are in. Under it is the 25 mm chamber for the heater lead butt splices.'},
- {add:['sleeve_bot'],how:'up',t:'4. Slide the 5 steel Spacer Sleeves (Ø10 × 3, 304) up into the 3 mm gap from below, one at each bottom hole.'},
- {add:['02'],how:'down',t:'5. Slide the Outer Perforated Tube down over everything, into the cap. Line up its bottom holes.'},
- {add:['bolts_bot'],how:'in',t:'6. Push the 5 Bottom Bolts in from outside: cap rim, outer tube, sleeve, inner tube. Each takes a loose M6 nut (ISO 4032, A2, no washers) inside the tube, held from above through the Support Ring\'s Ø72.5 centre hole with a fingertip or bent-nose pliers until the bolt catches.'},
- {add:['sleeve_seat'],how:'down',t:'7. Drop the 5 steel Seat Sleeves (Ø10 × 3, 304) into the 3.0 mm gap between the tubes and hold them at the seat holes. THIS IS THE FIDDLY STEP: nothing holds them up until the bolts go in.'},
- {add:['bolts_seat'],how:'in',t:'8. Push the 5 Seat Bolts through outer tube, the sleeve and inner tube into the weld nuts on the Support Ring wall.'},
- {add:['sleeve_top'],how:'down',t:'9. Drop the 7 steel Top Sleeves (Ø10 × 3, 304; 5 bolts + 2 hinge bolts) into the gap and hold them at the top holes. Same fiddly step as 7.'},
- {add:['basedisk'],how:'down',t:'10. Pack ceramic insulation fabric tight with a tool under where the base disk sits (through the Support Ring\'s Ø72.5 hole down to the cap floor, level with the seat), then set the Ceramic Base Disk onto the Support Ring, inside its small centering wall (8.65 mm inside the seat weld nuts).'},
- {add:['core'],how:'down',t:'11. Lower the Ceramic Heater Core onto the base disk (9.65 mm inside the top weld nuts). Line its 4 glass slots up with the tube slots. Push its butt splices down through the lead holes, then pack ceramic insulation fabric tight with a tool around the base disk, and all around the coil and kanthal right before the top cap.'},
- {add:['cap'],how:'down',t:'12. Drop the One-Piece Top Cap on. Its 5 tabs and the hinge pad slide down the outside of the tube; its 4 metal slot grooves drop into the glass slots and cover the insulation.'},
- {add:['bolts_top'],how:'in',t:'13. The 5 Top Bolts go in last, from outside: cap tabs, outer tube, sleeve, inner tube, into the weld nuts inside the top of the tube. They hold the top cap on AND lock the top sleeves.'},
- {add:['h1','bolts_hinge'],how:'in',t:'14. Hinge body leaf H1 at 292.5° on the cap\'s hinge pad: 2 M6 × 16 into its own 2 weld nuts in the inner tube. Done.'},
+ {add:['01','03'],how:'down',t:'3. Stand the Inner Wall Tube inside the Bottom Cap. It arrives with 7 orange weld nuts inside (top row 5 + hinge 2) and 17 steel spacer sleeves (Ø10 × 2.5, 304) welded on the outside at the factory (bottom 5, seat 5, top 5 + 2 hinge); its bottom row of 5 holes has no nuts. The Support Ring (5 weld nuts) goes in with it: it slides UP into the tube from the open bottom, because it cannot come from the top past the top weld nuts. Stand it on a 25 mm block until the seat bolts are in. Under it is the 25 mm chamber for the heater lead butt splices.'},
+ {add:['02'],how:'down',t:'4. Slide the Outer Perforated Tube down over the welded sleeves (about 0.3 mm clearance at the sleeve corners, 0.5 at the centre), into the cap. Keep it square and line its holes up with the sleeves.'},
+ {add:['bolts_bot'],how:'in',t:'5. Push the 5 Bottom Bolts in from outside: cap rim, outer tube, sleeve, inner tube. Each takes a loose M6 nut (ISO 4032, A2, no washers) inside the tube, held from above through the Support Ring\'s Ø72.5 centre hole with a fingertip or bent-nose pliers until the bolt catches.'},
+ {add:['bolts_seat'],how:'in',t:'6. Push the 5 Seat Bolts through outer tube, the sleeve and inner tube into the weld nuts on the Support Ring wall.'},
+ {add:['basedisk'],how:'down',t:'7. Pack ceramic insulation fabric tight with a tool under where the base disk sits (through the Support Ring\'s Ø72.5 hole down to the cap floor, level with the seat), then set the Ceramic Base Disk onto the Support Ring, inside its small centering wall (8.65 mm inside the seat weld nuts).'},
+ {add:['core'],how:'down',t:'8. Lower the Ceramic Heater Core onto the base disk (9.65 mm inside the top weld nuts). Line its 4 glass slots up with the tube slots. Push its butt splices down through the lead holes, then pack ceramic insulation fabric tight with a tool around the base disk, and all around the coil and kanthal right before the top cap.'},
+ {add:['cap'],how:'down',t:'9. Drop the One-Piece Top Cap on. Its 5 tabs and the hinge pad slide down the outside of the tube; its 4 metal slot grooves drop into the glass slots and cover the insulation.'},
+ {add:['bolts_top'],how:'in',t:'10. The 5 Top Bolts go in last, from outside: cap tabs, outer tube, sleeve, inner tube, into the weld nuts inside the top of the tube. They hold the top cap on AND lock the top sleeves in place.'},
+ {add:['h1','bolts_hinge'],how:'in',t:'11. Hinge body leaf H1 at 292.5° on the cap\'s hinge pad: 2 M6 × 16 into its own 2 weld nuts in the inner tube. Done.'},
 ];
 const COL={out:0xa9b4c2,in:0xd9825a,cer:0xefe9da,slv:0xb8bec6,bolt:0x2d3136,cap:0x2f6fd6,sup:0x2fa84f,disk:0xffffff,top:0x9b59b6,hin:0xc0c6cf,wn:0xff7a00};
 const GAP=40, RADIAL=70;
@@ -79,8 +75,8 @@ scene.add(new THREE.HemisphereLight(0xddeeff,0x888888,0.5));
 const clip=new THREE.Plane(new THREE.Vector3(0,1,0),0); let cutOn=false;
 const loader=new GLTFLoader();
 const load=p=>new Promise((res,rej)=>loader.load(p,g=>res(g.scene),undefined,rej));
-function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
-  ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:color,emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:(!wn&&(color===COL.cer||color===COL.disk))?0.05:0.45,roughness:(!wn&&(color===COL.cer||color===COL.disk))?0.8:0.45,clippingPlanes:[]}); } }); }
+function paint(o,color){ o.traverse(ch=>{ if(ch.isMesh){ const wn=ch.name.startsWith('weldnuts'), sl=ch.name.startsWith('sleeves'); ch.userData.em0=wn?0x7a2c00:0; ch.geometry.deleteAttribute('color'); ch.geometry.computeVertexNormals();
+  ch.material=new THREE.MeshStandardMaterial({color:wn?COL.wn:(sl?COL.slv:color),emissive:ch.userData.em0,side:THREE.DoubleSide,metalness:(!wn&&!sl&&(color===COL.cer||color===COL.disk))?0.05:0.45,roughness:(!wn&&!sl&&(color===COL.cer||color===COL.disk))?0.8:0.45,clippingPlanes:[]}); } }); }
 function makeLabel(text){ const c=document.createElement('canvas'); let x=c.getContext('2d'); x.font='bold 28px -apple-system, sans-serif';
   const w=Math.ceil(x.measureText(text).width)+30, h=48; c.width=w; c.height=h; x=c.getContext('2d');
   x.fillStyle='rgba(255,255,255,0.94)'; x.beginPath(); x.roundRect(0,0,w,h,11); x.fill();

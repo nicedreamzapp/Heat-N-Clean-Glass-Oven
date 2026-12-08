@@ -75,26 +75,18 @@ def measure(pkg):
         except Exception as e: v=str(e)[:40]
         if not (isinstance(v,float) and v<0.01): col.append((a,b,round(v,3)))
     M["part_overlaps(>0.01mm3)"]=col
-    # ceramic core and spacer rings vs parts
+    # ceramic core + base plate vs parts (2026-12-07: no ceramic spacer rings any more; the steel sleeves are part of 01 / 06)
     # ceramic core as drawn in the viewers: R2 = the real one (base plate 4.9 on the seat, core 90.4 on it); R1 = 5.06..92.2
     cz0,ch=(HP.seat_z+HP.base_disk_t_real,HP.ceramic_core_h_real) if U>0.01 else (5.06,87.14)
     core=Pos(0,0,cz0)*(Cylinder(46.25,ch,align=(Align.CENTER,Align.CENTER,Align.MIN))-Cylinder(40.75,ch,align=(Align.CENTER,Align.CENTER,Align.MIN)))
     bd=Pos(0,0,HP.seat_z)*(Cylinder(46.25,cz0-HP.seat_z,align=(Align.CENTER,Align.CENTER,Align.MIN)))
-    sp_i,sp_o=o01+0.4,i02   # spacer rings fill the air gap, 0.4 off the inner tube
-    # 2026-11-10: all five rings 10 mm, centred on their bolt lines
-    spacers={"sp_bot":(-29,-19),"sp_seat":(-2.85,7.15),"sp_top":(54+U,64+U),"sp_low":(95.2+U,105.2+U),"sp_high":(115.2+U,125.2+U)}
-    M["spacer_ring_ID/OD"]=(round(2*sp_i,2),round(2*sp_o,2))
     extra=[]
     for n,s in P.items():
         v=(s&core).volume
         if v>0.01: extra.append(("ceramic_core",n,round(v,3)))
         v=(s&bd).volume
         if v>0.01: extra.append(("ceramic_base_plate",n,round(v,3)))
-        for k,(z0,z1) in spacers.items():
-            sp=Pos(0,0,z0)*(Cylinder(sp_o,z1-z0,align=(Align.CENTER,Align.CENTER,Align.MIN))-Cylinder(sp_i,z1-z0,align=(Align.CENTER,Align.CENTER,Align.MIN)))
-            v=(s&sp).volume
-            if v>0.01: extra.append((k,n,round(v,3)))
-    M["ceramic/spacer_overlaps"]=extra
+    M["ceramic_overlaps"]=extra
     # bolt lines: a Ø6.2 rod along each bolt axis must hit NO metal (holes line up in every wall it crosses)
     # bolt angles read from 01's own M6 holes (5 x 72 from 41.5 since 2026-11-12 later; 6 x 60 from 52.4 before)
     BOLT=sorted({a for a,_,_ in radial_holes(P["01_Inner_Wall_Tube"],3.3)}); M["bolt_angles"]=BOLT

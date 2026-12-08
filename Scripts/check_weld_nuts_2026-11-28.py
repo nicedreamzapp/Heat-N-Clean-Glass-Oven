@@ -38,8 +38,9 @@ def nut(a, rf, z): return hexr(a, rf + 0.05 - 5.0, rf + 0.05, z, flats_up=abs(z 
 # 185.5 nut moves 1.6 inward and its corner reaches the 173 deg Skutt lip (0.00 mm); the nut alone is 0.42 clear.
 def loose(a): return hexr(a, R01I - 5.2, R01I, -24.0)
 # 2026-12-07: NO ceramic spacer rings; one 304 spacer sleeve (Ø10 / Ø6.4 x 3.0) on every bolt across the air gap, 29 per oven
-SPI, SPO = HP.housing_outer_r, HP.mesh_inner_r          # 61.65 -> 64.65: the sleeve's ends on 01/06 OD and 02/07 ID
-assert abs(SPO - SPI - HP.sleeve_len) < 1e-6
+# 2026-12-07 later: the sleeves are WELDED to the outside of 01 (17) and 06 (12), so they are inside those STEP files and the
+# part/part check covers them against 02/07. SP below = the same sleeves on their own, for distances and the slide-on sweeps.
+SPI = HP.housing_outer_r; SPO = SPI + HP.sleeve_len          # 61.65 -> 64.15 (02/07 bore at 64.65)
 def sleeve(a, z): return rcyl(a, SPI, SPO, z, HP.sleeve_od / 2) - rcyl(a, SPI - 1, SPO + 1, z, HP.sleeve_id / 2)
 SLEEVES = {"bottom": (B, -24.0), "seat": (B, 2.15), "top": (B + HB, ZT), "lower lid": (B + HL, ZLL), "upper lid": (B, ZUL)}
 SP = {k: Compound(children=[sleeve(a, z) for a in angs]) for k, (angs, z) in SLEEVES.items()}
@@ -54,15 +55,43 @@ names = list(P); bad = 0
 for a, b in itertools.combinations(names, 2):
     v = vol(P[a] & P[b])
     if v > 0.01: say(f"  OVERLAP {a} x {b}: {v:.2f} mm3"); bad += 1
-sl_bad = 0; sl_worst = 0.0
-for k, (angs, z) in SLEEVES.items():
-    for a in angs:
-        s1 = sleeve(a, z)
-        for n in names:
-            v = vol(s1 & P[n])
-            if v > 0.01: say(f"  OVERLAP {k} sleeve {a:.1f} x {n}: {v:.3f} mm3"); sl_bad += 1; sl_worst = max(sl_worst, v)
-say(f"1. parts closed: {bad} overlaps; {NSLEEVE} spacer sleeves (Ø{HP.sleeve_od:g} / Ø{HP.sleeve_id:g} x {HP.sleeve_len:g}) vs all parts: {sl_bad} overlaps")
+nsol = {n: len(P[n].solids()) for n in names}
+say(f"1. parts closed (01 + 06 include their {NSLEEVE} welded sleeves Ø{HP.sleeve_od:g} / Ø{HP.sleeve_id:g} x {HP.sleeve_len:g}): {bad} overlaps; "
+    f"solids per STEP: {'all 1' if set(nsol.values()) == {1} else nsol}")
+sl_bad = 0
+for k, s_ in SP.items():
+    for n in names:
+        if n[:2] in ("01", "06"): continue
+        v = vol(s_ & P[n])
+        if v > 0.01: say(f"  OVERLAP {k} sleeves x {n}: {v:.3f} mm3"); sl_bad += 1
+say(f"1b. sleeves vs every other part (incl. 02 / 07): {sl_bad} overlaps; min distance sleeves -> 02 bore "
+    f"{min(s_.distance_to(P['02_Outer_Perforated_Tube']) for k, s_ in SP.items() if k in ('bottom', 'seat', 'top')):.3f}, -> 07 bore "
+    f"{min(s_.distance_to(P['07_Lid_Outer_Perforated_Tube']) for k, s_ in SP.items() if k in ('lower lid', 'upper lid')):.3f} mm "
+    f"(corner calc {HP.mesh_inner_r - math.hypot(SPO, HP.sleeve_od / 2):.3f})")
 bad += sl_bad
+# 1c. slide-on sweeps: every part that moves along the axis past the welded sleeves during the build (order from the build
+# steps: 03 up into 01, 02 down over 01, 04 up under it, 05 down, 09 up into 06 (06 goes down over the 09 wall), 07 + 08 down).
+# A part moving DOWN to its place passes everything at or above its own material, so the sleeve footprint is swept downward
+# from the sleeve and intersected with the part in place (UP: swept upward).
+def sweep(a, z, down):
+    h = 400.0
+    return Rot(0, 0, a) * Pos((SPI - 0.2 + SPO) / 2, 0, z - h / 2 if down else z + h / 2) * Box(SPO - SPI + 0.2, HP.sleeve_od, h)
+def swept_cyl(a, z, down):   # the round sleeve footprint swept along Z = a box Ø10 wide; trimmed to the sleeve's radial band
+    return sweep(a, z, down)
+MOVES = {"03_Support_Ring": ("01", False), "02_Outer_Perforated_Tube": ("01", True), "04_Bottom_Cap": ("01", False),
+         "05_One_Piece_Top_Cap": ("01", True), "09_Lid_Ceramic_Holder": ("06", False), "07_Lid_Outer_Perforated_Tube": ("06", True),
+         "08_Lid_Top_Disk": ("06", True)}
+ON = {"01": [(a, -24.0) for a in B] + [(a, 2.15) for a in B] + [(a, ZT) for a in B + HB], "06": [(a, ZLL) for a in B + HL] + [(a, ZUL) for a in B]}
+sw_bad = 0
+for n, (tube, down) in MOVES.items():
+    zs = [z for a, z in ON[tube]]
+    zz = max(zs) + HP.sleeve_od / 2 if down else min(zs) - HP.sleeve_od / 2
+    col = Compound(children=[swept_cyl(a, (z + HP.sleeve_od / 2) if down else (z - HP.sleeve_od / 2), down) for a, z in ON[tube]])
+    v = vol(col & P[n])
+    say(f"  slide {n} {'down over' if down else 'up into'} {tube}: {v:.3f} mm3 in the sleeves' path")
+    if v > 0.01: sw_bad += 1
+say(f"1c. parts sliding past the welded sleeves: {sw_bad} hits")
+bad += sw_bad
 # 2. bolts
 bad = 0
 for k, (angs, rh, rt, z) in BOLTS.items():
@@ -111,8 +140,8 @@ say(f"  03 support ring OD r {r03:.2f} vs 01's top + hinge weld nuts (inner face
     f"UP from 01's open bottom (bottom row bare) it passes, its top (z {z03:.2f}) stops at the seat {ZT - 5.77 - z03:.2f} below the top nuts, radial clear to 01 {R01I - r03:.2f}")
 say(f"  ceramic core / base disk (r 46.25) down past 01's top nuts: radial clear {r_nut_in - 46.25:.2f}")
 say(f"  06 down over the 09 wall: 06 nuts lowest z {ZUL - 5.77:.2f} vs 09 wall top 108.86 -> never meet ({ZUL - 5.77 - 108.86:.2f} above)")
-say(f"  spacer sleeves: radial r {SPI}..{SPO} (gap {SPO - SPI:.2f} = sleeve {HP.sleeve_len:g}), bore Ø{HP.sleeve_id:g} on the Ø6 bolt: {(HP.sleeve_id - 6.0) / 2:.2f} radial clear; "
-    f"outer end corners vs the 02/07 bore at ±{HP.sleeve_od / 2:g}: {SPO - math.sqrt(SPO**2 - (HP.sleeve_od / 2)**2):.3f} mm (flat end on a curved bore)")
+say(f"  spacer sleeves (welded on 01 / 06): radial r {SPI}..{SPO} (gap {HP.air_gap:.2f}, sleeve {HP.sleeve_len:g}), bore Ø{HP.sleeve_id:g} on the Ø6 bolt: {(HP.sleeve_id - 6.0) / 2:.2f} radial clear; "
+    f"outer end corners to the 02/07 bore: {HP.mesh_inner_r - math.hypot(SPO, HP.sleeve_od / 2):.3f} mm, centre {HP.mesh_inner_r - SPO:.2f} mm")
 # 4b. the 5 LOOSE bottom nuts, reached from above through 03's centre hole (r 36.25, raised seat sheet z -1.24..-0.44)
 say("4b. loose bottom nuts (held from above through 03's Ø72.5 hole before the base disk goes in):")
 r_hole, z_hole = 36.25, -1.24
@@ -135,8 +164,8 @@ for a in B:
 # 5. lid swing on the hinge
 a = math.radians(HA); XC = 73.55; ZS = 94.86
 ax = Axis((XC * math.cos(a), XC * math.sin(a), ZS), (-math.sin(a), math.cos(a), 0))
-lid = [P[n] for n in names if n[:2] in ("06", "07", "08", "09", "10") or n.startswith("H2")] + [SP["lower lid"], SP["upper lid"]]
-body = [P[n] for n in names if n[:2] in ("01", "02", "05") or n.startswith("H1")] + [SP["top"]]
+lid = [P[n] for n in names if n[:2] in ("06", "07", "08", "09", "10") or n.startswith("H2")]   # 06 carries its welded sleeves
+body = [P[n] for n in names if n[:2] in ("01", "02", "05") or n.startswith("H1")]
 swing = []
 for ang in (15, 45, 90, 110, 135):
     worst = max(vol(L.rotate(ax, ang) & Bd) for L in lid for Bd in body)

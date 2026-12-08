@@ -1,32 +1,14 @@
 package: FAB_PACKAGE_2026-11-28
-  OVERLAP bottom sleeve 41.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP bottom sleeve 113.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP bottom sleeve 185.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP bottom sleeve 257.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP bottom sleeve 329.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP seat sleeve 41.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP seat sleeve 113.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP seat sleeve 185.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP seat sleeve 257.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP seat sleeve 329.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP top sleeve 41.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP top sleeve 113.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP top sleeve 185.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP top sleeve 257.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP top sleeve 329.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP top sleeve 286.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP top sleeve 298.5 x 02_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP lower lid sleeve 113.5 x 07_Lid_Outer_Perforated_Tube: 1.539 mm3
-  OVERLAP lower lid sleeve 257.5 x 07_Lid_Outer_Perforated_Tube: 0.033 mm3
-  OVERLAP lower lid sleeve 329.5 x 07_Lid_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP lower lid sleeve 274.1 x 07_Lid_Outer_Perforated_Tube: 1.804 mm3
-  OVERLAP lower lid sleeve 310.9 x 07_Lid_Outer_Perforated_Tube: 1.803 mm3
-  OVERLAP upper lid sleeve 41.5 x 07_Lid_Outer_Perforated_Tube: 3.004 mm3
-  OVERLAP upper lid sleeve 113.5 x 07_Lid_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP upper lid sleeve 185.5 x 07_Lid_Outer_Perforated_Tube: 2.965 mm3
-  OVERLAP upper lid sleeve 257.5 x 07_Lid_Outer_Perforated_Tube: 3.079 mm3
-  OVERLAP upper lid sleeve 329.5 x 07_Lid_Outer_Perforated_Tube: 0.785 mm3
-1. parts closed: 0 overlaps; 29 spacer sleeves (Ø10 / Ø6.4 x 3) vs all parts: 27 overlaps
+1. parts closed (01 + 06 include their 29 welded sleeves Ø10 / Ø6.4 x 2.5): 0 overlaps; solids per STEP: all 1
+1b. sleeves vs every other part (incl. 02 / 07): 0 overlaps; min distance sleeves -> 02 bore 0.305, -> 07 bore 0.305 mm (corner calc 0.305)
+  slide 03_Support_Ring up into 01: 0.000 mm3 in the sleeves' path
+  slide 02_Outer_Perforated_Tube down over 01: 0.000 mm3 in the sleeves' path
+  slide 04_Bottom_Cap up into 01: 0.000 mm3 in the sleeves' path
+  slide 05_One_Piece_Top_Cap down over 01: 0.000 mm3 in the sleeves' path
+  slide 09_Lid_Ceramic_Holder up into 06: 0.000 mm3 in the sleeves' path
+  slide 07_Lid_Outer_Perforated_Tube down over 06: 0.000 mm3 in the sleeves' path
+  slide 08_Lid_Top_Disk down over 06: 0.000 mm3 in the sleeves' path
+1c. parts sliding past the welded sleeves: 0 hits
 2. bolts (head + shank at minor dia) vs all parts: 0 clashes
 2b. full Ø6 bolt shanks vs the 29 sleeves: 0 clashes
 3. weld nut clearances (min distance, mm):
@@ -43,7 +25,7 @@ package: FAB_PACKAGE_2026-11-28
   03 support ring OD r 60.65 vs 01's top + hinge weld nuts (inner face r 55.90, z 55.9..67.4): from the top BLOCKED, 4.75 mm radial overlap; UP from 01's open bottom (bottom row bare) it passes, its top (z 8.50) stops at the seat 47.39 below the top nuts, radial clear to 01 0.20
   ceramic core / base disk (r 46.25) down past 01's top nuts: radial clear 9.65
   06 down over the 09 wall: 06 nuts lowest z 117.09 vs 09 wall top 108.86 -> never meet (8.23 above)
-  spacer sleeves: radial r 61.65..64.65 (gap 3.00 = sleeve 3), bore Ø6.4 on the Ø6 bolt: 0.20 radial clear; outer end corners vs the 02/07 bore at ±5: 0.194 mm (flat end on a curved bore)
+  spacer sleeves (welded on 01 / 06): radial r 61.65..64.15 (gap 3.00, sleeve 2.5), bore Ø6.4 on the Ø6 bolt: 0.20 radial clear; outer end corners to the 02/07 bore: 0.305 mm, centre 0.50 mm
 4b. loose bottom nuts (held from above through 03's Ø72.5 hole before the base disk goes in):
   each nut: inner face r 55.65, axis z -24.0; from 03's hole edge 19.40 mm out and 22.76 mm down = 29.9 mm straight line (same for all 5, 03 is round)
   room under 03: 04 floor (z -31.7) to 03 plate underside (z -6.3) 25.40, to the raised middle underside (z -1.24) 30.46; nut corner to floor 1.93
