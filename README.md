@@ -1,8 +1,20 @@
+<div align="center">
+
+# Watch the oven build itself in 3D
+
+## Every part, bolt, weld nut and wire going in, step by step.
+
+<a href="https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build"><img src="assets/readme/oven-builds-itself.gif" width="900" alt="The Heat and Clean oven builds itself in 3D, part by part, from the bottom cap to the finished oven on its tray. Click to open the live build animation"></a>
+
+### [▶ Open the build animation](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)
+
+**Works on a computer or a phone. Nothing to install.**
+
+</div>
+
 # Nice Dreamz Heat & Clean Glass Oven
 
 **The perfect heat, every time.** Drop in your terp slurper, banger or ball vape, and the oven heats the whole barrel evenly to your exact temperature. When you're done, crank it up and it burns the glass clean.
-
-## ▶ [Watch the oven build itself in 3D](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)
 
 [![The oven on tray 14, plugged into the single eNail controller. Click to watch the oven build itself in 3D](Renders/tray_controller_2026-12-03/hero_tray14_controller.jpg)](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-oven.html#build)
 
