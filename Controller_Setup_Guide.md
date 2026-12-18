@@ -16,7 +16,7 @@ Customer can ONLY change the target temperature. All other settings are locked.
 | SSR (40A solid state relay) | Switches Kanthal coil | ~$5 |
 | On/Off switch | Master power | ~$2 |
 | Inline fuse | Surge protection | ~$0.50 |
-| Thermal fuse (~930°F) | Failsafe on the inside face of 01 at 160°, low by the coil, in series in one heater lead (see Wiring/Heater_Leads.md) | ~$1 |
+| Safety relay / contactor (~5 A heater, 10 A contacts my read) | Backup cut-out in the controller box: coil on the REX-C100 AL1 alarm relay output, contacts in series with the SSR (replaces the thermal fuse, 12/18) | ~$10-15 |
 | Steatite terminal block, stainless hardware (Tempco EHD-108-101), not bought yet | Where the 2 MG heater wires land in the box (see [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md)) | $10-15 |
 
 **Total controller cost: ~$28-30 per unit** (before the steatite block above and the heater lead parts: beads, Skutt insulators, butt splices and MG wire, about $43 for both leads with spares, listed in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md))
@@ -138,7 +138,7 @@ No reset button. No backdoor. Locked is locked.
 
 1. **REX-C100** — Max setpoint locked at 870°F (software limit)
 2. **AL1 alarm at 900°F** — Controller kills output if temp exceeds 900°F
-3. **Thermal fuse on the inner wall 01, by the coil (~930°F)** — Permanently cuts power if controller fails
+3. **Safety relay in the controller box, opened by the AL1 alarm (900°F)** — in series with the SSR, so a stuck-on SSR is still cut. (my read) This needs the REX-C100 version with the AL1 alarm relay output; Matt checks his unit.
 
 ---
 
@@ -154,7 +154,7 @@ No reset button. No backdoor. Locked is locked.
 |------|----------|
 | Power surge | Inline fuse ($0.50) |
 | Thermocouple breaks | AL1 alarm triggers on open circuit |
-| SSR fails stuck-on | Thermal fuse melts and cuts power |
+| SSR fails stuck-on | AL1 alarm opens the safety relay |
 | Liquid ingress | Seal controller box enclosure |
 
 ---

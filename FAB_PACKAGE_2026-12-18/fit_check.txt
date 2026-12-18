@@ -63,8 +63,4 @@ package: FAB_PACKAGE_2026-12-18
   P-clip hole Ø4.5 at r 22 / 143°: hole edge to the Skutt lip 4.60 (M4 head Ø8 to the lip 2.85), to the insulator bodies below 10.10, to the leg screw heads 25.42, to the feet (Ø28 envelope) 17.42, to the loose bottom nuts 33.03, to 03 29.50
   P-clip hole Ø4.5 at r 22 / 182.5°: hole edge to the Skutt lip 4.60 (M4 head Ø8 to the lip 2.85), to the insulator bodies below 10.10, to the leg screw heads 37.64, to the feet (Ø28 envelope) 29.64, to the loose bottom nuts 29.68, to 03 29.50
   P-clip hole to P-clip hole 10.37; 04 still one solid: True
-  01 fuse hole Ø3.4 at 154° z 26: to sleeves 34.40, weld/loose nuts 32.49, bolt shanks 35.16, 03 15.81, 04 40.24, H1 117.19, glass slot bottom (z 68.52) 40.8 above
-  01 fuse hole Ø4.5 at 160° z 14: to sleeves 22.44, weld/loose nuts 20.91, bolt shanks 23.64, 03 3.30, 04 27.80, H1 117.22, glass slot bottom (z 68.52) 52.3 above
-  01 fuse hole Ø4.5 at 160° z -16: to sleeves 21.14, weld/loose nuts 19.72, bolt shanks 22.30, 03 7.47, 04 4.36, H1 130.34, glass slot bottom (z 68.52) 82.3 above
-  fuse body (Ø4.5 x 13 envelope, upright on 01's inside at 160°, z 19.5..32.5): to the ceramic core 10.00, to the beaded lead columns 7.67, to 03 11.00, to the seat weld nuts 23.09
-  thin M3 nut in the air gap to 02's bore 1.12, to the sleeves 33.10; 01 still one solid: True
+  01: no thermal fuse holes (backup cut-out is a safety relay in the controller box); 01 one solid: True

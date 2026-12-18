@@ -1,5 +1,5 @@
 """Fit + build check for FAB_PACKAGE_2026-12-18 (copy of check_weld_nuts_2026-11-28.py with the 12-18 changes: sleeves 2.0 / ID 7.0,
-03 Ø120.3, M6 x 16 ring bolts at their real seats, 05 slots, 04 P-clip holes, 01 thermal fuse holes; section 7 = the new checks).
+03 Ø120.3, M6 x 16 ring bolts at their real seats, 05 slots, 04 P-clip holes; section 7 = the new checks).
 usage: .venv-cad/bin/python Scripts/check_2026-12-18.py [FAB_PACKAGE_2026-12-18]
 Measures from the CAD: part-part overlaps (closed), bolt heads + shanks vs every part (shank drawn at the M6 minor
 radius 2.4, so any overlap = a hole or weld nut bore out of line), weld nut clearances to the ceramics, spacers, heater
@@ -235,18 +235,5 @@ for a, r in HP.pclip_holes04:
         f"to the insulator bodies below {h.distance_to(body):.2f}, to the leg screw heads {hd_.distance_to(legheads):.2f}, to the feet (Ø28 envelope) {h.distance_to(feetc):.2f}, "
         f"to the loose bottom nuts {hd_.distance_to(Compound(children=allnuts['01 bottom LOOSE'])):.2f}, to 03 {hd_.distance_to(P['03_Support_Ring']):.2f}")
 cl = list(clip.values()); say(f"  P-clip hole to P-clip hole {cl[0].distance_to(cl[1]):.2f}; 04 still one solid: {len(B04.solids()) == 1}")
-# 01 thermal fuse
-R01M = (R01I + HP.housing_outer_r) / 2
-fh = [rcyl(a, R01I - 0.1, HP.housing_outer_r + 0.1, z, d / 2) for a, z, d in HP.fuse_holes01]
-fd, fl, fz = HP.fuse_body
-fb = vcyl(HP.fuse_angle, R01I - fd / 2 - 0.1, fd / 2, fz - fl / 2, fz + fl / 2)
-m3nut = rcyl(HP.fuse_holes01[0][0], HP.housing_outer_r, HP.housing_outer_r + 1.8, HP.fuse_holes01[0][1], 3.2)      # thin M3 nut in the air gap (DIN 439, 1.8, Ø6.4 corners)
-allw = Compound(children=[n for ns in allnuts.values() for n in ns]); sl_all = Compound(children=list(SP.values()))
-shanks = Compound(children=[rcyl(a, rt, rh, z, 3.0) for k, (angs, rh, rt, z) in BOLTS.items() for a in angs])
-for (a, z, d), h in zip(HP.fuse_holes01, fh):
-    say(f"  01 fuse hole Ø{d:g} at {a:g}° z {z:g}: to sleeves {h.distance_to(sl_all):.2f}, weld/loose nuts {h.distance_to(allw):.2f}, bolt shanks {h.distance_to(shanks):.2f}, "
-        f"03 {h.distance_to(P['03_Support_Ring']):.2f}, 04 {h.distance_to(B04):.2f}, H1 {h.distance_to(P['H1_Hinge_Body_Leaf']):.2f}, glass slot bottom (z 68.52) {68.52 - (z + d / 2):.1f} above")
-say(f"  fuse body (Ø{fd:g} x {fl:g} envelope, upright on 01's inside at {HP.fuse_angle:g}°, z {fz - fl / 2:g}..{fz + fl / 2:g}): to the ceramic core {fb.distance_to(CER['ceramic core']):.2f}, "
-    f"to the beaded lead columns {fb.distance_to(beads):.2f}, to 03 {fb.distance_to(P['03_Support_Ring']):.2f}, to the seat weld nuts {fb.distance_to(Compound(children=allnuts['03 seat'])):.2f}")
-say(f"  thin M3 nut in the air gap to 02's bore {m3nut.distance_to(P['02_Outer_Perforated_Tube']):.2f}, to the sleeves {m3nut.distance_to(sl_all):.2f}; 01 still one solid: {len(P['01_Inner_Wall_Tube'].solids()) == 1}")
+say(f"  01: no thermal fuse holes (backup cut-out is a safety relay in the controller box); 01 one solid: {len(P['01_Inner_Wall_Tube'].solids()) == 1}")
 open(os.path.join(PKG, "fit_check.txt"), "w").write("\n".join(out) + "\n")

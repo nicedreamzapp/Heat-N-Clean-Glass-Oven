@@ -87,7 +87,6 @@ Two strands share the current, so the lead runs far cooler than the coil.
    once the core is down, trim the extra so it just reaches the controller box, then crimp the spare forks
    from the TC kit on underneath, red on red, blue on blue.
 5. **Strain relief:** a stainless P-clip on each MG wire just below its insulator, so the splice never carries load. Each clip is screwed under the 04 floor through its own Ø4.5 hole (r 22, at 143 and 182.5 deg, 18 mm inboard of the insulator, on the wire's way to the tray grommet) with an M4 x 8 A2 screw, head inside, nyloc nut on the clip.
-5b. **Thermal fuse (~930 F):** on the inside face of 01 at 160 deg, body upright at z 19.5-32.5 by the bottom of the coil, held by a small stainless P-clip on an M3 screw (01 hole Ø3.4 at 154 deg). Its two leads (fibreglass sleeved) go out through 01's Ø4.5 hole at z 14 into the 01-02 air gap, down the gap, and back in through the Ø4.5 hole at z -16 into the 03-04 chamber, where the fuse is put in series in one heater lead: kanthal splice -> short MG -> fuse lead, fuse lead -> MG wire out (high-temp butt splices). Fit it at the coil step, before the packing.
 5c. **Ground:** ring terminal on one leg screw, under its nut and penny washer below the tray (no extra hole).
 6. **To the controller:** in the controller box, the MG wire lands on a steatite terminal block with
    stainless hardware, then regular wire runs to the SSR.

@@ -11,7 +11,7 @@ Package: `FAB_PACKAGE_2026-11-28`. 3D build animation: [viewer-oven.html#build](
 5. 05 Top Cap: the 5 tab holes and the 2 hinge-pad holes are vertical slots, Ø6.6 wide, 2 mm longer downward, so the cap can ride up to 2 mm on a taller core (it cannot go lower: it sits on the tube tops). Glass grooves stay lined up (no turning). The hinge body leaf H1's 2 holes (and their Ø13 spot faces) are slotted the same way, so the hinge rides up with the cap.
 6. Ground: no new hole. Ring terminal (green/yellow ground wire) under the M5 nut + penny washer of one leg screw, under the tray.
 7. P-clips: 04 has 2 new Ø4.5 holes at r 22 (143 and 182.5 deg), 18 mm inboard of each heater-lead Skutt insulator, on the line the MG wire takes to the tray grommet. Stainless P-clip under the floor on an M4 x 8 A2 screw + nyloc nut (head inside, under the insulation); each clip holds its MG wire just below the insulator so the splice never carries load.
-8. Thermal fuse (~930 F, 1 per oven): on the INSIDE face of 01 at 160 deg (between the two 03 lead holes), body upright z 19.5-32.5, right by the bottom turns of the coil, 10 mm from the core, packed in with the insulation. 01 gets 3 holes: Ø3.4 at 154 deg z 26 (M3 x 6 A2 screw + thin nut in the air gap for a small stainless P-clip round the fuse body), Ø4.5 at 160 deg z 14 (both fuse leads out into the 01-02 gap, in fibreglass sleeving), Ø4.5 at 160 deg z -16 (back in, under 03, into the 03-04 chamber). There the fuse goes in series in one heater lead, between its butt splice and the MG wire (second high-temp butt splice). Fit it at step 12 with the coil, before the packing.
+8. Thermal fuse: NOT on the oven. The backup cut-out is a safety relay / contactor in the controller box (rated for the ~5 A heater), its coil driven by the REX-C100 AL1 alarm relay output, in series with the SSR, so a stuck-on SSR is still cut at the 900 F alarm. 01 has no extra holes.
 9. Leads: no slack loop anywhere; the leads are short and straight and the extra MG wire is pulled out underneath (steps 14 and 17).
 
 ## 2026-12-18 修改（Matt 逐条批准）
@@ -23,7 +23,7 @@ Package: `FAB_PACKAGE_2026-11-28`. 3D build animation: [viewer-oven.html#build](
 5. 05 顶盖：5 个耳孔和合页座 2 个孔改为竖直长孔，宽 6.6，向下加长 2 mm，顶盖可以随加热芯高度最多上浮 2 mm；玻璃槽仍然对齐（不能转动）。合页本体页 H1 的 2 个孔（和 Ø13 沉台）同样改为长孔，合页跟着顶盖一起上浮。
 6. 接地：不加孔，接地线的圆形端子压在一颗腿螺钉的螺母下面（托盘下面）。
 7. P 型线卡：04 新增 2 个 Ø4.5 孔，r 22，143 度和 182.5 度。
-8. 温度保险丝（约 930°F，每台 1 个）：装在 01 内侧 160 度，靠近加热丝底部；01 新增 3 个孔：154 度 z 26 Ø3.4（M3 螺钉固定线卡），160 度 z 14 Ø4.5（引线出到 01-02 间隙），160 度 z -16 Ø4.5（引线回到 03-04 空腔）。
+8. 温度保险丝：不装在炉子上。改为控制盒里的安全继电器 / 接触器（约 5 A），线圈由 REX-C100 的 AL1 报警继电器输出驱动，和固态继电器串联。01 不加孔。
 9. 引线不留余量弯，短而直。
 
 ## How it goes together

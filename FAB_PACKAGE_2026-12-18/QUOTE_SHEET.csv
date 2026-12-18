@@ -1,5 +1,5 @@
 Part,Name,Material,Thickness / stock,Qty per oven,Qty to quote,Notes,Your price each (USD),Tooling (one time)
-01,Inner Wall Tube,430 SS or aluminized steel (cheaper one),0.8 mm sheet,1,100,"rolled tube, 7 M6 weld nuts inside, 17 part-15 sleeves spot-welded outside, 3 small thermal-fuse holes",,
+01,Inner Wall Tube,430 SS or aluminized steel (cheaper one),0.8 mm sheet,1,100,"rolled tube, 7 M6 weld nuts inside, 17 part-15 sleeves spot-welded outside",,
 02,Outer Perforated Tube,304 SS,1.2 mm sheet,1,100,"rolled perforated tube, 4 mm holes",,
 03,Support Ring,430 SS or aluminized steel,0.8 mm sheet,1,100,"formed ring OD 120.3, 5 M6 weld nuts",,
 04,Bottom Cap,304 SS,1.2 mm sheet,1,100,"drawn/formed cap with skirt, 3 Skutt holes Ø12 + 2 P-clip holes Ø4.5",,

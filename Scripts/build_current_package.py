@@ -1,7 +1,7 @@
 """Build FAB_PACKAGE_2026-12-18 from the approved design (see CURRENT.md).
 
 2026-12-18 (Matt approved one at a time): spacer sleeves 15 length 2.0 / ID 7.0; 03 OD 121.3 -> 120.3; 05's bolt holes to 01
-(5 tabs + 2 hinge-pad holes) and H1's 2 holes (+ spot faces) are 2 mm vertical slots; 04 gets 2 Ø4.5 P-clip holes; 01 gets the thermal fuse holes; feet are
+(5 tabs + 2 hinge-pad holes) and H1's 2 holes (+ spot faces) are 2 mm vertical slots; 04 gets 2 Ø4.5 P-clip holes; feet are
 stainless commercial feet. HNC_GEN=2026-11-28 HNC_OUT=/tmp/x rebuilds FAB_PACKAGE_2026-11-28 (in the archive folder).
 
 2026-11-28 (Matt, 1:46 AM): stainless M6 projection weld nuts at every bolt, welded inside their part (01, 03, 06, 09),
@@ -72,7 +72,7 @@ import hnc_params as HP
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "cad-source")
 GEN = os.environ.get("HNC_GEN", "2026-12-18")
-D18 = GEN == "2026-12-18"   # 2026-12-18 (Matt): sleeves 2.0 / ID 7.0, 03 Ø120.3, 05 slotted, 04 P-clip holes, 01 thermal fuse holes
+D18 = GEN == "2026-12-18"   # 2026-12-18 (Matt): sleeves 2.0 / ID 7.0, 03 Ø120.3, 05 slotted, 04 P-clip holes (no thermal fuse on the oven: it moved to the controller box as a safety relay)
 NEW = GEN in ("2026-11-28", "2026-12-18")   # weld nuts at every bolt + the hinge (H1/H2/H3) at 292.5 on its own holes; "2026-11-12" rebuilds FAB_PACKAGE_2026-11-12
 if GEN == "R2":   # the 2026-11-08 R2 geometry (and with HNC_SHRINK / HNC_RAISE the older ones)
     G = dict(gap=20.6, air=4.4, lip=1.5, vent_r=1.75, wire_r=58.0, leads=(180.0, 190.0), step_r=52.0, skirt05=True,
@@ -459,10 +459,7 @@ if NEW:
         w_ = parts[k]
         for s_ in sl: w_ = w_ + s_
         parts[k] = solid(cut_all(w_, [Rot(0, 0, a) * Pos((R01I + 0.06 + R01O + 0.05) / 2, 0, z) * Rot(0, 90, 0) * Cylinder(3.3, R01O + 0.05 - R01I - 0.06) for a, z in SLV_AT[k]]))
-    if D18:   # 2026-12-18 (Matt): thermal fuse on 01's inside face, low by the coil: clip screw hole + 2 lead pass holes (hnc_params.fuse_holes01)
-        FUSE_HOLES = [rhole(a, R01M, z, rad=d / 2, length=4) for a, z, d in HP.fuse_holes01]
-        parts["01_Inner_Wall_Tube"] = solid(cut_all(parts["01_Inner_Wall_Tube"], FUSE_HOLES))
-        PLAIN["01_Inner_Wall_Tube"] = solid(cut_all(PLAIN["01_Inner_Wall_Tube"], FUSE_HOLES))
+
 
 # 2026-12-03: clear only STEP/ + STL/ (a full rmtree also wiped CERAMICS/, written by build_print_set.py, and fit_check.txt)
 for _d in ("STEP", "STL"):

@@ -1,7 +1,7 @@
 Heat & Clean Glass Oven: machining files
 14 metal parts: 01-10, 14, and the hinge H1 / H2 / H3, plus 15 Spacer Sleeve (small 304 SS turned part, 29 per oven, you weld them onto 01 and 06).
 CHANGED 2026-12-07: the C5 ceramic spacer ring is REMOVED (no ceramic rings at all). Each bolt that crosses the 3.0 mm gap between the inner tube (01 / 06) and the outer tube (02 / 07) gets one 304 SS spacer sleeve (part 15) instead, SPOT-WELDED by your shop to the OUTSIDE of 01 (17) and 06 (12), centred on each hole, hole clear, like the weld nuts. Drawing: 15_Spacer_Sleeve.png.
-CHANGED 2026-12-18: 15 sleeve length 2.0 and bore Ø7.0; 03 OD 120.3; 05 bolt holes to 01 and H1's 2 holes are 2 mm vertical slots; 04 has 2 new Ø4.5 P-clip holes; 01 has 3 new holes for the thermal fuse (Ø3.4 + 2 x Ø4.5); feet are stainless commercial feet. Pictures: 15_Spacer_Sleeve.png, 04_PClip_Holes_2026-12-18.png, 01_Thermal_Fuse_2026-12-18.png.
+CHANGED 2026-12-18: 15 sleeve length 2.0 and bore Ø7.0; 03 OD 120.3; 05 bolt holes to 01 and H1's 2 holes are 2 mm vertical slots; 04 has 2 new Ø4.5 P-clip holes; feet are stainless commercial feet. Pictures: 15_Spacer_Sleeve.png, 04_PClip_Holes_2026-12-18.png.
 Feet to quote: 3 stainless commercial feet per oven (NOT ceramic): height 38.1 ±0.3, through hole 5.5-5.8; 300 for 100 ovens. No ceramics on this order (the 100 heater cores, base disks and lid disks you already made).
 Full parts list with sizes: PARTS_LIST.md in the repo. Build steps and measured tight spots: BUILD_PLAN.md in this folder.
 
@@ -10,8 +10,7 @@ Look at the 3D first (every part, every bolt, the whole build step by step):
 
 PARTS
   01 Inner Wall Tube            0.8 mm inside steel 7 weld nuts inside (top ring 5 + hinge 2); bottom ring holes bare inside;
-                                17 spacer sleeves (15) spot-welded OUTSIDE: bottom 5, seat 5, top 5 + hinge 2;
-                                3 small holes for the thermal fuse at 154-160 deg (Ø3.4 at z 26, Ø4.5 at z 14 and z -16)
+                                17 spacer sleeves (15) spot-welded OUTSIDE: bottom 5, seat 5, top 5 + hinge 2
   02 Outer Perforated Tube      1.2 mm 304 SS
   03 Support Ring               0.8 mm inside steel 5 weld nuts inside the bolt wall (seat ring); OD 120.3
   04 Bottom Cap                 1.2 mm 304 SS       3 Skutt insulator holes Ø12 at r 40 (143 / 182.5 deg leads, 314.6 deg thermocouple);
@@ -69,7 +68,7 @@ ASSEMBLY
 加热清洁玻璃炉：加工文件
 14 个金属件：01-10、14，以及合页 H1 / H2 / H3，另加 15 不锈钢隔套（304 车削小件，每台 29 个，由贵厂焊在 01 和 06 上）。
 2026-12-07 修改：C5 陶瓷垫圈取消（不再有任何陶瓷垫圈）。每颗穿过内管（01 / 06）和外管（02 / 07）之间 3.0 mm 间隙的螺栓，改用一个 304 不锈钢隔套（零件 15），由贵厂点焊在 01（17 个）和 06（12 个）的外侧，对准孔中心，孔保持畅通，和焊接螺母一样。图纸：15_Spacer_Sleeve.png。
-2026-12-18 修改：15 隔套长度 2.0，内孔 Ø7.0；03 外径 120.3；05 到 01 的螺栓孔和 H1 的 2 个孔改为竖直长孔（加长 2 mm）；04 新增 2 个 Ø4.5 线卡孔；01 新增 3 个温度保险丝孔（Ø3.4 + 2 x Ø4.5）；脚改为不锈钢标准脚。
+2026-12-18 修改：15 隔套长度 2.0，内孔 Ø7.0；03 外径 120.3；05 到 01 的螺栓孔和 H1 的 2 个孔改为竖直长孔（加长 2 mm）；04 新增 2 个 Ø4.5 线卡孔；脚改为不锈钢标准脚。
 脚也请报价：每台 3 个不锈钢标准脚（不是陶瓷）：高 38.1 ±0.3，通孔 5.5-5.8；100 台共 300 个。本订单没有陶瓷件。
 零件尺寸见仓库里的 PARTS_LIST.md。装配步骤和实测的紧位置：本文件夹里的 BUILD_PLAN.md。
 
@@ -78,8 +77,7 @@ ASSEMBLY
 
 零件
   01 内壁管          0.8 mm 内部用钢         内侧 7 颗焊接螺母（顶圈 5 + 合页 2）；底圈孔内侧不焊螺母；
-                                             外侧点焊 17 个隔套（15）：底圈 5，座圈 5，顶圈 5 + 合页 2；
-                                             温度保险丝 3 个小孔，154-160 度（z 26 Ø3.4，z 14 和 z -16 Ø4.5）
+                                             外侧点焊 17 个隔套（15）：底圈 5，座圈 5，顶圈 5 + 合页 2
   02 外冲孔管        1.2 mm 304 不锈钢
   03 支撑环          0.8 mm 内部用钢         螺栓墙内侧 5 颗焊接螺母（座圈）；外径 120.3
   04 底盖            1.2 mm 304 不锈钢       3 个 Skutt 绝缘子孔 Ø12，r 40（143 / 182.5 度加热引线，314.6 度热电偶）；

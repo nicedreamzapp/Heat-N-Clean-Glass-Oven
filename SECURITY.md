@@ -18,6 +18,6 @@ Fixes go into the current design on `main`. The files to build from are listed i
 
 The parts where a mistake could hurt someone:
 
-- the controller settings and wiring in [Controller_Setup_Guide.md](Controller_Setup_Guide.md): the 870 F limit, the overheat alarm, the thermal fuse and the 6-hour timer on a 120V Kanthal heater
+- the controller settings and wiring in [Controller_Setup_Guide.md](Controller_Setup_Guide.md): the 870 F limit, the overheat alarm and its safety relay, and the 6-hour timer on a 120V Kanthal heater
 - the materials and sheet thickness in `FAB_PACKAGE_2026-10-16/`, which must hold up to 870 F continuous
 - the insulation gap and outer mesh that keep the outside safe to touch, set in `Scripts/hnc_params.py`

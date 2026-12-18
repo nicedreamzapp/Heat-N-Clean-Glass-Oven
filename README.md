@@ -65,7 +65,7 @@ The 90 mm tall ceramic chamber heats the whole barrel, top to bottom, all the wa
 <picture><source media="(max-width: 610px), (min-width: 768px) and (max-width: 895px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s03-r1-m.svg"><source media="(max-width: 1149px)" srcset="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s03-r1-mid.svg"><img src="https://raw.githubusercontent.com/nicedreamzapp/Heat-N-Clean-Glass-Oven/main/assets/readme/s03-r1.svg" width="100%" alt="870 F software limit. 6 hours auto-shutoff. 81.5 mm chamber ID."></picture>
 
 - **Precision PID control**, REX-C100 holds your target within a few degrees
-- **Triple safety**: software limit 870 °F, overheat alarm 900 °F, thermal fuse 930 °F
+- **Triple safety**: software limit 870 °F, overheat alarm 900 °F, and the alarm opens a safety relay in series with the SSR
 - **6-hour auto-shutoff** with a DH48S timer relay
 - **Insulated double wall**, ceramic fiber packed around the core keeps the outside cool
 - **Perforated stainless mesh** outside, **stainless feet** (38.1 mm) lift it off the tray
