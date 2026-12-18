@@ -1,7 +1,7 @@
-"""Photoreal product render of the CURRENT Heat-N-Clean oven (FAB_PACKAGE_2026-11-28, weld nuts in 01/03/06/09, 5 loose bottom nuts, real hinge H1/H2/H3).
+"""Photoreal product render of the CURRENT Heat-N-Clean oven (FAB_PACKAGE_2026-12-18, weld nuts in 01/03/06/09, 5 loose bottom nuts, real hinge H1/H2/H3).
 
 Geometry: viewer-full/ (base) and viewer-lid-full/ (lid) GLBs, which build_current_package.py
-writes from FAB_PACKAGE_2026-11-28. They are already in assembly position (z-up, mm), so nothing
+writes from FAB_PACKAGE_2026-12-18. They are already in assembly position (z-up, mm), so nothing
 is moved except the lid, which swings on the hinge H3 pin (axis tangent at 292.5 deg, pivot r 73.55,
 z 94.86, the same numbers as viewer-oven.html). Weld nuts (mesh 'weldnuts' inside each part's glb) get the fastener steel; spacer sleeves (mesh 'sleeves' inside 01 / 06) get light steel.
 

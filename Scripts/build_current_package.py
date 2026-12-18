@@ -1,4 +1,8 @@
-"""Build FAB_PACKAGE_2026-11-28 from the approved design (see CURRENT.md).
+"""Build FAB_PACKAGE_2026-12-18 from the approved design (see CURRENT.md).
+
+2026-12-18 (Matt approved one at a time): spacer sleeves 15 length 2.0 / ID 7.0; 03 OD 121.3 -> 120.3; 05's bolt holes to 01
+(5 tabs + 2 hinge-pad holes) are 2 mm vertical slots; 04 gets 2 Ø4.5 P-clip holes; 01 gets the thermal fuse holes; feet are
+stainless commercial feet. HNC_GEN=2026-11-28 HNC_OUT=/tmp/x rebuilds FAB_PACKAGE_2026-11-28 (in the archive folder).
 
 2026-11-28 (Matt, 1:46 AM): stainless M6 projection weld nuts at every bolt, welded inside their part (01, 03, 06, 09),
 and the 11/18 thick hinge (H1/H2/H3) moved from the 257.5 lid bolt to 292.5 on its own 2 holes per leaf (see the
@@ -67,8 +71,9 @@ import hnc_params as HP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "cad-source")
-GEN = os.environ.get("HNC_GEN", "2026-11-28")
-NEW = GEN == "2026-11-28"   # weld nuts at every bolt + the hinge (H1/H2/H3) at 292.5 on its own holes; "2026-11-12" rebuilds FAB_PACKAGE_2026-11-12
+GEN = os.environ.get("HNC_GEN", "2026-12-18")
+D18 = GEN == "2026-12-18"   # 2026-12-18 (Matt): sleeves 2.0 / ID 7.0, 03 Ø120.3, 05 slotted, 04 P-clip holes, 01 thermal fuse holes
+NEW = GEN in ("2026-11-28", "2026-12-18")   # weld nuts at every bolt + the hinge (H1/H2/H3) at 292.5 on its own holes; "2026-11-12" rebuilds FAB_PACKAGE_2026-11-12
 if GEN == "R2":   # the 2026-11-08 R2 geometry (and with HNC_SHRINK / HNC_RAISE the older ones)
     G = dict(gap=20.6, air=4.4, lip=1.5, vent_r=1.75, wire_r=58.0, leads=(180.0, 190.0), step_r=52.0, skirt05=True,
              bolt=[52.4 + 60 * k for k in range(6)], legs=(40, 160, 280), hinge=292.4, leg_hr=3.3, tray_drop=0.0)
@@ -85,7 +90,8 @@ U = float(os.environ.get("HNC_RAISE", HP.body_raise))   # 2.66: everything above
 UP = Pos(0, 0, U)
 TOP = 91.0 + U                            # tube tops (93.66)
 ZB_TOP = 59.0 + U                         # top bolt ring, moves with the cap tabs (61.66)
-REAL = "HNC_OUT" not in os.environ and NEW
+REAL = "HNC_OUT" not in os.environ and D18
+CAP_DZ = HP.cap_slot_dz if D18 else 0.0   # 2026-12-18 (Matt): 05's bolt holes to 01 are 2 mm vertical slots
 T = 0.8                                   # inside parts
 BOLT = G["bolt"]                          # one bolt clocking for every ring: 5 x 72 deg from 41.5 (2026-11-12 later; 6 x 60 from 52.4 before)
 LEAD_R03 = 4.0 if GEN == "R2" else HP.lead_hole_d03 / 2   # 2026-11-21: Ø10 so the Ø8 porcelain beads pass (Ø8 before)
@@ -94,7 +100,7 @@ WIRE = [(G["leads"][0], LEAD_R03), (G["leads"][1], LEAD_R03), (315.0, 3.2)]   # 
 R_WIRE = G["wire_r"]                      # inside 03's bolt wall (r 58 until 2026-11-12, then 53.5: 03's bolt wall moved to 59.85)
 # 2026-11-20: in 04 the two lead holes were Ø11.5 at r 49 (now Ø12 at r 40, 143/182.5 deg since 2026-12-01) for Skutt porcelain kiln insulators (lip on the floor, body down)
 WIRE04 = [(a, R_WIRE, r) for a, r in WIRE] if GEN == "R2" else [(a, HP.lead_hole_r04, HP.lead_hole_d / 2) if r == LEAD_R03 else (a, R_WIRE, r) for a, r in WIRE]
-if GEN == "2026-11-28":   # 2026-12-01: 04 insulator holes on their own angles/radius for lip room (see hnc_params)
+if NEW:   # 2026-12-01: 04 insulator holes on their own angles/radius for lip room (see hnc_params)
     WIRE04 = [(a4, HP.lead_hole_r04_new, HP.lead_hole_d / 2) for a4 in HP.lead_hole_angles04] + [(HP.tc_hole_04[0], HP.tc_hole_04[1], HP.lead_hole_d / 2)]   # + TC insulator (replaces the bare Ø6.4 TC hole in 04)
 # 2026-09-30 audit: leg screws at r 65.85 put the M6 head's flats right on 01's inside face (70.85) and its corners
 # 0.8 mm into the wall; moved in to r 64.0 (corners at 69.8, 1 mm clear) in 03, 04 and the tray.
@@ -122,6 +128,11 @@ def vhole(ang, r, rad, z0, z1):
     return Pos(r * math.cos(a), r * math.sin(a), z0) * Cylinder(rad, z1 - z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
 def rhole(ang, r_mid, z, rad=3.3, length=8):
     return Rot(0, 0, ang) * Pos(r_mid, 0, z) * Rot(0, 90, 0) * Cylinder(rad, length)
+def rslot(ang, r_mid, z, dz, rad=3.3, length=8):
+    """2026-12-18: radial hole stretched DOWN by dz into a vertical slot (same width); dz 0 = the plain hole"""
+    if dz <= 0: return rhole(ang, r_mid, z, rad, length)
+    return (rhole(ang, r_mid, z, rad, length) + rhole(ang, r_mid, z - dz, rad, length)
+            + Rot(0, 0, ang) * Pos(r_mid, 0, z - dz / 2) * Box(length, 2 * rad, dz))
 def src(name): return solid(import_step(os.path.join(SRC, name + ".step")))
 def cut_all(base, tools):
     return base - Compound(children=list(tools)) if tools else base
@@ -184,12 +195,13 @@ parts["02_Outer_Perforated_Tube"] = solid(t)
 # part of the plate, the bolt wall, the 6 seat bolts, the leg holes and the wire holes all stay exactly where they were
 # (raising the whole ring would put the bolt holes into 02's vent rows). One part: plate + riser + raised land + walls.
 # 2026-11-08: plate edge and bolt wall in by D with 01 (0.2 clear kept); seat, riser, centering wall, wire holes stay.
-sr = (ring(STEP_R, R01I - 0.2, -6.3, -5.5)               # outer plate: unchanged height
+G03 = HP.gap03_1218 if D18 else 0.2                       # 2026-12-18 (Matt): 03 OD 121.3 -> 120.3 (0.7 inside 01's bore)
+sr = (ring(STEP_R, R01I - G03, -6.3, -5.5)               # outer plate: unchanged height
       + ring(STEP_R - T, STEP_R, -6.3, SEAT_Z)           # riser, 0.8 wall
       + ring(36.25, STEP_R, SEAT_Z - T, SEAT_Z)          # raised middle = the ceramic seat
       + ring(46.45, 47.25, SEAT_Z, 3.0 + SEAT_UP)        # centering wall, moved up with the seat
-      + ring(R01I - 1.0, R01I - 0.2, -5.5, 8.5))         # bolt wall
-for a in BOLT: sr -= rhole(a, R01I - 0.6, 2.15, length=6)
+      + ring(R01I - G03 - T, R01I - G03, -5.5, 8.5))     # bolt wall
+for a in BOLT: sr -= rhole(a, R01I - G03 - T / 2, 2.15, length=6)
 # (2026-11-20, Matt: leg holes in 03 closed; the legs are screwed onto 04 before 03 goes on, and the leg screws stand on
 #  the 04 floor and never reach 03)
 for a, r in WIRE: sr -= vhole(a, R_WIRE, r, -8, -4)
@@ -200,6 +212,8 @@ parts["03_Support_Ring"] = solid(sr)
 bc = Pos(0, 0, -32.9) * Cylinder(RCAP, 1.2, align=(Align.CENTER, Align.CENTER, Align.MIN)) + ring(RCAP - 1.2, RCAP, -32.9, -15.7)
 bc = cut_all(bc, [rhole(a, RCAP - 0.6, -24.0) for a in BOLT] + [vhole(a, rr, r, -40, -10) for a, rr, r in WIRE04]
              + [vhole(a, LEG_R, LEG_HR, -40, -10) for a in LEGS])
+if D18:   # 2026-12-18 (Matt): Ø4.5 P-clip holes, one by each heater lead insulator (hnc_params.pclip_holes04)
+    bc = cut_all(bc, [vhole(a, r, HP.pclip_hole_d / 2, -40, -20) for a, r in HP.pclip_holes04])
 parts["04_Bottom_Cap"] = solid(bc)
 # 05 one-piece top cap, redrawn clean 2026-09-28 from the pre-June cap's layout:
 #   flat top (1.2) sitting ON the tube tops, open in the middle so the ceramic core top stays bare for the lid disk;
@@ -225,7 +239,7 @@ for r in rings[1:]: cap = cap + r
 R_TAB = RCAP - 0.7                              # tab mid-sheet = outer tube OD + 0.8 (78.05 before 2026-11-08)
 TAB_Z1 = 81.2 if G["skirt05"] else 91.0 + CAP_T   # tab top: into the skirt (R2) / up to the plate top (2026-11-12)
 for a in BOLT:
-    cap = cap + Rot(0, 0, a) * Pos(R_TAB, 0, (51.0 + TAB_Z1) / 2) * Box(CAP_T, 14.0, TAB_Z1 - 51.0) - rhole(a, R_TAB, 59.0, length=6)
+    cap = cap + Rot(0, 0, a) * Pos(R_TAB, 0, (51.0 + TAB_Z1) / 2) * Box(CAP_T, 14.0, TAB_Z1 - 51.0) - rslot(a, R_TAB, 59.0, CAP_DZ, length=6)
 R_VENT = (R01O + R02I) / 2                      # vents over the middle of the air gap (69.85 R2, 63.15 2026-11-12)
 VENT_ANGLES = [k * 6.0 for k in range(60) if min(abs((k * 6.0 - s_ + 180) % 360 - 180) for s_ in SLOTS) > 9]   # 48
 VENT_R = G["vent_r"]                            # Ø3.5 until 2026-11-12, then Ø3.0 = the 3.0 air gap
@@ -281,7 +295,7 @@ PLATE_RO = R02O - 0.05                          # 77.2 before 2026-11-08
 # is level with the underside of 09's plate (flush with the metal), only its raised centre goes into the ceramic.
 SHELF = 96.05 + CAP_T                           # 97.25
 h = (ring(38.8, wall_ri + T, SHELF, SHELF + T) + ring(wall_ri, wall_ri + T, Z0, SHELF + T)
-     + ring(wall_ri, PLATE_RO, Z0, Z0 + T) + ring(UP_RO - T, UP_RO, Z0 + T, 105.0 + CAP_T) + (ring(LIP_RO - T, LIP_RO, Z0 + T, 94.0 + CAP_T) if GEN != "2026-11-28" else Part()))   # 2026-12-04 (Matt "Yes, remove it", Alice: the vents notched it): 09 has NO thin outer rim now, the 48 vents are plain holes in the flat plate
+     + ring(wall_ri, PLATE_RO, Z0, Z0 + T) + ring(UP_RO - T, UP_RO, Z0 + T, 105.0 + CAP_T) + (ring(LIP_RO - T, LIP_RO, Z0 + T, 94.0 + CAP_T) if not NEW else Part()))   # 2026-12-04 (Matt "Yes, remove it", Alice: the vents notched it): 09 has NO thin outer rim now, the 48 vents are plain holes in the flat plate
 for a in BOLT: h -= rhole(a, UP_RO - T / 2, 99.0 + CAP_T, length=6)
 # 2026-11-08 (Matt, option C): 09's plate covered the 05 cap vents when the lid is closed. 48 Ø3.5 holes through the
 # plate at the SAME radius and angles as the 05 vents (the lid is drawn closed, in the body's frame), so air goes
@@ -373,21 +387,22 @@ if NEW:
     parts["09_Lid_Ceramic_Holder"] = solid(cut_all(parts["09_Lid_Ceramic_Holder"], [rhole(a, UP_RO - T / 2, ZLL, length=6) for a in HL]))
     # 05 hinge pad: the skirt (r R02O+0.2 .. RCAP-0.1) carried down to the tab bottom over the H1 width, 2 holes
     pad = ring(R02O + 0.2, RCAP - 0.1, 51.0 + U, 81.2 + U) & (Rot(0, 0, HANG) * Pos(80.0, 0, 66.1 + U) * Box(40.0, 28.0, 30.2))
-    pad = cut_all(pad, [rhole(a, RCAP - 0.7, ZB_TOP, length=6) for a in HB])
+    pad = cut_all(pad, [rslot(a, RCAP - 0.7, ZB_TOP, CAP_DZ, length=6) for a in HB])
     parts["05_One_Piece_Top_Cap"] = solid(parts["05_One_Piece_Top_Cap"] + pad)
     # 2026-11-28 later (Matt: "If we need to leave two bolts off the bottom to get that one part in, I'm fine with that... the
     # bottom ring"): 01's BOTTOM row (z -24) has NO weld nuts, so 03 slides up into 01 from the open bottom; those 5 bolts
     # take a loose M6 nut + washer held from above through 03's Ø72.5 centre hole (viewer-full/nuts_bot.glb, not welded).
     WELD["01_Inner_Wall_Tube"] = [weld_nut(a, R01I, ZB_TOP) for a in BOLT] + [weld_nut(a, R01I, ZB_TOP) for a in HB]
-    WELD["03_Support_Ring"] = [weld_nut(a, R01I - 1.0, 2.15) for a in BOLT]
+    WELD["03_Support_Ring"] = [weld_nut(a, R01I - G03 - T, 2.15) for a in BOLT]
     WELD["09_Lid_Ceramic_Holder"] = [weld_nut(a, UP_RO - T, ZLL, flats_up=True) for a in BOLT + HL]
     WELD["06_Lid_Inner_Tube"] = [weld_nut(a, R01I, ZUL) for a in BOLT]
     # 2026-12-07 (Matt approved): 304 spacer sleeves (Ø10 / Ø6.4 x 2.5, hnc_params.sleeve_*) spot-welded to the OUTSIDE of
     # 01 and 06, centred on every hole that a bolt takes across the 3.0 air gap; part of the weldment like the weld nuts.
     # Drawn from 0.2 inside the tube wall (the flat end on the curved tube, the weld fills the rest) to R01O + 2.5.
+    SL_LEN, SL_ID = (HP.sleeve_len, HP.sleeve_id) if D18 else (HP.sleeve_len_1128, HP.sleeve_id_1128)   # 2.0 / 7.0 since 2026-12-18
     def weld_sleeve(a, z):
-        r0, r1 = R01O - 0.2, R01O + HP.sleeve_len
-        return Rot(0, 0, a) * Pos((r0 + r1) / 2, 0, z) * Rot(0, 90, 0) * (Cylinder(HP.sleeve_od / 2, r1 - r0) - Cylinder(HP.sleeve_id / 2, r1 - r0))
+        r0, r1 = R01O - 0.2, R01O + SL_LEN
+        return Rot(0, 0, a) * Pos((r0 + r1) / 2, 0, z) * Rot(0, 90, 0) * (Cylinder(HP.sleeve_od / 2, r1 - r0) - Cylinder(SL_ID / 2, r1 - r0))
     SLV_AT = {"01_Inner_Wall_Tube": [(a, -24.0) for a in BOLT] + [(a, 2.15) for a in BOLT] + [(a, ZB_TOP) for a in BOLT + HB],
               "06_Lid_Inner_Tube": [(a, ZLL) for a in BOLT + HL] + [(a, ZUL) for a in BOLT]}
     assert len(SLV_AT["01_Inner_Wall_Tube"]) == HP.sleeves_on_01 and len(SLV_AT["06_Lid_Inner_Tube"]) == HP.sleeves_on_06
@@ -440,19 +455,23 @@ if NEW:
         w_ = parts[k]
         for s_ in sl: w_ = w_ + s_
         parts[k] = solid(cut_all(w_, [Rot(0, 0, a) * Pos((R01I + 0.06 + R01O + 0.05) / 2, 0, z) * Rot(0, 90, 0) * Cylinder(3.3, R01O + 0.05 - R01I - 0.06) for a, z in SLV_AT[k]]))
+    if D18:   # 2026-12-18 (Matt): thermal fuse on 01's inside face, low by the coil: clip screw hole + 2 lead pass holes (hnc_params.fuse_holes01)
+        FUSE_HOLES = [rhole(a, R01M, z, rad=d / 2, length=4) for a, z, d in HP.fuse_holes01]
+        parts["01_Inner_Wall_Tube"] = solid(cut_all(parts["01_Inner_Wall_Tube"], FUSE_HOLES))
+        PLAIN["01_Inner_Wall_Tube"] = solid(cut_all(PLAIN["01_Inner_Wall_Tube"], FUSE_HOLES))
 
 # 2026-12-03: clear only STEP/ + STL/ (a full rmtree also wiped CERAMICS/, written by build_print_set.py, and fit_check.txt)
 for _d in ("STEP", "STL"):
     if os.path.isdir(os.path.join(OUT, _d)): shutil.rmtree(os.path.join(OUT, _d))
 os.makedirs(os.path.join(OUT, "STEP")); os.makedirs(os.path.join(OUT, "STL"))
 shutil.copy(os.path.join(ROOT, "Scripts", "package_README.txt"), os.path.join(OUT, "README.txt"))
-if NEW: shutil.copy(os.path.join(ROOT, "Scripts", "BUILD_PLAN_2026-11-28.md"), os.path.join(OUT, "BUILD_PLAN.md"))
+if NEW: shutil.copy(os.path.join(ROOT, "Scripts", "BUILD_PLAN_2026-12-18.md"), os.path.join(OUT, "BUILD_PLAN.md"))
 for name, shape in parts.items():
     export_step(shape, os.path.join(OUT, "STEP", name + ".step"))
     export_stl(shape, os.path.join(OUT, "STL", name + ".stl"))
     print("wrote", name, round(shape.volume, 1))
 if NEW:   # 2026-12-07: ONE 304 stainless spacer sleeve, Ø10 / Ø6.4 x 3.0, at the origin, axis Z (29 per oven, see below)
-    _sl = Cylinder(HP.sleeve_od / 2, HP.sleeve_len, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(HP.sleeve_id / 2, HP.sleeve_len, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    _sl = Cylinder(HP.sleeve_od / 2, SL_LEN, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(SL_ID / 2, SL_LEN, align=(Align.CENTER, Align.CENTER, Align.MIN))
     export_step(solid(_sl), os.path.join(OUT, "STEP", "15_Spacer_Sleeve.step")); export_stl(solid(_sl), os.path.join(OUT, "STL", "15_Spacer_Sleeve.stl"))
     print("wrote 15_Spacer_Sleeve", round(solid(_sl).volume, 1))
 if not REAL: sys.exit(0)
@@ -530,9 +549,11 @@ def _shank_mesh(a, r0, r1, z):
     m = trimesh.creation.cylinder(radius=3.0, height=r1 - r0, sections=24)
     m.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, [0, 1, 0]))
     m.apply_translation([(r0 + r1) / 2, 0, z]); m.apply_transform(trimesh.transformations.rotation_matrix(math.radians(a), [0, 0, 1])); return m
-BOLT_SETS = {"viewer-full/bolts_bot": (BOLT, 68.10, 53.0, -24.0), "viewer-full/bolts_seat": (BOLT, 66.0, 51.0, 2.15),
-             "viewer-full/bolts_top": (BOLT, 67.30, 53.0, ZB_TOP), "viewer-lid-full/bolts_low": (BOLT, 66.0, 52.0, ZLL),
-             "viewer-lid-full/bolts_high": (BOLT, 67.5, 53.0, ZUL),
+# 2026-12-18: ring bolts drawn at their real length, M6 x 16, head on the outside face of the outermost sheet
+RB = HP.ring_bolt_len
+BOLT_SETS = {"viewer-full/bolts_bot": (BOLT, RCAP, RCAP - RB, -24.0), "viewer-full/bolts_seat": (BOLT, R02O, R02O - RB, 2.15),
+             "viewer-full/bolts_top": (BOLT, R_TAB + CAP_T / 2, R_TAB + CAP_T / 2 - RB, ZB_TOP), "viewer-lid-full/bolts_low": (BOLT, R02O, R02O - RB, ZLL),
+             "viewer-lid-full/bolts_high": (BOLT, RCAP, RCAP - RB, ZUL),
              "viewer-full/bolts_hinge": (HB, H1_SEAT, H1_SEAT - 16.0, ZB_TOP),          # M6 x 16, into the 01 weld nuts
              "viewer-lid-full/bolts_hinge_lid": (HL, XO, XO - 18.0, ZLL)}              # M6 x 18, into the 09 weld nuts
 for key, (angs, rh, rt, zz) in BOLT_SETS.items():
@@ -556,7 +577,7 @@ NB.export(os.path.join(ROOT, "viewer-full", "nuts_bot.glb"))
 # 2026-12-07 (Matt approved): NO ceramic spacer rings any more (C5 removed: a 2.6 mm ceramic wall with side-drilled holes
 # cracks). 304 stainless spacer sleeves, welded to 01 / 06 (see SLV above; they are the "sleeves" mesh of 01.glb / 06.glb).
 # STEP/15_Spacer_Sleeve.step is ONE loose sleeve at the origin (axis Z) for the drawing; sleeve_one.glb = the parts sheet card.
-trimesh.creation.annulus(r_min=HP.sleeve_id / 2, r_max=HP.sleeve_od / 2, height=HP.sleeve_len, sections=48).export(os.path.join(ROOT, "viewer-full", "sleeve_one.glb"))   # one sleeve, parts sheet card
+trimesh.creation.annulus(r_min=SL_ID / 2, r_max=HP.sleeve_od / 2, height=SL_LEN, sections=48).export(os.path.join(ROOT, "viewer-full", "sleeve_one.glb"))   # one sleeve, parts sheet card
 for old in ("spacer_bot", "spacer_seat", "spacer_top", "spacer_one", "sleeve_bot", "sleeve_seat", "sleeve_top"):
     for d_ in ("viewer-full", "viewer-lid-full"):
         if os.path.exists(os.path.join(ROOT, d_, old + ".glb")): os.remove(os.path.join(ROOT, d_, old + ".glb"))

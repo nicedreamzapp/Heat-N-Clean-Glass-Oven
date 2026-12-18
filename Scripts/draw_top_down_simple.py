@@ -1,6 +1,6 @@
 """Simple top-down drawing of the oven wall, Matt's preferred style (2026-11-12): concentric rings, each layer's
 measurement written INSIDE its ring, no side labels, no grooves, no arrows. Thin layers are drawn wider than true
-scale so their text fits; the numbers are the real ones from hnc_params (FAB_PACKAGE_2026-11-12; the wall layers are the same in FAB_PACKAGE_2026-11-28).
+scale so their text fits; the numbers are the real ones from hnc_params (FAB_PACKAGE_2026-11-12; the wall layers are the same in FAB_PACKAGE_2026-12-18).
 Run: .venv-cad/bin/python Scripts/draw_top_down_simple.py   ->  Renders/top_down_simple_2026-11-29.png
 """
 import os, sys

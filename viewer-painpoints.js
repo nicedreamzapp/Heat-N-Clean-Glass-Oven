@@ -1,6 +1,6 @@
 // Pain points (2026-11-29, Matt: "i want to see the pain points in the animation and mark them with pain point icons").
 // Shared by viewer-oven.html (#build). Every icon is a real tight spot from
-// FAB_PACKAGE_2026-11-28/BUILD_PLAN.md "Tight spots and build challenges (measured)" (# = its row there), pinned at that 3D spot
+// FAB_PACKAGE_2026-12-18/BUILD_PLAN.md "Tight spots and build challenges (measured)" (# = its row there), pinned at that 3D spot
 // and shown on the steps where it matters. Red = pain point, amber = solved but take care. Tap an icon for the note.
 // The two insulation markers are markers only (insulation is held off; no insulation geometry is drawn).
 import * as THREE from 'three';
@@ -16,8 +16,8 @@ export const PAIN = [
     n: '01\'s top weld nuts reach in to r 55.90 and 03 is r 60.65: a 4.75 mm overlap, so 03 can never come from the top. It slides up from the open bottom with only 0.20 mm radial clearance to 01: keep it square as it slides, then stand it on a 25 mm block.',
     z: '01 顶部焊接螺母伸到 r 55.90，03 半径 60.65：从上面差 4.75 mm 进不去，所以 03 从底部往上推，和 01 只有 0.20 mm 间隙：推的时候保持水平，然后放在 25 mm 垫块上。' },
   { id: 'a10', red: 0, steps: [4], pos: P(64.5, 41.5, 2.15), t: 'Outer tube 02 slides over the 17 welded sleeves (#10)',
-    n: 'The 17 steel sleeves are welded to 01. 02 slides down over them with 0.3 mm at the sleeve corners (0.5 mm at the centre): keep 02 square and lower it straight, line its holes up with the sleeves.',
-    z: '17 个不锈钢隔套焊在 01 外侧。02 往下套过它们，隔套角处只有 0.3 mm 间隙（中间 0.5 mm）：02 保持端正竖直往下放，孔对准隔套。' },
+    n: 'The 17 steel sleeves are welded to 01. 02 slides down over them with 0.8 mm at the sleeve corners (1.0 mm at the centre): keep 02 square and lower it straight, line its holes up with the sleeves.',
+    z: '17 个不锈钢隔套焊在 01 外侧。02 往下套过它们，隔套角处 0.8 mm 间隙（中间 1.0 mm）：02 保持端正竖直往下放，孔对准隔套。' },
   { id: 'p7', red: 1, steps: [5], pos: P(57.5, 41.5, 7.9), t: '03 weld nut 0.58 mm under the wall top (#7)',
     n: 'The 5 seat weld nuts on the 03 wall stop 0.58 mm below the top edge of the wall. No room to spare: when 03 arrives, check every nut sits flat and none stands above the wall top, and start each seat bolt by hand so it finds the thread straight.',
     z: '03 墙上的 5 颗座圈焊接螺母离墙顶只有 0.58 mm。没有余量：03 到货时检查每颗螺母是平的、没有高出墙顶；座圈螺栓先用手拧，让它对正螺纹。' },
@@ -25,8 +25,8 @@ export const PAIN = [
     n: 'The two Skutt insulators sit in 04\'s Ø12 holes at r 40 (143° and 182.5°): their Ø22.3 lips are 4.6 mm from the loose bottom nuts, 4.5 mm from the leg screw heads and 4.7 mm from each other. Nut alone, no washer. Turn 01 so its holes line up before it drops in, and check against the real insulators.',
     z: '两个 Skutt 绝缘子装在 04 的 Ø12 孔里，r 40（143° 和 182.5°）：Ø22.3 的边离底部散装螺母 4.6 mm，离脚螺丝头 4.5 mm，彼此相距 4.7 mm。只用螺母，不加垫圈。01 放下去之前转好让孔对齐，并用真的绝缘子核对。' },
   { id: 'ins0', red: 1, steps: [15], pos: P(24, 30, -12), t: 'Stuff the fabric under the base disk',
-    n: 'Before the base disk goes on, stuff ceramic insulation fabric through 03\'s Ø72.5 centre hole and pack it tight with the tool, all the way down to the 04 floor (25.4 mm of room under 03), around the splices and the MG wire slack already down in the chamber (the core still hangs above on its long leads), then level it flat with the 03 seat so the base disk sits level. The 5 loose bottom nuts are already on (step 8), so you won\'t need that hole again.',
-    z: '放底盘之前，把陶瓷保温布从 03 的 Ø72.5 中心孔塞进去，用工具压紧，一直到 04 底板（03 下面有 25.4 mm 空间），围住已经拉进空腔的压接管和 MG 线余量弯（加热芯还靠长引线吊在上面），再和 03 座面压平，让底盘放平。5 颗底部散装螺母第 8 步已经装好，这个孔以后不用了。' },
+    n: 'Before the base disk goes on, stuff ceramic insulation fabric through 03\'s Ø72.5 centre hole and pack it tight with the tool, all the way down to the 04 floor (25.4 mm of room under 03), around the splices already down in the chamber (the core still hangs above on its long leads), then level it flat with the 03 seat so the base disk sits level. The 5 loose bottom nuts are already on (step 8), so you won\'t need that hole again.',
+    z: '放底盘之前，把陶瓷保温布从 03 的 Ø72.5 中心孔塞进去，用工具压紧，一直到 04 底板（03 下面有 25.4 mm 空间），围住已经拉进空腔的压接管（加热芯还靠长引线吊在上面），再和 03 座面压平，让底盘放平。5 颗底部散装螺母第 8 步已经装好，这个孔以后不用了。' },
   { id: 'ins1', red: 1, steps: [19], pos: P(56, 20, 0), t: 'Core in, then pack the fabric around it',
     n: 'The core with its wound kanthal is already in (step 17), so now pack: push ceramic insulation fabric down hard into the ring around the base disk and the bottom of the coil (base disk to the 01 wall, 14.6 mm) until it is tight and level with the base disk top, around the 2 beaded leads.',
     z: '加热芯和绕好的康铝丝第 17 步已经装好，现在塞保温：把陶瓷保温布用力压进底盘和线圈底部周围的环（底盘到 01 内壁 14.6 mm），塞紧到和底盘顶面平，围住 2 根带珠引线。' },
@@ -37,8 +37,8 @@ export const PAIN = [
     n: 'The H2 hinge wing is 7.69 mm from the 257.5° lower lid bolt head (9.99 mm from the 329.5° one). Use a thin-wall 10 mm socket.',
     z: 'H2 合页翼片离 257.5° 的盖子下排螺栓头 7.69 mm（离 329.5° 的 9.99 mm）。用薄壁 10 mm 套筒。' },
   { id: 'a10l', red: 0, steps: [27], lid: 1, pos: P(64.5, 41.5, 102.86), t: 'Lid outer tube 07 slides over the 12 welded sleeves (#10)',
-    n: 'The 12 steel sleeves are welded to 06. 07 slides down over them with 0.3 mm at the sleeve corners (0.5 mm at the centre): keep 07 square and lower it straight, line its holes up with the sleeves.',
-    z: '12 个不锈钢隔套焊在 06 外侧。07 往下套过它们，隔套角处只有 0.3 mm 间隙（中间 0.5 mm）：07 保持端正竖直往下放，孔对准隔套。' },
+    n: 'The 12 steel sleeves are welded to 06. 07 slides down over them with 0.8 mm at the sleeve corners (1.0 mm at the centre): keep 07 square and lower it straight, line its holes up with the sleeves.',
+    z: '12 个不锈钢隔套焊在 06 外侧。07 往下套过它们，隔套角处 0.8 mm 间隙（中间 1.0 mm）：07 保持端正竖直往下放，孔对准隔套。' },
 ];
 
 const CSS = `

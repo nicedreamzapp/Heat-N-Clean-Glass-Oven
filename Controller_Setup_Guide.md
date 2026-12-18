@@ -16,7 +16,7 @@ Customer can ONLY change the target temperature. All other settings are locked.
 | SSR (40A solid state relay) | Switches Kanthal coil | ~$5 |
 | On/Off switch | Master power | ~$2 |
 | Inline fuse | Surge protection | ~$0.50 |
-| Thermal fuse (~930°F) | Failsafe on oven body | ~$1 |
+| Thermal fuse (~930°F) | Failsafe on the inside face of 01 at 160°, low by the coil, in series in one heater lead (see Wiring/Heater_Leads.md) | ~$1 |
 | Steatite terminal block, stainless hardware (Tempco EHD-108-101), not bought yet | Where the 2 MG heater wires land in the box (see [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md)) | $10-15 |
 
 **Total controller cost: ~$28-30 per unit** (before the steatite block above and the heater lead parts: beads, Skutt insulators, butt splices and MG wire, about $43 for both leads with spares, listed in [Wiring/Heater_Leads.md](Wiring/Heater_Leads.md))
@@ -138,7 +138,7 @@ No reset button. No backdoor. Locked is locked.
 
 1. **REX-C100** — Max setpoint locked at 870°F (software limit)
 2. **AL1 alarm at 900°F** — Controller kills output if temp exceeds 900°F
-3. **Thermal fuse on oven body (~930°F)** — Permanently cuts power if controller fails
+3. **Thermal fuse on the inner wall 01, by the coil (~930°F)** — Permanently cuts power if controller fails
 
 ---
 
@@ -226,11 +226,11 @@ The plan being looked at: run the oven from our own single eNail controller box 
 | Black | Thermocouple - |
 | Green | Ground |
 
-The oven has no ground wire yet: add one with a ring terminal on a leg screw.
+Ground (2026-12-18, no new hole): the green ground wire ends in a stainless ring terminal (M5) clamped under the M5 nut + penny washer of one leg screw, under the tray; that grounds 04, and through the bolts the whole metal body. Star washer between terminal and penny washer (my read).
 
 **Tray 14 (tray D, made real 12/3)**
 - 0.8 mm 430 stainless, plain mill finish, 270 x 170 mm, R35 corners, oven 85 mm from one end so there is a 100 mm shelf.
 - 7 mm lip turned up with a rolled edge, about 14 mm skirt turned down, black silicone U-channel edge trim (stock colour) on the bottom ridge.
 - Wires go down through a Ø16 hole with a silicone grommet for about 1 mm panel, then out a 20 x 10 mm notch in the back of the skirt, in one braided fiberglass sleeve about 370 mm long to the plug.
 - M5 x 25 penny washers under the tray at each foot to spread the clamp on the thin sheet.
-- Part 14 in `FAB_PACKAGE_2026-11-28/` (built by `Scripts/build_current_package.py`, sizes in `Scripts/hnc_params.py` tray_*). The options it was picked from: `Tray_Options_2026-12-03/`.
+- Part 14 in `FAB_PACKAGE_2026-12-18/` (built by `Scripts/build_current_package.py`, sizes in `Scripts/hnc_params.py` tray_*). The options it was picked from: `Tray_Options_2026-12-03/`.

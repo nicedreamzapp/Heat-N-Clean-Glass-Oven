@@ -1,0 +1,69 @@
+package: FAB_PACKAGE_2026-12-18
+1. parts closed (01 + 06 include their 29 welded sleeves Ø10 / Ø7 x 2): 0 overlaps; solids per STEP: all 1
+1b. sleeves vs every other part (incl. 02 / 07): 0 overlaps; min distance sleeves -> 02 bore 0.804, -> 07 bore 0.804 mm (corner calc 0.804)
+  slide 03_Support_Ring up into 01: 0.000 mm3 in the sleeves' path
+  slide 02_Outer_Perforated_Tube down over 01: 0.000 mm3 in the sleeves' path
+  slide 04_Bottom_Cap up into 01: 0.000 mm3 in the sleeves' path
+  slide 05_One_Piece_Top_Cap down over 01: 0.000 mm3 in the sleeves' path
+  slide 09_Lid_Ceramic_Holder up into 06: 0.000 mm3 in the sleeves' path
+  slide 07_Lid_Outer_Perforated_Tube down over 06: 0.000 mm3 in the sleeves' path
+  slide 08_Lid_Top_Disk down over 06: 0.000 mm3 in the sleeves' path
+1c. parts sliding past the welded sleeves: 0 hits
+2. bolts (head + shank at minor dia) vs all parts: 0 clashes
+2b. full Ø6 bolt shanks vs the 29 sleeves: 0 clashes
+3. weld nut clearances (min distance, mm):
+  01 top        core 9.65  base disk 52.32  lid disk 29.07  sleeves 0.75
+  01 hinge      core 9.65  base disk 52.32  lid disk 29.07  sleeves 0.75
+  03 seat       core 8.15  base disk 8.15  lid disk 87.32  sleeves 2.25
+  09 lower lid  core 9.16  base disk 93.80  lid disk 8.65  sleeves 1.75
+  06 upper lid  core 24.23  base disk 113.04  lid disk 18.88  sleeves 0.75
+  01 bottom LOOSE core 24.56  base disk 20.12  lid disk 113.48  sleeves 0.80
+  heater leads: seat nuts to the 03 lead-hole column (Ø10 up to the base disk) 1.93; bottom nuts to the Skutt lips 4.56, to the Ø8 butt-splice envelope in the 03-04 chamber 3.41
+  Skutt insulators (lip Ø22.3 measured 2026-12-01, 04 holes Ø12 at r 40.0 / (143.0, 182.5) for the leads, plus the thermocouple one at (314.6, 40.0)): lip to lip 4.73, lips to leg screw heads 4.50
+  bottom nuts to the M5 leg screw heads 2.59
+4. slide-in checks:
+  03 support ring OD r 60.15 vs 01's top + hinge weld nuts (inner face r 55.90, z 55.9..67.4): from the top BLOCKED, 4.25 mm radial overlap; UP from 01's open bottom (bottom row bare) it passes, its top (z 8.50) stops at the seat 47.39 below the top nuts, radial clear to 01 0.70
+  ceramic core / base disk (r 46.25) down past 01's top nuts: radial clear 9.65
+  06 down over the 09 wall: 06 nuts lowest z 117.09 vs 09 wall top 108.86 -> never meet (8.23 above)
+  spacer sleeves (welded on 01 / 06): radial r 61.65..63.65 (gap 3.00, sleeve 2), bore Ø7 on the Ø6 bolt: 0.50 radial clear; outer end corners to the 02/07 bore: 0.804 mm, centre 1.00 mm
+4b. loose bottom nuts (held from above through 03's Ø72.5 hole before the base disk goes in):
+  each nut: inner face r 55.65, axis z -24.0; from 03's hole edge 19.40 mm out and 22.76 mm down = 29.9 mm straight line (same for all 5, 03 is round)
+  room under 03: 04 floor (z -31.7) to 03 plate underside (z -6.3) 25.40, to the raised middle underside (z -1.24) 30.46; nut corner to floor 1.93
+  bottom bolt tip r 51.35 vs the nut face r 55.65: tip 4.30 mm past the nut (full 5.2 thread engagement)
+  straight tool from the far rim of 01 (z 93.66) to a nut: 163 mm long, 46 deg down, crosses 03's hole at r 33.7 (edge 36.25) and passes the riser line r 47.25 at z -15.3 (plate underside -6.3): clear. A2 nuts are not magnetic enough for a magnet holder: fingertip, bent-nose pliers or a nut-gripping pick-up
+   41.5: to Skutt lips 52.77, to the lead column 68.23, to leg screw heads 25.04, to 03 11.93, to 04 1.93
+  113.5: to Skutt lips 14.46, to the lead column 21.05, to leg screw heads 2.59, to 03 11.93, to 04 1.93
+  185.5: to Skutt lips 4.56, to the lead column 3.41, to leg screw heads 46.40, to 03 11.93, to 04 1.93
+  257.5: to Skutt lips 33.26, to the lead column 52.42, to leg screw heads 2.59, to 03 11.93, to 04 1.93
+  329.5: to Skutt lips 6.89, to the lead column 86.76, to leg screw heads 25.04, to 03 11.93, to 04 1.93
+5. lid swing overlap (mm3) 15°: 0.00, 45°: 0.00, 90°: 0.00, 110°: 0.00, 135°: 0.00
+  257.5 lower-lid bolt head to the H2 wing: 7.69 mm; 329.5 head: 9.99 mm
+  257.5 / 329.5 top bolt heads to H1: 22.01 / 24.33 mm
+  09 weld nut top 107.86 vs 09 wall top 108.86; nearest 09 nut pair gap 4.42
+  01 hinge weld nut pair gap 1.74
+6. tray 14: 273.2 x 173.2 x 22.0 (z -86.0..-64.0), 0.8 mm 430 SS, plain mill finish; deck top -71.0
+  feet x tray 0.00 mm3, leg screw shanks x tray 0.00 mm3, penny washers x tray 0.00 mm3
+  penny washer (Ø25) to the skirt 12.95; foot base to the lip 16.45
+  under the tray: nut bottom z -78.0, screw tip -81.7, table (silicone trim bottom) -90.0: screw tip 8.3 above the table
+  Skutt insulator bottoms (z -50.7) to the deck top: 20.3; centre grommet hole Ø16 edge to the nearest foot base 32.0
+  Ø8 cable sleeve on the table, centre -> 270° notch (20 x 10): x tray 0.00 mm3, to the nearest penny washer 12.10, to the nearest leg nut 15.49
+7. 2026-12-18 changes (min distances in mm, from the CAD):
+  sleeves Ø10 / Ø7 x 2: 02 bore over 01 + its 17 sleeves 0.804 (corner), centre 1.00; 07 over 06 + 12 sleeves 0.804, centre 1.00
+  bolt in the sleeve: Ø6 shank in Ø7 = 0.50 radial (the Ø6.6 tube holes still locate it, 0.30)
+  03 in 01: 03 OD Ø120.30, radial gap to 01's bore 0.70; 03 to 01 (CAD) 0.70
+  bottom    M6 x 16: head seat r 67.35, nut far end r 55.65 (grip 11.70), tip r 51.35 = 4.30 past the nut; shank to the ceramics 21.18
+  seat      M6 x 16: head seat r 65.85, nut far end r 54.35 (grip 11.50), tip r 49.85 = 4.50 past the nut; shank to the ceramics 3.60
+  top       M6 x 16: head seat r 67.25, nut far end r 55.85 (grip 11.40), tip r 51.25 = 4.60 past the nut; shank to the ceramics 5.00
+  lower lid M6 x 16: head seat r 65.85, nut far end r 54.85 (grip 11.00), tip r 49.85 = 5.00 past the nut; shank to the ceramics 3.60
+  upper lid M6 x 16: head seat r 67.35, nut far end r 55.85 (grip 11.50), tip r 51.35 = 4.50 past the nut; shank to the ceramics 19.67
+  seat bolt shanks (Ø6, M6 x 16) to the beaded lead columns (Ø7.4 at r 53.5): 4.88
+  05 tab + hinge pad holes: Ø6.6 slots, 2 mm longer downward (cap can ride up to 2 mm on a taller core); top bolt shank (Ø6) to 05 with the cap raised 2.0: 0.30, with the cap at rest: 0.30
+  05 tab bottom z 53.66; slot bottom edge z 56.36 -> 2.70 of tab below the slot
+  P-clip hole Ø4.5 at r 22 / 143°: hole edge to the Skutt lip 4.60 (M4 head Ø8 to the lip 2.85), to the insulator bodies below 10.10, to the leg screw heads 25.42, to the feet (Ø28 envelope) 17.42, to the loose bottom nuts 33.03, to 03 29.50
+  P-clip hole Ø4.5 at r 22 / 182.5°: hole edge to the Skutt lip 4.60 (M4 head Ø8 to the lip 2.85), to the insulator bodies below 10.10, to the leg screw heads 37.64, to the feet (Ø28 envelope) 29.64, to the loose bottom nuts 29.68, to 03 29.50
+  P-clip hole to P-clip hole 10.37; 04 still one solid: True
+  01 fuse hole Ø3.4 at 154° z 26: to sleeves 34.40, weld/loose nuts 32.49, bolt shanks 35.16, 03 15.81, 04 40.24, H1 117.19, glass slot bottom (z 68.52) 40.8 above
+  01 fuse hole Ø4.5 at 160° z 14: to sleeves 22.44, weld/loose nuts 20.91, bolt shanks 23.64, 03 3.30, 04 27.80, H1 117.22, glass slot bottom (z 68.52) 52.3 above
+  01 fuse hole Ø4.5 at 160° z -16: to sleeves 21.14, weld/loose nuts 19.72, bolt shanks 22.30, 03 7.47, 04 4.36, H1 130.34, glass slot bottom (z 68.52) 82.3 above
+  fuse body (Ø4.5 x 13 envelope, upright on 01's inside at 160°, z 19.5..32.5): to the ceramic core 10.00, to the beaded lead columns 7.67, to 03 11.00, to the seat weld nuts 23.09
+  thin M3 nut in the air gap to 02's bore 1.12, to the sleeves 33.10; 01 still one solid: True

@@ -145,7 +145,8 @@ ring_screw_sets = [
 # 2026-12-07 later (Matt approved): the sleeves are SPOT-WELDED to the OUTSIDE of 01 (17: bottom 5, seat 5, top 5 + 2 hinge)
 # and 06 (12: lower lid 5 + 2 hinge, upper lid 5), part of those weldments like the weld nuts, so nothing is loose. 02 / 07
 # slide down over them, so the sleeve is 2.5 long (not the full 3.0 gap): its outer corners stay ~0.3 off the 02/07 bore.
-sleeve_od, sleeve_id, sleeve_len = 10.0, 6.4, 2.5       # length 2.5 +0/-0.1, ID 6.3-6.6, OD +/-0.2
+sleeve_od, sleeve_id, sleeve_len = 10.0, 7.0, 2.0       # 2026-12-18 (Matt): length 2.5 -> 2.0 (+0/-0.1), ID 6.4 -> 7.0; OD 10.0 +/-0.2
+sleeve_id_1128, sleeve_len_1128 = 6.4, 2.5              # FAB_PACKAGE_2026-11-28 (HNC_GEN=2026-11-28 rebuilds it)
 sleeves_per_oven = 29
 sleeves_on_01, sleeves_on_06 = 17, 12
 
@@ -290,3 +291,27 @@ PRINCIPAL_DIMS = {
 if __name__ == "__main__":
     import json
     print(json.dumps({k: (v if not isinstance(v, list) else v) for k, v in PRINCIPAL_DIMS.items()}, indent=2, default=str))
+
+# ── 2026-12-18 (Matt approved, one at a time; FAB_PACKAGE_2026-12-18) ───────────────────────────────────────────────
+# 03 outside diameter 121.3 -> 120.3: plate edge AND bolt wall 0.7 inside 01's bore (0.2 before); the 5 seat bolts centre it,
+# the raised core seat (r 36.25-47.25) does not change.
+gap03_1218 = 0.7
+# 05 top cap: its bolt holes to 01 (5 tabs + the 2 hinge-pad holes) become vertical slots, same Ø6.6 width, 2.0 longer,
+# running DOWN from the old hole (the cap sits on the tube tops, so it can only ride UP on a taller core).
+cap_slot_dz = 2.0
+# 04 bottom cap: one Ø4.5 hole per heater lead for a stainless P-clip (MG wire strain relief, under the floor), 18 mm
+# inboard of each Skutt insulator on the line the wire takes to the tray grommet: r 22 at 143 / 182.5 deg.
+pclip_holes04 = [(143.0, 22.0), (182.5, 22.0)]
+pclip_hole_d = 4.5
+# Thermal fuse (~930 F, 1 per oven) on the INSIDE face of 01, low by the bottom of the coil, at 160 deg (between the two
+# 03 lead holes 145 / 173, away from every bolt, sleeve, slot and the hinge). Holes in 01 (my read for sizes):
+#   Ø3.4 at 154 deg z 26 : M3 screw for a small stainless P-clip holding the fuse body upright against 01 at 160 deg
+#   Ø4.5 at 160 deg z 14 : both fuse leads out into the 01-02 air gap (fibreglass sleeved)
+#   Ø4.5 at 160 deg z -16: leads back in, below 03's plate, into the 03-04 chamber where the heater splices are
+fuse_angle = 160.0
+fuse_holes01 = [(154.0, 26.0, 3.4), (160.0, 14.0, 4.5), (160.0, -16.0, 4.5)]   # (deg, z, Ø)
+fuse_body = (4.5, 13.0, 26.0)                                                    # Ø, length, centre z (envelope for checks)
+# Feet: stainless commercial feet (NOT ceramic): height 38.1 ±0.3, through hole 5.5-5.8, 3 per oven.
+# Ring bolts (25): M6 x 16, A2, button head Allen socket (Matt buys). Stack head seat -> far end of the nut is 11.0-11.7 on every
+# ring (checked in Scripts/check_2026-12-18.py), so 16 puts the tip 4.3-5.0 past the nut, clear of everything inside.
+ring_bolt_len = 16.0

@@ -62,13 +62,13 @@ Two strands share the current, so the lead runs far cooler than the coil.
    4. **Pull it down, core still hanging:** gently pull the MG wires (and the thermocouple cable) from
       underneath while the core comes down to about 100 mm above 03, so the splices are drawn down through
       03's holes into the empty 25 mm chamber between 03 and 04 (the splice passes the Ø10 hole). Check:
-      the beads cover the kanthal right down to the splice, no bare kanthal; leave a small slack loop of
-      MG wire in the chamber.
+      the beads cover the kanthal right down to the splice, no bare kanthal; no slack loop: keep the leads short
+      and pull the extra MG wire out underneath.
    5. **Pack under, then the base disk:** with the core still hanging, pack the insulation fabric through
       03's centre hole around the splices, then slide the base disk in under the core onto 03 (the beaded
       leads at r 53.5 clear the disk edge by 3.55 mm).
-   6. **Lower the core** onto the base disk: the extra lead length goes back down through 03's holes and
-      stays as a slack loop of beaded kanthal in the 03-04 chamber.
+   6. **Lower the core** onto the base disk: pull the MG wires down from underneath as it comes
+      down, so the beaded leads stay short and straight, no slack loop.
    7. Then pack the insulation fabric around the core and coil (the packing steps).
 4. **Out through 04:** a Skutt porcelain kiln insulator (ELPINS, measured body Ø11.3, bore Ø5.0, lip Ø22.3)
    sits in each Ø12 lead hole in the 04 bottom cap, at r 40, 143 and 182.5 deg, lip on the floor and body
@@ -86,7 +86,9 @@ Two strands share the current, so the lead runs far cooler than the coil.
    pull it down from underneath with the leads and again as the core is lowered. The cable is very long:
    once the core is down, trim the extra so it just reaches the controller box, then crimp the spare forks
    from the TC kit on underneath, red on red, blue on blue.
-5. **Strain relief:** a stainless P-clip on the MG wire past the joint, so the splice never carries load.
+5. **Strain relief:** a stainless P-clip on each MG wire just below its insulator, so the splice never carries load. Each clip is screwed under the 04 floor through its own Ø4.5 hole (r 22, at 143 and 182.5 deg, 18 mm inboard of the insulator, on the wire's way to the tray grommet) with an M4 x 8 A2 screw, head inside, nyloc nut on the clip.
+5b. **Thermal fuse (~930 F):** on the inside face of 01 at 160 deg, body upright at z 19.5-32.5 by the bottom of the coil, held by a small stainless P-clip on an M3 screw (01 hole Ø3.4 at 154 deg). Its two leads (fibreglass sleeved) go out through 01's Ø4.5 hole at z 14 into the 01-02 air gap, down the gap, and back in through the Ø4.5 hole at z -16 into the 03-04 chamber, where the fuse is put in series in one heater lead: kanthal splice -> short MG -> fuse lead, fuse lead -> MG wire out (high-temp butt splices). Fit it at the coil step, before the packing.
+5c. **Ground:** ring terminal on one leg screw, under its nut and penny washer below the tray (no extra hole).
 6. **To the controller:** in the controller box, the MG wire lands on a steatite terminal block with
    stainless hardware, then regular wire runs to the SSR.
 
@@ -96,9 +98,8 @@ heater draws about 590 W (about 4.9 A): Kanthal A1, 0.81 mm (20 AWG), 0.86 ohm/f
 **Build order:** follows the oven build in the 3D: the Skutt insulators (3: two for the leads, one for the thermocouple) go into 04 with the 3 feet before
 01 + 02 + 03 are set into it, then steps 10-18 are the lead assembly above (10 MG wires fed up with ~150 mm spare,
 11 crimp up top, 12 thermocouple fed down, 13 splices + thermocouple pulled down into the empty 03-04 chamber with
-the core still hanging ~100 mm up, 14 check beads + slack loop, 15 insulation packed under through 03's centre
-hole, 16 base disk slid in under the core, 17 core lowered onto it, the extra lead becoming a slack loop in the
-chamber, 18 thermocouple trimmed + forks), and the insulation is packed around the core from step 19.
+the core still hanging ~100 mm up, 14 check beads (no slack loop), 15 insulation packed under through 03's centre
+hole, 16 base disk slid in under the core, 17 core lowered onto it, the MG wires pulled down underneath (no slack loop), 18 thermocouple trimmed + forks), and the insulation is packed around the core from step 19.
 
 Avoid: brass or zinc-plated screws on kanthal, porcelain wire nuts (they loosen on kanthal), solder
 (won't take on kanthal A1), and any screw joint inside the oven.
@@ -112,7 +113,7 @@ Avoid: brass or zinc-plated screws on kanthal, porcelain wire nuts (they loosen 
 | High-temp butt splice, 12-10 AWG, about Ø6 mm | Crimp Supply 50-pack, Amazon B00NV6QXII | $13.81 |
 | 14 AWG MG high-temp wire, 450 C, 16.4 ft | KToyeang, Amazon B0D8BB2XW6 | $12.98 |
 | Steatite terminal block, stainless hardware (controller box) | Tempco EHD-108-101 (Zoro), not bought yet | $10-15 |
-| Stainless P-clips | any hardware supplier, not bought yet | a few $ |
+| Stainless P-clips (2) + M4 x 8 A2 screws + nyloc nuts, on 04's two Ø4.5 holes | any hardware supplier, not bought yet | a few $ |
 
 Sources: Skutt element replacement guide (cdn.shopify.com/s/files/1/0272/1968/9606/files/elements.pdf),
 L&L terminal hardware (theceramicshop.com/product/24201), Tempco ceramic accessories catalog (tempco.com),

@@ -9,7 +9,7 @@ from build123d import *
 sys.path.insert(0, os.path.dirname(__file__)); import hnc_params as P
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = "2026-11-28"
-PKG = os.path.join(ROOT, "FAB_PACKAGE_" + TAG); OUT = os.path.join(ROOT, "PRINT_SET_" + TAG)
+PKG = os.path.join(ROOT, "FAB_PACKAGE_2026-12-18")   # 2026-12-18: 11-28 package archived; OUT = os.path.join(ROOT, "PRINT_SET_" + TAG)
 if os.path.isdir(OUT): shutil.rmtree(OUT)
 for d in ("STL", "STEP"): os.makedirs(os.path.join(OUT, d), exist_ok=True)
 METAL = ["01_Inner_Wall_Tube", "02_Outer_Perforated_Tube", "03_Support_Ring", "04_Bottom_Cap", "05_One_Piece_Top_Cap",

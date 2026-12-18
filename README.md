@@ -68,7 +68,7 @@ The 90 mm tall ceramic chamber heats the whole barrel, top to bottom, all the wa
 - **Triple safety**: software limit 870 °F, overheat alarm 900 °F, thermal fuse 930 °F
 - **6-hour auto-shutoff** with a DH48S timer relay
 - **Insulated double wall**, ceramic fiber packed around the core keeps the outside cool
-- **Perforated stainless mesh** outside, **ceramic feet** keep the tray cool
+- **Perforated stainless mesh** outside, **stainless feet** (38.1 mm) lift it off the tray
 - **Stainless hinge**, lid swings past vertical, a flush ceramic disk seals the chamber
 
 | Spec | Value |
@@ -94,7 +94,7 @@ The oven bolts together: **M6 bolts** thread into **stainless weld nuts** welded
 
 | Build from | What it is |
 |---|---|
-| [FAB_PACKAGE_2026-11-28/](FAB_PACKAGE_2026-11-28/) | Machining files: 14 STEP + STL, bilingual README, [build plan](FAB_PACKAGE_2026-11-28/BUILD_PLAN.md) |
+| [FAB_PACKAGE_2026-12-18/](FAB_PACKAGE_2026-12-18/) | Machining files: 14 STEP + STL, bilingual README, [build plan](FAB_PACKAGE_2026-12-18/BUILD_PLAN.md) |
 | [PARTS_LIST.md](PARTS_LIST.md) | Every part, ceramic and bolt |
 | [Parts sheet](https://nicedreamzapp.github.io/Heat-N-Clean-Glass-Oven/viewer-parts-sheet.html) | Every part on one page |
 | [Controller_Setup_Guide.md](Controller_Setup_Guide.md) | PID and timer setup |
@@ -124,7 +124,7 @@ python3 -m http.server        # then open http://localhost:8000/viewer-oven.html
 # Rebuild the machining package and check it
 python3 -m venv .venv-cad && .venv-cad/bin/pip install build123d trimesh numpy matplotlib
 .venv-cad/bin/python Scripts/build_current_package.py
-.venv-cad/bin/python Scripts/verify_steps.py FAB_PACKAGE_2026-11-28
+.venv-cad/bin/python Scripts/verify_steps.py FAB_PACKAGE_2026-12-18
 ```
 
 Built with [build123d](https://github.com/gumyr/build123d), [trimesh](https://github.com/mikedh/trimesh), NumPy, [three.js](https://threejs.org/) and Blender. Designed by Matt Macosko.
