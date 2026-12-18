@@ -1,7 +1,7 @@
 Heat & Clean Glass Oven: machining files
 14 metal parts: 01-10, 14, and the hinge H1 / H2 / H3, plus 15 Spacer Sleeve (small 304 SS turned part, 29 per oven, you weld them onto 01 and 06).
 CHANGED 2026-12-07: the C5 ceramic spacer ring is REMOVED (no ceramic rings at all). Each bolt that crosses the 3.0 mm gap between the inner tube (01 / 06) and the outer tube (02 / 07) gets one 304 SS spacer sleeve (part 15) instead, SPOT-WELDED by your shop to the OUTSIDE of 01 (17) and 06 (12), centred on each hole, hole clear, like the weld nuts. Drawing: 15_Spacer_Sleeve.png.
-CHANGED 2026-12-18: 15 sleeve length 2.0 and bore Ø7.0; 03 OD 120.3; 05 bolt holes to 01 are 2 mm vertical slots; 04 has 2 new Ø4.5 P-clip holes; 01 has 3 new holes for the thermal fuse (Ø3.4 + 2 x Ø4.5); feet are stainless commercial feet. Pictures: 15_Spacer_Sleeve.png, 04_PClip_Holes_2026-12-18.png, 01_Thermal_Fuse_2026-12-18.png.
+CHANGED 2026-12-18: 15 sleeve length 2.0 and bore Ø7.0; 03 OD 120.3; 05 bolt holes to 01 and H1's 2 holes are 2 mm vertical slots; 04 has 2 new Ø4.5 P-clip holes; 01 has 3 new holes for the thermal fuse (Ø3.4 + 2 x Ø4.5); feet are stainless commercial feet. Pictures: 15_Spacer_Sleeve.png, 04_PClip_Holes_2026-12-18.png, 01_Thermal_Fuse_2026-12-18.png.
 Feet to quote: 3 stainless commercial feet per oven (NOT ceramic): height 38.1 ±0.3, through hole 5.5-5.8; 300 for 100 ovens. No ceramics on this order (the 100 heater cores, base disks and lid disks you already made).
 Full parts list with sizes: PARTS_LIST.md in the repo. Build steps and measured tight spots: BUILD_PLAN.md in this folder.
 
@@ -23,7 +23,8 @@ PARTS
   08 Lid Top Disk               1.2 mm 304 SS
   09 Lid Ceramic Holder         0.8 mm inside steel 7 weld nuts inside the bolt wall (lower lid ring 5 + hinge 2)
   10 Lid Handle                 Ø8 304 SS rod, 2 posts, M4 tapped 10 deep
-  H1 Hinge Body Leaf            304 SS, 2 x M6 x 16 at 286.5 / 298.5 deg into 01's hinge weld nuts
+  H1 Hinge Body Leaf            304 SS, 2 x M6 x 16 at 286.5 / 298.5 deg into 01's hinge weld nuts;
+                                its 2 holes + Ø13 spot faces are vertical slots, 2 mm longer downward (rides up with 05)
   H2 Hinge Lid Leaf             304 SS, 2 x M6 x 18 at 274.1 / 310.9 deg into 09's hinge weld nuts
   H3 Hinge Pin                  Ø6 x 29 304 SS rod with a Ø10 x 1.5 head
   15 Spacer Sleeve              304 SS, OD 10.0 (±0.2), ID 7.0 (6.9-7.2), length 2.0 (+0 / -0.1), ends flat and deburred.
@@ -68,7 +69,7 @@ ASSEMBLY
 加热清洁玻璃炉：加工文件
 14 个金属件：01-10、14，以及合页 H1 / H2 / H3，另加 15 不锈钢隔套（304 车削小件，每台 29 个，由贵厂焊在 01 和 06 上）。
 2026-12-07 修改：C5 陶瓷垫圈取消（不再有任何陶瓷垫圈）。每颗穿过内管（01 / 06）和外管（02 / 07）之间 3.0 mm 间隙的螺栓，改用一个 304 不锈钢隔套（零件 15），由贵厂点焊在 01（17 个）和 06（12 个）的外侧，对准孔中心，孔保持畅通，和焊接螺母一样。图纸：15_Spacer_Sleeve.png。
-2026-12-18 修改：15 隔套长度 2.0，内孔 Ø7.0；03 外径 120.3；05 到 01 的螺栓孔改为竖直长孔（加长 2 mm）；04 新增 2 个 Ø4.5 线卡孔；01 新增 3 个温度保险丝孔（Ø3.4 + 2 x Ø4.5）；脚改为不锈钢标准脚。
+2026-12-18 修改：15 隔套长度 2.0，内孔 Ø7.0；03 外径 120.3；05 到 01 的螺栓孔和 H1 的 2 个孔改为竖直长孔（加长 2 mm）；04 新增 2 个 Ø4.5 线卡孔；01 新增 3 个温度保险丝孔（Ø3.4 + 2 x Ø4.5）；脚改为不锈钢标准脚。
 脚也请报价：每台 3 个不锈钢标准脚（不是陶瓷）：高 38.1 ±0.3，通孔 5.5-5.8；100 台共 300 个。本订单没有陶瓷件。
 零件尺寸见仓库里的 PARTS_LIST.md。装配步骤和实测的紧位置：本文件夹里的 BUILD_PLAN.md。
 
@@ -90,7 +91,7 @@ ASSEMBLY
   08 盖子顶盘        1.2 mm 304 不锈钢
   09 盖子陶瓷托架    0.8 mm 内部用钢         螺栓墙内侧 7 颗焊接螺母（盖子下圈 5 + 合页 2）
   10 提手            Ø8 304 不锈钢棒，2 个柱，M4 螺纹深 10
-  H1 合页本体页      304 不锈钢，2 颗 M6 x 16（286.5 / 298.5 度）拧进 01 的合页焊接螺母
+  H1 合页本体页      304 不锈钢，2 颗 M6 x 16（286.5 / 298.5 度）拧进 01 的合页焊接螺母；2 个孔和 Ø13 沉台改为竖直长孔，向下加长 2 mm
   H2 合页盖子页      304 不锈钢，2 颗 M6 x 18（274.1 / 310.9 度）拧进 09 的合页焊接螺母
   H3 合页销          Ø6 x 29 304 不锈钢棒，Ø10 x 1.5 头
   15 不锈钢隔套      304 不锈钢，外径 10.0（±0.2），内径 7.0（6.9-7.2），长 2.0（+0 / -0.1），两端平整去毛刺，点焊 2-3 点（不要角焊）。

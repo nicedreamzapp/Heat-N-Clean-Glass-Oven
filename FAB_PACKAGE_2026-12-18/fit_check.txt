@@ -58,6 +58,7 @@ package: FAB_PACKAGE_2026-12-18
   upper lid M6 x 16: head seat r 67.35, nut far end r 55.85 (grip 11.50), tip r 51.35 = 4.50 past the nut; shank to the ceramics 19.67
   seat bolt shanks (Ø6, M6 x 16) to the beaded lead columns (Ø7.4 at r 53.5): 4.88
   05 tab + hinge pad holes: Ø6.6 slots, 2 mm longer downward (cap can ride up to 2 mm on a taller core); top bolt shank (Ø6) to 05 with the cap raised 2.0: 0.30, with the cap at rest: 0.30
+  H1 holes: slots too (same 2 mm down, spot faces with them); hinge bolt shank (Ø6) to H1 with cap + H1 raised 2.0: 0.30, at rest 0.30; H1 bottom z 54.66, one solid True
   05 tab bottom z 53.66; slot bottom edge z 56.36 -> 2.70 of tab below the slot
   P-clip hole Ø4.5 at r 22 / 143°: hole edge to the Skutt lip 4.60 (M4 head Ø8 to the lip 2.85), to the insulator bodies below 10.10, to the leg screw heads 25.42, to the feet (Ø28 envelope) 17.42, to the loose bottom nuts 33.03, to 03 29.50
   P-clip hole Ø4.5 at r 22 / 182.5°: hole edge to the Skutt lip 4.60 (M4 head Ø8 to the lip 2.85), to the insulator bodies below 10.10, to the leg screw heads 37.64, to the feet (Ø28 envelope) 29.64, to the loose bottom nuts 29.68, to 03 29.50

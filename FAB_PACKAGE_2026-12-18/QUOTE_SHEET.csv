@@ -11,7 +11,7 @@ Part,Name,Material,Thickness / stock,Qty per oven,Qty to quote,Notes,Your price 
 10,Lid Handle,304 SS,8 mm rod,1,100,"bent rod, 2 posts tapped M4",,
 14,Tray,430 SS,0.8 mm sheet,1,100,"pressed tray 270 x 170, rolled lip",,
 15,Spacer Sleeve,304 SS,10 mm rod/tube,29,2900,"OD 10 / ID 7.0 / L 2.0, spot-welded onto 01 and 06 (see drawing)",,
-H1,Hinge Body Leaf,304 SS,,1,100,,,
+H1,Hinge Body Leaf,304 SS,,1,100,"2 holes + Ø13 spot faces are vertical slots (2 mm longer downward)",,
 H2,Hinge Lid Leaf,304 SS,,1,100,,,
 H3,Hinge Pin,304 SS,6 mm rod,1,100,,,
 FEET,Stainless foot (commercial),304 SS,,3,300,"stock stainless foot, height 38.1 ±0.3, through hole 5.5-5.8 (NOT ceramic)",,

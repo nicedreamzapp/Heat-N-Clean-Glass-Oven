@@ -8,7 +8,7 @@ Package: `FAB_PACKAGE_2026-11-28`. 3D build animation: [viewer-oven.html#build](
 2. 03 Support Ring: OD 121.3 -> 120.3 (0.70 a side in 01's bore); its 5 seat bolts centre it; the raised core seat is unchanged.
 3. Ring bolts: all 25 are M6 x 16 A2 (grip 11.0-11.7 to the far end of the nut, tip 4.3-5.0 past it, every tip clear of the ceramics by 3.6 or more).
 4. Feet: 3 stainless commercial feet (NOT ceramic), 38.1 ±0.3 tall, Ø5.5-5.8 hole, screwed on with the M5 x 50 leg screws.
-5. 05 Top Cap: the 5 tab holes and the 2 hinge-pad holes are vertical slots, Ø6.6 wide, 2 mm longer downward, so the cap can ride up to 2 mm on a taller core (it cannot go lower: it sits on the tube tops). Glass grooves stay lined up (no turning).
+5. 05 Top Cap: the 5 tab holes and the 2 hinge-pad holes are vertical slots, Ø6.6 wide, 2 mm longer downward, so the cap can ride up to 2 mm on a taller core (it cannot go lower: it sits on the tube tops). Glass grooves stay lined up (no turning). The hinge body leaf H1's 2 holes (and their Ø13 spot faces) are slotted the same way, so the hinge rides up with the cap.
 6. Ground: no new hole. Ring terminal (green/yellow ground wire) under the M5 nut + penny washer of one leg screw, under the tray.
 7. P-clips: 04 has 2 new Ø4.5 holes at r 22 (143 and 182.5 deg), 18 mm inboard of each heater-lead Skutt insulator, on the line the MG wire takes to the tray grommet. Stainless P-clip under the floor on an M4 x 8 A2 screw + nyloc nut (head inside, under the insulation); each clip holds its MG wire just below the insulator so the splice never carries load.
 8. Thermal fuse (~930 F, 1 per oven): on the INSIDE face of 01 at 160 deg (between the two 03 lead holes), body upright z 19.5-32.5, right by the bottom turns of the coil, 10 mm from the core, packed in with the insulation. 01 gets 3 holes: Ø3.4 at 154 deg z 26 (M3 x 6 A2 screw + thin nut in the air gap for a small stainless P-clip round the fuse body), Ø4.5 at 160 deg z 14 (both fuse leads out into the 01-02 gap, in fibreglass sleeving), Ø4.5 at 160 deg z -16 (back in, under 03, into the 03-04 chamber). There the fuse goes in series in one heater lead, between its butt splice and the MG wire (second high-temp butt splice). Fit it at step 12 with the coil, before the packing.
@@ -20,7 +20,7 @@ Package: `FAB_PACKAGE_2026-11-28`. 3D build animation: [viewer-oven.html#build](
 2. 03 支撑环：外径 121.3 -> 120.3（在 01 里每边 0.70）；5 颗座圈螺栓定中心；中间抬高的座面不变。
 3. 圈螺栓：25 颗全部 M6 x 16 A2。
 4. 脚：3 个不锈钢标准脚（不是陶瓷），高 38.1 ±0.3，孔 Ø5.5-5.8。
-5. 05 顶盖：5 个耳孔和合页座 2 个孔改为竖直长孔，宽 6.6，向下加长 2 mm，顶盖可以随加热芯高度最多上浮 2 mm；玻璃槽仍然对齐（不能转动）。
+5. 05 顶盖：5 个耳孔和合页座 2 个孔改为竖直长孔，宽 6.6，向下加长 2 mm，顶盖可以随加热芯高度最多上浮 2 mm；玻璃槽仍然对齐（不能转动）。合页本体页 H1 的 2 个孔（和 Ø13 沉台）同样改为长孔，合页跟着顶盖一起上浮。
 6. 接地：不加孔，接地线的圆形端子压在一颗腿螺钉的螺母下面（托盘下面）。
 7. P 型线卡：04 新增 2 个 Ø4.5 孔，r 22，143 度和 182.5 度。
 8. 温度保险丝（约 930°F，每台 1 个）：装在 01 内侧 160 度，靠近加热丝底部；01 新增 3 个孔：154 度 z 26 Ø3.4（M3 螺钉固定线卡），160 度 z 14 Ø4.5（引线出到 01-02 间隙），160 度 z -16 Ø4.5（引线回到 03-04 空腔）。

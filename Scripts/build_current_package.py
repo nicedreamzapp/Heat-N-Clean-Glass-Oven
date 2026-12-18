@@ -1,7 +1,7 @@
 """Build FAB_PACKAGE_2026-12-18 from the approved design (see CURRENT.md).
 
 2026-12-18 (Matt approved one at a time): spacer sleeves 15 length 2.0 / ID 7.0; 03 OD 121.3 -> 120.3; 05's bolt holes to 01
-(5 tabs + 2 hinge-pad holes) are 2 mm vertical slots; 04 gets 2 Ø4.5 P-clip holes; 01 gets the thermal fuse holes; feet are
+(5 tabs + 2 hinge-pad holes) and H1's 2 holes (+ spot faces) are 2 mm vertical slots; 04 gets 2 Ø4.5 P-clip holes; 01 gets the thermal fuse holes; feet are
 stainless commercial feet. HNC_GEN=2026-11-28 HNC_OUT=/tmp/x rebuilds FAB_PACKAGE_2026-11-28 (in the archive folder).
 
 2026-11-28 (Matt, 1:46 AM): stainless M6 projection weld nuts at every bolt, welded inside their part (01, 03, 06, 09),
@@ -424,10 +424,13 @@ if NEW:
     for a_, b_ in [(-W / 2, -yo0), (yo0, W / 2)]:
         bl += [curve(hbox(63.0, XO, a_, b_, kb_top - 0.5, ZS), XB0), hbox(XC - 0.01, XC + RK, a_, b_, ZS - RK, ZS), curve(knuck(a_, b_), XB0 + 0.1)]
     h1 = fuse(*bl)
+    def xslot(d, x, rad, L, dz):   # radial hole along local X, stretched DOWN by dz (2026-12-18: H1 rides up with the 05 cap)
+        c = lambda z: Rot(0, 0, d) * Pos(x, 0, z) * Rot(0, 90, 0) * Cylinder(rad, L)
+        return c(ZB_TOP) if dz <= 0 else c(ZB_TOP) + c(ZB_TOP - dz) + Rot(0, 0, d) * Pos(x, 0, ZB_TOP - dz / 2) * Box(L, 2 * rad, dz)
     for d in (-6.0, 6.0):
-        h1 = h1 - Rot(0, 0, d) * Pos(66.0, 0, ZB_TOP) * Rot(0, 90, 0) * Cylinder(3.3, 20)
+        h1 = h1 - xslot(d, 66.0, 3.3, 20, CAP_DZ)
         sf0 = (XO - 6.5 * math.sin(math.radians(6.0))) / math.cos(math.radians(6.0))     # spot face: flat Ø13 seat square to the bolt
-        h1 = h1 - Rot(0, 0, d) * Pos(sf0 + 5.0, 0, ZB_TOP) * Rot(0, 90, 0) * Cylinder(6.5, 10.0)
+        h1 = h1 - xslot(d, sf0 + 5.0, 6.5, 10.0, CAP_DZ)   # spot face slotted with it, so the head seats flat anywhere in the slot
     H1_SEAT = sf0
     h2 = fuse(curve(hbox(63.0, XO, -W / 2, W / 2, ZS + RK + GK, 108.86), XL0), curve(hbox(63.0, XO, -HM, HM, ZS + 0.1, ZS + RK + GK + 0.5), XL0),
               hbox(XC - 0.01, XC + RK, -HM, HM, ZS, ZS + RK), curve(knuck(-HM, HM), XL0 + 0.1))
@@ -441,7 +444,8 @@ if NEW:
     for d in (-18.4, 18.4):
         h2 = h2 - Rot(0, 0, d) * Pos(66.0, 0, ZLL) * Rot(0, 90, 0) * Cylinder(3.3, 20)
     pinhole = lambda dd: Pos(XC, 0, ZS) * Rot(90, 0, 0) * Cylinder(dd / 2, W + 4)
-    h1 = biggest(h1 - pinhole(6.1)); h2 = biggest(h2 - pinhole(6.4))
+    _h1 = h1 - pinhole(6.1); assert len(_h1.solids()) == 1, 'H1 split'
+    h1 = biggest(_h1); h2 = biggest(h2 - pinhole(6.4))
     h3 = Pos(XC, 0, ZS) * Rot(90, 0, 0) * Cylinder(3.0, W + 1) + Pos(XC, -(W / 2 + 0.5 + 0.75), ZS) * Rot(90, 0, 0) * Cylinder(5.0, 1.5)
     HR = Rot(0, 0, HANG)
     for k in ("11_Lid_Hinge_Strap", "13_Hinge_Pin"): parts.pop(k)

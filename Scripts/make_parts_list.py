@@ -12,7 +12,7 @@ rows=[("01","Inner Wall Tube","内壁管","0.8 mm 430 SS or aluminized steel (wh
 ("08","Lid Top Disk","盖子顶盘","1.2 mm 304 SS","OD 134.7, skirt 14.2, 5 M6, 2 handle holes Ø4.5"),
 ("09","Lid Ceramic Holder","盖子陶瓷托架","0.8 mm 430 SS or aluminized steel (whichever is cheaper)","plate OD 131.6, bolt wall Ø121.3 (7 M6: 5 + 2 hinge at 274.1/310.9°), lip Ø128.9, 48 vents Ø3.0 on Ø126.3 (= 05), ceramic lid disk pocket; WELDMENT: 7 M6 weld nuts welded inside the bolt wall"),
 ("10","Lid Handle","提手","Ø8 304 SS rod","2 posts, M4 tapped 10 deep"),
-("H1","Hinge Body Leaf","合页本体页","304 SS","at 292.5° on the 05 hinge pad, 28 wide, 2 radial M6 (286.5/298.5°) with Ø13 spot faces, 2 outer knuckles Ø12"),
+("H1","Hinge Body Leaf","合页本体页","304 SS","at 292.5° on the 05 hinge pad, 28 wide, 2 radial M6 (286.5/298.5°) with Ø13 spot faces, both slotted 2 mm longer downward (rides up with 05), 2 outer knuckles Ø12"),
 ("H2","Hinge Lid Leaf","合页盖子页","304 SS","middle knuckle Ø12 + 2 side wings, 2 radial M6 (274.1/310.9°) into the 09 weld nuts"),
 ("H3","Hinge Pin","合页销","Ø6 304 SS rod","29 long + Ø10 x 1.5 head; H1 holes Ø6.1, H2 Ø6.4"),
 ("15","Spacer Sleeve (29 per oven, 2,900 for 100, supplied welded on 01 / 06 by the factory)","不锈钢隔套（每台 29 个，100 台 2,900 个，工厂焊在 01 / 06 上）","304 SS","OD 10.0 ±0.2, ID 7.0 (6.9-7.2), length 2.0 +0/-0.1, ends flat; 2-3 spot welds, no fillet; spot-welded to the outside of 01 (17: bottom 5, seat 5, top 5 + 2 hinge) and 06 (12: lower lid 5 + 2 hinge, upper lid 5), centred on each hole, hole clear; 2.0 in the 3.0 air gap so 02 / 07 slide over (1.00 at the centre, 0.80 at the corners). Size shown is the loose sleeve; it is also inside the 01 / 06 files. Replaces the C5 ceramic spacer ring (removed 2026-12-07)"),

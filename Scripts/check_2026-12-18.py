@@ -218,6 +218,9 @@ say(f"  seat bolt shanks (Ø6, M6 x 16) to the beaded lead columns (Ø7.4 at r 5
 cap = P["05_One_Piece_Top_Cap"]
 say(f"  05 tab + hinge pad holes: Ø6.6 slots, {HP.cap_slot_dz:g} mm longer downward (cap can ride up to {HP.cap_slot_dz:g} mm on a taller core); "
     f"top bolt shank (Ø6) to 05 with the cap raised 2.0: {min(rcyl(a, 60, 70, ZT - HP.cap_slot_dz, 3.0).distance_to(cap) for a in B):.2f}, with the cap at rest: {min(rcyl(a, 60, 70, ZT, 3.0).distance_to(cap) for a in B):.2f}")
+h1p = P["H1_Hinge_Body_Leaf"]
+say(f"  H1 holes: slots too (same 2 mm down, spot faces with them); hinge bolt shank (Ø6) to H1 with cap + H1 raised 2.0: {min(rcyl(a, 55, 75, ZT - HP.cap_slot_dz, 3.0).distance_to(h1p) for a in HB):.2f}, at rest {min(rcyl(a, 55, 75, ZT, 3.0).distance_to(h1p) for a in HB):.2f}; "
+    f"H1 bottom z {min(v.Z for v in h1p.vertices()):.2f}, one solid {len(h1p.solids()) == 1}")
 tabbot = min(v.Z for v in cap.vertices())
 say(f"  05 tab bottom z {tabbot:.2f}; slot bottom edge z {ZT - HP.cap_slot_dz - 3.3:.2f} -> {ZT - HP.cap_slot_dz - 3.3 - tabbot:.2f} of tab below the slot")
 # 04 P-clip holes
